@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Car Empire: Ultimate Automotive Tycoon</title>
+    <meta name="theme-color" content="#0b0f19">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Car Empire">
+    <link id="pwa-manifest" rel="manifest" href="">
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="">
+    <title>Car Empire: Ultimate Automotive Tycoon v2.3.0</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -97,14 +104,15 @@
                 <i class="fa-solid fa-car-side text-white text-base"></i>
             </div>
             <div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
                     <h1 id="hud-company-name" class="font-bold text-xs sm:text-sm tracking-tight text-white uppercase">CROYDON MOTORS LTD</h1>
                     <span id="hud-tier-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">INDEPENDENT TRADER</span>
+                    <span class="font-mono-num text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800/90 text-sky-400 border border-slate-700">v2.3.0</span>
                 </div>
                 <div class="flex items-center gap-2 text-[11px] text-slate-400">
                     <span id="hud-branch-name"><i class="fa-solid fa-location-dot text-sky-400 mr-1"></i>South London Forecourt</span>
                     <span>•</span>
-                    <span id="hud-weather"><i class="fa-solid fa-cloud-sun text-amber-400 mr-1"></i>Overcast 14°C</span>
+                    <span id="hud-account-pill" onclick="ui.openCareerManager()" class="cursor-pointer hover:text-sky-300 transition"><i class="fa-solid fa-user-circle text-emerald-400 mr-1"></i><span id="hud-account-name">Guest Dealer</span></span>
                 </div>
             </div>
         </div>
@@ -129,8 +137,8 @@
             </div>
         </div>
 
-        <!-- Time & Speed Controls -->
-        <div class="flex items-center gap-2">
+        <!-- Time, Speed & Account Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
             <div class="hidden sm:flex flex-col text-right mr-1">
                 <span id="hud-date" class="text-xs font-semibold text-slate-200">Mon, Day 1</span>
                 <span id="hud-clock" class="font-mono-num text-[11px] text-sky-400 font-semibold">09:00 AM</span>
@@ -141,7 +149,11 @@
                 <button onclick="game.setSpeed(2)" data-speed="2" class="speed-btn px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-white transition" title="2x Fast">2x</button>
                 <button onclick="game.setSpeed(4)" data-speed="4" class="speed-btn px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-white transition" title="4x Turbo">4x</button>
             </div>
-            <button onclick="ui.toggleModal('settings-modal')" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 transition" title="Save / Career / Settings">
+            <button onclick="ui.openCareerManager()" class="px-2.5 py-2 rounded-xl bg-sky-600/25 hover:bg-sky-600/40 border border-sky-500/40 text-sky-300 text-xs font-semibold flex items-center gap-1.5 transition" title="Account Login, Save & Restore">
+                <i class="fa-solid fa-user-shield text-xs"></i>
+                <span class="hidden md:inline">Account</span>
+            </button>
+            <button onclick="ui.toggleModal('settings-modal')" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 transition" title="Save / Restore / App Install">
                 <i class="fa-solid fa-gear text-xs"></i>
             </button>
         </div>
@@ -234,7 +246,7 @@
     </nav>
 
     <!-- Bottom Live Activity Ticker & Quick Actions (Visible in 3D World view) -->
-    <div id="world-bottom-bar" class="fixed bottom-16 sm:bottom-4 left-14 sm:left-52 right-3 z-20 pointer-events-none flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-2">
+    <div id="world-bottom-bar" class="fixed bottom-3 left-14 sm:left-52 right-3 z-20 pointer-events-none flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-2">
         <div class="glass-panel rounded-2xl px-3.5 py-2 pointer-events-auto max-w-md shadow-xl">
             <div class="flex items-center justify-between gap-4 mb-1">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400"><i class="fa-solid fa-tower-broadcast mr-1"></i>Dealership Live Feed</span>
@@ -244,10 +256,10 @@
         </div>
 
         <div class="flex items-center gap-2 pointer-events-auto self-end">
-            <button onclick="ui.openTab('sourcing')" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-950/50 flex items-center gap-2 transition">
+            <button onclick="ui.openTab('sourcing')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-950/50 flex items-center gap-2 transition">
                 <i class="fa-solid fa-plus"></i> Source Stock
             </button>
-            <button onclick="ui.openTab('auctions')" class="px-3.5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-lg shadow-amber-950/50 flex items-center gap-2 transition">
+            <button onclick="ui.openTab('auctions')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-lg shadow-amber-950/50 flex items-center gap-2 transition">
                 <i class="fa-solid fa-gavel"></i> Auction House
             </button>
         </div>
@@ -266,38 +278,54 @@
         </div>
     </div>
 
-    <!-- Career Manager & Cloud Sync Modal -->
+    <!-- Account Login, Career Manager & Save/Restore Modal -->
     <div id="career-modal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="glass-panel rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 border border-sky-500/40 shadow-2xl">
-            <div class="flex items-center justify-between gap-3 mb-5">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 border border-sky-500/40 shadow-2xl">
+            <div class="flex items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shrink-0">
-                        <i class="fa-solid fa-car-side text-white text-xl"></i>
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shrink-0">
+                        <i class="fa-solid fa-car-side text-white text-lg"></i>
                     </div>
                     <div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">CAR EMPIRE</h2>
-                        <p class="text-xs text-sky-400 font-semibold uppercase tracking-widest">Ultimate Automotive Tycoon • UK Edition</p>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">CAR EMPIRE</h2>
+                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">v2.3.0</span>
+                        </div>
+                        <p class="text-xs text-sky-400 font-semibold uppercase tracking-widest">Account Portal, Cloud Saves & Restore</p>
                     </div>
                 </div>
-                <div class="text-right">
-                    <span id="cloud-sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
-                        <i class="fa-solid fa-cloud-arrow-up"></i> Account Cloud Sync
-                    </span>
+                <button id="btn-close-career-modal" onclick="ui.toggleModal('career-modal', false)" class="hidden w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Account Login / Profile Switcher -->
+            <div class="bg-slate-900/90 border border-sky-500/30 rounded-2xl p-4 mb-5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-400"><i class="fa-solid fa-user-check mr-1.5"></i>Dealer Account Login</span>
+                    <span id="account-status-badge" class="text-[11px] font-semibold text-emerald-400"><i class="fa-solid fa-shield-halved mr-1"></i>Signed In: Guest Dealer</span>
                 </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="account-login-input" type="text" placeholder="Enter Username or Email (e.g. rory@motors.co.uk)" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+                    <button onclick="game.loginAccount(document.getElementById('account-login-input').value)" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition shrink-0">
+                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i>Sign In / Switch Account
+                    </button>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1.5">Your empires are automatically saved per account. Use <strong>Export / Restore Backup</strong> below to transfer saves to another phone or PC.</p>
             </div>
 
             <!-- Saved Empires List (Continue Playing) -->
-            <div id="saved-careers-section" class="hidden mb-6">
-                <div class="flex items-center justify-between mb-2.5">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300"><i class="fa-solid fa-clock-rotate-left text-sky-400 mr-1.5"></i>Continue Saved Empire</h3>
-                    <span class="text-[11px] text-slate-400">Auto-synced to your account</span>
+            <div id="saved-careers-section" class="hidden mb-5">
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300"><i class="fa-solid fa-clock-rotate-left text-sky-400 mr-1.5"></i>Saved Empires for This Account</h3>
+                    <button onclick="game.saveGame(true)" class="text-[11px] font-bold text-emerald-400 hover:underline"><i class="fa-solid fa-floppy-disk mr-1"></i>Save Current Now</button>
                 </div>
-                <div id="saved-careers-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
+                <div id="saved-careers-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
             </div>
 
             <!-- Start a New Empire -->
-            <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-4 sm:p-5">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3"><i class="fa-solid fa-plus-circle mr-1.5"></i>Start New Automotive Empire</h3>
+            <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-4 mb-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2.5"><i class="fa-solid fa-plus-circle mr-1.5"></i>Start New Automotive Empire</h3>
                 <div class="space-y-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-300 mb-1">Dealership Trading Name</label>
@@ -325,43 +353,74 @@
                         </div>
                     </div>
 
-                    <button onclick="game.startNewGame()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-sky-500/25 transition">
+                    <button onclick="game.startNewGame()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-sky-500/25 transition">
                         <i class="fa-solid fa-key mr-2"></i>Launch New Dealership
                     </button>
                 </div>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                <span><i class="fa-solid fa-mobile-screen-button text-sky-400 mr-1"></i>Sign into this account on any device to resume</span>
-                <button id="btn-close-career-modal" onclick="ui.toggleModal('career-modal')" class="hidden text-slate-300 hover:text-white font-semibold underline">Resume Current</button>
+            <!-- Cross-Device Backup & Restore -->
+            <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-300"><i class="fa-solid fa-cloud-arrow-down text-amber-400 mr-1.5"></i>Cross-Device Save & Restore</span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="game.exportSaveBackup()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold transition">
+                            <i class="fa-solid fa-copy mr-1"></i>Copy Save Code
+                        </button>
+                        <button onclick="game.promptImportSaveBackup()" class="px-3 py-1.5 rounded-xl bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/40 text-amber-300 text-xs font-bold transition">
+                            <i class="fa-solid fa-file-import mr-1"></i>Restore Save
+                        </button>
+                    </div>
+                </div>
+                <div id="restore-box" class="hidden mt-2.5 flex gap-2">
+                    <input id="restore-code-input" type="text" placeholder="Paste your Car Empire save code here..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white font-mono-num">
+                    <button onclick="game.importSaveBackup(document.getElementById('restore-code-input').value)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Load</button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Settings & Save Modal -->
+    <!-- Settings, Save & App Install Modal -->
     <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="glass-panel rounded-3xl max-w-md w-full p-6 border border-slate-700 shadow-2xl">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-sliders text-sky-400 mr-2"></i>Empire & Cloud Saves</h3>
+                <div>
+                    <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-sliders text-sky-400 mr-2"></i>Settings, Saves & App</h3>
+                    <span class="font-mono-num text-[10px] text-slate-400">Build Version v2.3.0 • UK Automotive Sim</span>
+                </div>
                 <button onclick="ui.toggleModal('settings-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <div class="space-y-3">
-                <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-3.5 text-xs">
-                    <div class="flex items-center justify-between mb-1">
+                <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-3.5 text-xs space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400">Signed-In Account:</span>
+                        <span id="settings-account-name" class="font-bold text-sky-400">Guest Dealer</span>
+                    </div>
+                    <div class="flex items-center justify-between">
                         <span class="text-slate-400">Active Empire:</span>
                         <span id="settings-active-name" class="font-bold text-white">CROYDON MOTORS LTD</span>
                     </div>
                     <div class="flex items-center justify-between">
-                        <span class="text-slate-400">Cloud Sync Status:</span>
+                        <span class="text-slate-400">Auto-Save Status:</span>
                         <span id="settings-last-saved" class="text-emerald-400 font-semibold"><i class="fa-solid fa-check-circle mr-1"></i>Auto-saving enabled</span>
                     </div>
                 </div>
                 <button onclick="game.saveGame(true)" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition">
-                    <i class="fa-solid fa-cloud-arrow-up mr-2"></i>Save & Sync to Account Cloud Now
+                    <i class="fa-solid fa-cloud-arrow-up mr-2"></i>Save Progress Now
                 </button>
                 <button onclick="ui.openCareerManager()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition">
-                    <i class="fa-solid fa-folder-open mr-2"></i>Switch Career / Start New Empire
+                    <i class="fa-solid fa-user-shield mr-2"></i>Account Login / Restore / New Career
                 </button>
+                <div class="bg-slate-900/90 border border-sky-500/30 rounded-2xl p-3 text-[11px] text-slate-300 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-sky-400"><i class="fa-solid fa-mobile-screen-button mr-1.5"></i>Install as Home Screen App</span>
+                        <button onclick="ui.promptInstallApp()" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-[10px] transition">Install / Guide</button>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed">
+                        <strong class="text-slate-200">Android:</strong> Tap browser menu (⋮) → <em>Install app</em> or <em>Add to Home screen</em>.<br>
+                        <strong class="text-slate-200">iOS (Safari):</strong> Tap <i class="fa-solid fa-arrow-up-from-bracket text-sky-400"></i> Share → <em>Add to Home Screen</em>.
+                    </p>
+                </div>
                 <button onclick="ui.toggleModal('settings-modal')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition">
                     Close Menu
                 </button>
@@ -373,9 +432,11 @@
     <div id="toast-container" class="fixed bottom-20 sm:bottom-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
 <script>
+const GAME_VERSION = 'v2.3.0';
+
 /**
  * ============================================================================
- * 1. EXPANDABLE REAL-WORLD AUTOMOTIVE DATABASE (DATA-DRIVEN)
+ * 1. UNLIMITED EXPANDABLE REAL-WORLD AUTOMOTIVE DATABASE & VARIANT ENGINE
  * ============================================================================
  */
 const VEHICLE_CATALOGUE = [
@@ -388,7 +449,7 @@ const VEHICLE_CATALOGUE = [
         category: 'Hatchback',
         tier: 'Mainstream',
         bodyStyle: 'hatchback',
-        years: [2018, 2022],
+        years: [2017, 2023],
         engine: '1.0L 3-Cyl Turbo',
         fuel: 'Petrol',
         transmission: '6-Speed Manual',
@@ -400,6 +461,25 @@ const VEHICLE_CATALOGUE = [
         scale: { w: 1.75, h: 1.45, l: 4.04 }
     },
     {
+        id: 'ford_focus_st',
+        make: 'Ford',
+        model: 'Focus',
+        trim: '2.3 EcoBoost ST Performance',
+        category: 'Hot Hatch',
+        tier: 'Mainstream',
+        bodyStyle: 'hatchback',
+        years: [2019, 2024],
+        engine: '2.3L Twin-Scroll Turbo',
+        fuel: 'Petrol',
+        transmission: '6-Speed Manual',
+        bhp: 280,
+        torqueNm: 420,
+        basePrice: 22900,
+        reliability: 84,
+        demand: 91,
+        scale: { w: 1.82, h: 1.45, l: 4.38 }
+    },
+    {
         id: 'vw_golf_gti',
         make: 'Volkswagen',
         model: 'Golf',
@@ -407,7 +487,7 @@ const VEHICLE_CATALOGUE = [
         category: 'Hot Hatch',
         tier: 'Mainstream',
         bodyStyle: 'hatchback',
-        years: [2020, 2024],
+        years: [2018, 2024],
         engine: '2.0L EA888 Turbo',
         fuel: 'Petrol',
         transmission: '7-Speed DSG',
@@ -419,6 +499,25 @@ const VEHICLE_CATALOGUE = [
         scale: { w: 1.79, h: 1.45, l: 4.28 }
     },
     {
+        id: 'vw_polo_rline',
+        make: 'Volkswagen',
+        model: 'Polo',
+        trim: '1.0 TSI R-Line DSG',
+        category: 'Hatchback',
+        tier: 'Mainstream',
+        bodyStyle: 'hatchback',
+        years: [2018, 2024],
+        engine: '1.0L TSI Turbo',
+        fuel: 'Petrol',
+        transmission: '7-Speed DSG',
+        bhp: 110,
+        torqueNm: 200,
+        basePrice: 14600,
+        reliability: 88,
+        demand: 90,
+        scale: { w: 1.75, h: 1.44, l: 4.07 }
+    },
+    {
         id: 'toyota_yaris_hybrid',
         make: 'Toyota',
         model: 'Yaris',
@@ -426,7 +525,7 @@ const VEHICLE_CATALOGUE = [
         category: 'Hatchback',
         tier: 'Mainstream',
         bodyStyle: 'hatchback',
-        years: [2020, 2024],
+        years: [2019, 2024],
         engine: '1.5L Atkinson Hybrid',
         fuel: 'Hybrid',
         transmission: 'e-CVT Auto',
@@ -436,6 +535,139 @@ const VEHICLE_CATALOGUE = [
         reliability: 97,
         demand: 90,
         scale: { w: 1.74, h: 1.47, l: 3.94 }
+    },
+    {
+        id: 'toyota_gr_yaris',
+        make: 'Toyota',
+        model: 'GR Yaris',
+        trim: '1.6T Circuit Pack GR-FOUR',
+        category: 'Hot Hatch',
+        tier: 'Premium',
+        bodyStyle: 'hatchback',
+        years: [2020, 2024],
+        engine: '1.6L 3-Cyl G16E-GTS',
+        fuel: 'Petrol',
+        transmission: '6-Speed iMT Manual',
+        bhp: 261,
+        torqueNm: 360,
+        basePrice: 31500,
+        reliability: 92,
+        demand: 96,
+        scale: { w: 1.80, h: 1.45, l: 3.99 }
+    },
+    {
+        id: 'honda_civic_type_r',
+        make: 'Honda',
+        model: 'Civic',
+        trim: '2.0 i-VTEC Type R GT',
+        category: 'Hot Hatch',
+        tier: 'Mainstream',
+        bodyStyle: 'hatchback',
+        years: [2018, 2024],
+        engine: '2.0L K20C1 VTEC Turbo',
+        fuel: 'Petrol',
+        transmission: '6-Speed Manual',
+        bhp: 320,
+        torqueNm: 400,
+        basePrice: 29800,
+        reliability: 94,
+        demand: 93,
+        scale: { w: 1.87, h: 1.42, l: 4.55 }
+    },
+    {
+        id: 'hyundai_i30n',
+        make: 'Hyundai',
+        model: 'i30 N',
+        trim: '2.0 T-GDi Performance DCT',
+        category: 'Hot Hatch',
+        tier: 'Mainstream',
+        bodyStyle: 'hatchback',
+        years: [2019, 2024],
+        engine: '2.0L Theta-II Turbo',
+        fuel: 'Petrol',
+        transmission: '8-Speed N DCT',
+        bhp: 280,
+        torqueNm: 392,
+        basePrice: 23400,
+        reliability: 89,
+        demand: 91,
+        scale: { w: 1.79, h: 1.44, l: 4.34 }
+    },
+    {
+        id: 'kia_ceed_gtline',
+        make: 'Kia',
+        model: 'Ceed',
+        trim: '1.5 T-GDi GT-Line S',
+        category: 'Hatchback',
+        tier: 'Mainstream',
+        bodyStyle: 'hatchback',
+        years: [2019, 2024],
+        engine: '1.5L Smartstream Turbo',
+        fuel: 'Petrol',
+        transmission: '7-Speed DCT',
+        bhp: 158,
+        torqueNm: 253,
+        basePrice: 15900,
+        reliability: 91,
+        demand: 86,
+        scale: { w: 1.80, h: 1.44, l: 4.31 }
+    },
+    {
+        id: 'peugeot_208_gt',
+        make: 'Peugeot',
+        model: '208',
+        trim: '1.2 PureTech GT Premium',
+        category: 'Hatchback',
+        tier: 'Mainstream',
+        bodyStyle: 'hatchback',
+        years: [2020, 2024],
+        engine: '1.2L PureTech 130',
+        fuel: 'Petrol',
+        transmission: '8-Speed EAT8 Auto',
+        bhp: 130,
+        torqueNm: 230,
+        basePrice: 14800,
+        reliability: 81,
+        demand: 88,
+        scale: { w: 1.74, h: 1.43, l: 4.05 }
+    },
+    {
+        id: 'renault_clio_rsline',
+        make: 'Renault',
+        model: 'Clio',
+        trim: '1.6 E-Tech Hybrid R.S. Line',
+        category: 'Hatchback',
+        tier: 'Mainstream',
+        bodyStyle: 'hatchback',
+        years: [2020, 2024],
+        engine: '1.6L E-Tech Hybrid',
+        fuel: 'Hybrid',
+        transmission: 'Multi-Mode Auto',
+        bhp: 140,
+        torqueNm: 205,
+        basePrice: 14200,
+        reliability: 84,
+        demand: 86,
+        scale: { w: 1.79, h: 1.44, l: 4.05 }
+    },
+    {
+        id: 'seat_leon_fr',
+        make: 'SEAT',
+        model: 'Leon',
+        trim: '1.5 eTSI FR First Edition',
+        category: 'Hatchback',
+        tier: 'Mainstream',
+        bodyStyle: 'hatchback',
+        years: [2020, 2024],
+        engine: '1.5L Mild-Hybrid TSI',
+        fuel: 'Hybrid',
+        transmission: '7-Speed DSG',
+        bhp: 150,
+        torqueNm: 250,
+        basePrice: 16800,
+        reliability: 85,
+        demand: 87,
+        scale: { w: 1.80, h: 1.44, l: 4.36 }
     },
     {
         id: 'mini_cooper_s',
@@ -475,6 +707,44 @@ const VEHICLE_CATALOGUE = [
         demand: 87,
         scale: { w: 1.76, h: 1.43, l: 4.06 }
     },
+    {
+        id: 'fiat_500_abarth',
+        make: 'Fiat',
+        model: '500 Abarth',
+        trim: '1.4 T-Jet 595 Competizione',
+        category: 'Hot Hatch',
+        tier: 'Mainstream',
+        bodyStyle: 'hatchback',
+        years: [2018, 2023],
+        engine: '1.4L Garrett Turbo',
+        fuel: 'Petrol',
+        transmission: '5-Speed Manual',
+        bhp: 180,
+        torqueNm: 250,
+        basePrice: 13900,
+        reliability: 79,
+        demand: 89,
+        scale: { w: 1.63, h: 1.48, l: 3.66 }
+    },
+    {
+        id: 'suzuki_swift_sport',
+        make: 'Suzuki',
+        model: 'Swift Sport',
+        trim: '1.4 Boosterjet Hybrid',
+        category: 'Hot Hatch',
+        tier: 'Mainstream',
+        bodyStyle: 'hatchback',
+        years: [2019, 2024],
+        engine: '1.4L K14D Mild Hybrid',
+        fuel: 'Hybrid',
+        transmission: '6-Speed Manual',
+        bhp: 129,
+        torqueNm: 235,
+        basePrice: 13500,
+        reliability: 93,
+        demand: 85,
+        scale: { w: 1.73, h: 1.48, l: 3.89 }
+    },
 
     // SALOONS & ESTATES
     {
@@ -497,6 +767,25 @@ const VEHICLE_CATALOGUE = [
         scale: { w: 1.83, h: 1.44, l: 4.71 }
     },
     {
+        id: 'bmw_m3_competition',
+        make: 'BMW',
+        model: 'M3 Competition',
+        trim: '3.0 BiTurbo xDrive Saloon',
+        category: 'Sports',
+        tier: 'Premium',
+        bodyStyle: 'saloon',
+        years: [2021, 2024],
+        engine: '3.0L S58 Twin-Turbo I6',
+        fuel: 'Petrol',
+        transmission: '8-Speed M Steptronic',
+        bhp: 510,
+        torqueNm: 650,
+        basePrice: 64500,
+        reliability: 88,
+        demand: 95,
+        scale: { w: 1.89, h: 1.43, l: 4.79 }
+    },
+    {
         id: 'audi_a4_avant',
         make: 'Audi',
         model: 'A4 Avant',
@@ -516,6 +805,25 @@ const VEHICLE_CATALOGUE = [
         scale: { w: 1.84, h: 1.46, l: 4.76 }
     },
     {
+        id: 'audi_rs6_avant',
+        make: 'Audi',
+        model: 'RS6 Avant',
+        trim: '4.0 TFSI V8 Carbon Black',
+        category: 'Estate',
+        tier: 'Luxury',
+        bodyStyle: 'estate',
+        years: [2020, 2024],
+        engine: '4.0L Twin-Turbo V8 MHEV',
+        fuel: 'Petrol',
+        transmission: '8-Speed Tiptronic',
+        bhp: 600,
+        torqueNm: 800,
+        basePrice: 86000,
+        reliability: 84,
+        demand: 96,
+        scale: { w: 1.95, h: 1.46, l: 4.99 }
+    },
+    {
         id: 'mercedes_c300_amg',
         make: 'Mercedes-Benz',
         model: 'C-Class',
@@ -533,6 +841,82 @@ const VEHICLE_CATALOGUE = [
         reliability: 84,
         demand: 90,
         scale: { w: 1.82, h: 1.44, l: 4.75 }
+    },
+    {
+        id: 'skoda_octavia_vrs',
+        make: 'Skoda',
+        model: 'Octavia vRS',
+        trim: '2.0 TSI Estate DSG',
+        category: 'Estate',
+        tier: 'Mainstream',
+        bodyStyle: 'estate',
+        years: [2020, 2024],
+        engine: '2.0L TSI Turbo',
+        fuel: 'Petrol',
+        transmission: '7-Speed DSG',
+        bhp: 245,
+        torqueNm: 370,
+        basePrice: 21500,
+        reliability: 89,
+        demand: 88,
+        scale: { w: 1.83, h: 1.47, l: 4.70 }
+    },
+    {
+        id: 'volvo_v60_recharge',
+        make: 'Volvo',
+        model: 'V60 Recharge',
+        trim: '2.0 T6 Plus AWD Plug-In Hybrid',
+        category: 'Estate',
+        tier: 'Premium',
+        bodyStyle: 'estate',
+        years: [2021, 2024],
+        engine: '2.0L Turbo + Electric Motor',
+        fuel: 'Plug-In Hybrid',
+        transmission: '8-Speed Geartronic',
+        bhp: 350,
+        torqueNm: 659,
+        basePrice: 33200,
+        reliability: 88,
+        demand: 87,
+        scale: { w: 1.85, h: 1.43, l: 4.76 }
+    },
+    {
+        id: 'alfa_giulia_quad',
+        make: 'Alfa Romeo',
+        model: 'Giulia',
+        trim: '2.9 V6 Bi-Turbo Quadrifoglio',
+        category: 'Sports',
+        tier: 'Premium',
+        bodyStyle: 'saloon',
+        years: [2019, 2024],
+        engine: '2.9L Ferrari-Derived V6',
+        fuel: 'Petrol',
+        transmission: '8-Speed ZF Auto',
+        bhp: 510,
+        torqueNm: 600,
+        basePrice: 48500,
+        reliability: 76,
+        demand: 91,
+        scale: { w: 1.86, h: 1.43, l: 4.64 }
+    },
+    {
+        id: 'lexus_es300h',
+        make: 'Lexus',
+        model: 'ES 300h',
+        trim: '2.5 F Sport Takumi Hybrid',
+        category: 'Saloon',
+        tier: 'Premium',
+        bodyStyle: 'saloon',
+        years: [2020, 2024],
+        engine: '2.5L Self-Charging Hybrid',
+        fuel: 'Hybrid',
+        transmission: 'e-CVT Auto',
+        bhp: 218,
+        torqueNm: 221,
+        basePrice: 28900,
+        reliability: 98,
+        demand: 85,
+        scale: { w: 1.86, h: 1.44, l: 4.97 }
     },
     {
         id: 'tesla_model3_lr',
@@ -575,6 +959,44 @@ const VEHICLE_CATALOGUE = [
         scale: { w: 1.84, h: 1.62, l: 4.42 }
     },
     {
+        id: 'dacia_duster_journey',
+        make: 'Dacia',
+        model: 'Duster',
+        trim: '1.3 TCe 150 Journey 4x4',
+        category: 'SUV',
+        tier: 'Mainstream',
+        bodyStyle: 'suv',
+        years: [2020, 2024],
+        engine: '1.3L TCe Turbo',
+        fuel: 'Petrol',
+        transmission: '6-Speed Manual',
+        bhp: 150,
+        torqueNm: 250,
+        basePrice: 13200,
+        reliability: 89,
+        demand: 88,
+        scale: { w: 1.80, h: 1.69, l: 4.34 }
+    },
+    {
+        id: 'mazda_cx5_sport',
+        make: 'Mazda',
+        model: 'CX-5',
+        trim: '2.0 e-Skyactiv G Exclusive-Line',
+        category: 'SUV',
+        tier: 'Mainstream',
+        bodyStyle: 'suv',
+        years: [2020, 2024],
+        engine: '2.0L Skyactiv-G',
+        fuel: 'Petrol',
+        transmission: '6-Speed Skyactiv-Drive',
+        bhp: 165,
+        torqueNm: 213,
+        basePrice: 20400,
+        reliability: 93,
+        demand: 88,
+        scale: { w: 1.84, h: 1.68, l: 4.57 }
+    },
+    {
         id: 'landrover_defender_110',
         make: 'Land Rover',
         model: 'Defender 110',
@@ -612,6 +1034,25 @@ const VEHICLE_CATALOGUE = [
         demand: 92,
         scale: { w: 1.92, h: 1.60, l: 4.72 }
     },
+    {
+        id: 'lamborghini_urus',
+        make: 'Lamborghini',
+        model: 'Urus',
+        trim: '4.0 V8 BiTurbo Performante',
+        category: 'SUV',
+        tier: 'Luxury',
+        bodyStyle: 'suv',
+        years: [2020, 2024],
+        engine: '4.0L Twin-Turbo V8',
+        fuel: 'Petrol',
+        transmission: '8-Speed ZF Auto',
+        bhp: 666,
+        torqueNm: 850,
+        basePrice: 188000,
+        reliability: 82,
+        demand: 95,
+        scale: { w: 2.01, h: 1.63, l: 5.11 }
+    },
 
     // COMMERCIAL VANS
     {
@@ -633,6 +1074,44 @@ const VEHICLE_CATALOGUE = [
         demand: 91,
         scale: { w: 1.98, h: 1.97, l: 4.97 }
     },
+    {
+        id: 'vw_transporter_t6',
+        make: 'Volkswagen Commercial',
+        model: 'Transporter T6.1',
+        trim: '2.0 TDI Highline Kombi DSG',
+        category: 'Commercial',
+        tier: 'Commercial',
+        bodyStyle: 'van',
+        years: [2020, 2024],
+        engine: '2.0L BiTDI Euro 6',
+        fuel: 'Diesel',
+        transmission: '7-Speed DSG',
+        bhp: 150,
+        torqueNm: 340,
+        basePrice: 24800,
+        reliability: 90,
+        demand: 93,
+        scale: { w: 1.90, h: 1.99, l: 4.90 }
+    },
+    {
+        id: 'mercedes_sprinter_315',
+        make: 'Mercedes-Benz Vans',
+        model: 'Sprinter 315 CDI',
+        trim: '2.0 Progressive L2H2',
+        category: 'Commercial',
+        tier: 'Commercial',
+        bodyStyle: 'van',
+        years: [2020, 2024],
+        engine: '2.0L OM654 Turbodiesel',
+        fuel: 'Diesel',
+        transmission: '9G-TRONIC Auto',
+        bhp: 150,
+        torqueNm: 340,
+        basePrice: 22900,
+        reliability: 89,
+        demand: 90,
+        scale: { w: 2.02, h: 2.35, l: 5.93 }
+    },
 
     // CLASSIC COLLECTIBLES
     {
@@ -653,6 +1132,25 @@ const VEHICLE_CATALOGUE = [
         reliability: 65,
         demand: 89,
         scale: { w: 1.66, h: 1.22, l: 4.45 }
+    },
+    {
+        id: 'subaru_impreza_22b',
+        make: 'Subaru',
+        model: 'Impreza WRX STI',
+        trim: '2.0 Turbo Type UK Prodrive',
+        category: 'Classic',
+        tier: 'Classic',
+        bodyStyle: 'saloon',
+        years: [1999, 2005],
+        engine: '2.0L EJ20 Boxer Turbo',
+        fuel: 'Petrol',
+        transmission: '6-Speed Manual AWD',
+        bhp: 280,
+        torqueNm: 363,
+        basePrice: 34500,
+        reliability: 78,
+        demand: 92,
+        scale: { w: 1.74, h: 1.42, l: 4.40 }
     },
 
     // LUXURY, PERFORMANCE & SUPERCARS
@@ -676,6 +1174,25 @@ const VEHICLE_CATALOGUE = [
         scale: { w: 1.85, h: 1.30, l: 4.52 }
     },
     {
+        id: 'lotus_emira_v6',
+        make: 'Lotus',
+        model: 'Emira',
+        trim: '3.5 V6 First Edition',
+        category: 'Sports',
+        tier: 'Premium',
+        bodyStyle: 'coupe',
+        years: [2022, 2024],
+        engine: '3.5L Supercharged V6',
+        fuel: 'Petrol',
+        transmission: '6-Speed Manual',
+        bhp: 400,
+        torqueNm: 420,
+        basePrice: 69500,
+        reliability: 85,
+        demand: 92,
+        scale: { w: 1.89, h: 1.22, l: 4.41 }
+    },
+    {
         id: 'aston_vantage',
         make: 'Aston Martin',
         model: 'Vantage',
@@ -693,6 +1210,25 @@ const VEHICLE_CATALOGUE = [
         reliability: 81,
         demand: 90,
         scale: { w: 1.94, h: 1.27, l: 4.46 }
+    },
+    {
+        id: 'bentley_continental_gt',
+        make: 'Bentley',
+        model: 'Continental GT',
+        trim: '6.0 W12 Mulliner Driving Spec',
+        category: 'Luxury',
+        tier: 'Luxury',
+        bodyStyle: 'coupe',
+        years: [2020, 2024],
+        engine: '6.0L Twin-Turbo W12',
+        fuel: 'Petrol',
+        transmission: '8-Speed Dual-Clutch',
+        bhp: 659,
+        torqueNm: 900,
+        basePrice: 148000,
+        reliability: 83,
+        demand: 91,
+        scale: { w: 1.96, h: 1.40, l: 4.85 }
     },
     {
         id: 'ferrari_f8_tributo',
@@ -731,7 +1267,37 @@ const VEHICLE_CATALOGUE = [
         reliability: 78,
         demand: 94,
         scale: { w: 1.93, h: 1.19, l: 4.54 }
+    },
+    {
+        id: 'lamborghini_huracan_evo',
+        make: 'Lamborghini',
+        model: 'Huracán EVO',
+        trim: '5.2 V10 LP 640-4 LDF',
+        category: 'Supercar',
+        tier: 'Luxury',
+        bodyStyle: 'supercar',
+        years: [2020, 2024],
+        engine: '5.2L Naturally Aspirated V10',
+        fuel: 'Petrol',
+        transmission: '7-Speed LDF Dual-Clutch',
+        bhp: 640,
+        torqueNm: 600,
+        basePrice: 192000,
+        reliability: 84,
+        demand: 96,
+        scale: { w: 1.93, h: 1.16, l: 4.52 }
     }
+];
+
+// Procedural Trim, Edition & Engine Variant Packages for Infinite Non-Repetitive Vehicles
+const DYNAMIC_TRIM_PACKAGES = [
+    { suffix: '', bhpMult: 1.0, priceMult: 1.0, fuelOverride: null },
+    { suffix: ' (Tech & Comfort Pack)', bhpMult: 1.0, priceMult: 1.05, fuelOverride: null },
+    { suffix: ' Black Edition', bhpMult: 1.03, priceMult: 1.08, fuelOverride: null },
+    { suffix: ' Launch Edition', bhpMult: 1.04, priceMult: 1.09, fuelOverride: null },
+    { suffix: ' Executive Nav', bhpMult: 0.96, priceMult: 0.97, fuelOverride: null },
+    { suffix: ' Carbon Pack', bhpMult: 1.06, priceMult: 1.12, fuelOverride: null },
+    { suffix: ' Mild-Hybrid', bhpMult: 1.02, priceMult: 1.04, fuelOverride: 'Hybrid' }
 ];
 
 const PAINT_FINISHES = [
@@ -842,6 +1408,11 @@ function createVehicleInstance(templateId = null, options = {}) {
         ? VEHICLE_CATALOGUE.find(v => v.id === templateId)
         : VEHICLE_CATALOGUE[Math.floor(Math.random() * VEHICLE_CATALOGUE.length)];
 
+    // Apply dynamic procedural trim/edition package when generating varied market stock
+    const pkg = (!templateId && !options.isNew)
+        ? DYNAMIC_TRIM_PACKAGES[Math.floor(Math.random() * DYNAMIC_TRIM_PACKAGES.length)]
+        : DYNAMIC_TRIM_PACKAGES[0];
+
     const year = options.year || (tpl.years[0] + Math.floor(Math.random() * (tpl.years[1] - tpl.years[0] + 1)));
     const age = Math.max(0, 2025 - year);
     const isClassic = tpl.category === 'Classic';
@@ -872,7 +1443,7 @@ function createVehicleInstance(templateId = null, options = {}) {
     const mileageFactor = isClassic ? 1.0 : Math.max(0.68, 1 - (mileage / 260000));
     const conditionFactor = 0.72 + (condition / 100) * 0.38;
 
-    const trueMarketValue = Math.round((tpl.basePrice * depreciationFactor * mileageFactor * conditionFactor * story.priceMod) / 50) * 50;
+    const trueMarketValue = Math.round((tpl.basePrice * pkg.priceMult * depreciationFactor * mileageFactor * conditionFactor * story.priceMod) / 50) * 50;
     const askingPrice = options.priceOverride || Math.round((trueMarketValue * (0.83 + Math.random() * 0.14)) / 50) * 50;
 
     return {
@@ -880,7 +1451,7 @@ function createVehicleInstance(templateId = null, options = {}) {
         templateId: tpl.id,
         make: tpl.make,
         model: tpl.model,
-        trim: tpl.trim,
+        trim: tpl.trim + pkg.suffix,
         category: tpl.category,
         tier: tpl.tier,
         bodyStyle: tpl.bodyStyle,
@@ -888,13 +1459,13 @@ function createVehicleInstance(templateId = null, options = {}) {
         plate: generateUKPlate(year),
         vin: generateVIN(tpl.make),
         engine: tpl.engine,
-        fuel: tpl.fuel,
+        fuel: (tpl.fuel === 'Petrol' && pkg.fuelOverride) ? pkg.fuelOverride : tpl.fuel,
         transmission: tpl.transmission,
-        bhp: tpl.bhp,
-        torqueNm: tpl.torqueNm,
+        bhp: Math.round(tpl.bhp * pkg.bhpMult),
+        torqueNm: Math.round(tpl.torqueNm * pkg.bhpMult),
         mileage,
         paint,
-        interior: ['Full Black Leather', 'Alcantara Sport', 'Ivory Nappa Leather', 'Charcoal Cloth & Contrast Stitch'][Math.floor(Math.random() * 4)],
+        interior: ['Full Black Leather', 'Alcantara Sport', 'Ivory Nappa Leather', 'Charcoal Cloth & Contrast Stitch', 'Merino Quilted Leather', 'Tartan Heritage Cloth'][Math.floor(Math.random() * 6)],
         owners: options.isNew ? 0 : Math.max(1, Math.min(5, Math.floor(age / 2.2) + 1)),
         condition,
         inspected: options.isNew || false,
@@ -919,7 +1490,7 @@ function createVehicleInstance(templateId = null, options = {}) {
 
 /**
  * ============================================================================
- * 3. PROCEDURAL 3D AUTOMOTIVE WORLD ENGINE (THREE.JS)
+ * 3. SEMI-REALISTIC 3D AUTOMOTIVE WORLD ENGINE (THREE.JS)
  * ============================================================================
  */
 class Dealership3DWorld {
@@ -1067,7 +1638,6 @@ class Dealership3DWorld {
         const group = new THREE.Group();
         group.position.set(-10.5, 0.25, -8.5);
 
-        // Base plinth
         const floor = new THREE.Mesh(
             new THREE.BoxGeometry(19, 0.3, 11),
             new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.4 })
@@ -1076,7 +1646,6 @@ class Dealership3DWorld {
         floor.receiveShadow = true;
         group.add(floor);
 
-        // Dark anthracite structural pillars & roof fascia
         const roof = new THREE.Mesh(
             new THREE.BoxGeometry(19.6, 0.9, 11.6),
             new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.4, metalness: 0.5 })
@@ -1085,7 +1654,6 @@ class Dealership3DWorld {
         roof.castShadow = true;
         group.add(roof);
 
-        // Illuminated fascia accent strip
         const accent = new THREE.Mesh(
             new THREE.BoxGeometry(19.7, 0.22, 11.7),
             new THREE.MeshStandardMaterial({ color: '#0284c7', emissive: '#0284c7', emissiveIntensity: 0.7 })
@@ -1093,7 +1661,6 @@ class Dealership3DWorld {
         accent.position.y = 4.35;
         group.add(accent);
 
-        // Glass curtain walls
         const glassMat = new THREE.MeshPhysicalMaterial({
             color: '#bae6fd',
             transparent: true,
@@ -1109,7 +1676,6 @@ class Dealership3DWorld {
         sideGlass.position.set(9.2, 2.2, 0);
         group.add(sideGlass);
 
-        // Back wall & Sales Desk inside
         const backWall = new THREE.Mesh(
             new THREE.BoxGeometry(18.6, 4.1, 0.4),
             new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.6 })
@@ -1125,7 +1691,6 @@ class Dealership3DWorld {
         desk.position.set(-4.5, 0.8, -2.5);
         group.add(desk);
 
-        // Warm interior spotlight
         const pointLight = new THREE.PointLight('#fef3c7', 0.9, 18);
         pointLight.position.set(0, 3.6, 0);
         group.add(pointLight);
@@ -1138,7 +1703,6 @@ class Dealership3DWorld {
         const group = new THREE.Group();
         group.position.set(11.5, 0.25, -8.5);
 
-        // Industrial brick & steel workshop building
         const body = new THREE.Mesh(
             new THREE.BoxGeometry(15, 4.6, 11),
             new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.65, metalness: 0.25 })
@@ -1148,7 +1712,6 @@ class Dealership3DWorld {
         body.receiveShadow = true;
         group.add(body);
 
-        // Roof overhang
         const roof = new THREE.Mesh(
             new THREE.BoxGeometry(15.6, 0.5, 11.6),
             new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.5 })
@@ -1156,14 +1719,12 @@ class Dealership3DWorld {
         roof.position.y = 4.75;
         group.add(roof);
 
-        // Two Roller Shutter MOT & Service Bays
         const shutterMat = new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.45, metalness: 0.6 });
         [-3.6, 3.6].forEach((xOff, idx) => {
             const shutter = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.3, 0.25), shutterMat);
             shutter.position.set(xOff, 1.75, 5.48);
             group.add(shutter);
 
-            // MOT / Service Header Sign
             const sign = new THREE.Mesh(
                 new THREE.BoxGeometry(3.2, 0.55, 0.25),
                 new THREE.MeshStandardMaterial({
@@ -1183,13 +1744,11 @@ class Dealership3DWorld {
         const lineMat = new THREE.MeshBasicMaterial({ color: '#eab308' });
         const slotPositions = [];
 
-        // Front Row (Bays 0 - 5) angled at 20 degrees like a real UK dealership forecourt
         for (let i = 0; i < 6; i++) {
             const x = -15.5 + i * 6.2;
             const z = 11.5;
             slotPositions.push({ x, z, rotY: 0.32 });
         }
-        // Second Row (Bays 6 - 11, unlocked as dealership expands)
         for (let i = 0; i < 6; i++) {
             const x = -15.5 + i * 6.2;
             const z = 3.2;
@@ -1201,7 +1760,6 @@ class Dealership3DWorld {
             bayGroup.position.set(pos.x, 0.27, pos.z);
             bayGroup.rotation.y = pos.rotY;
 
-            // Left and right yellow bay boundary stripes
             const stripeGeo = new THREE.PlaneGeometry(0.16, 5.4);
             const leftStripe = new THREE.Mesh(stripeGeo, lineMat);
             leftStripe.rotation.x = -Math.PI / 2;
@@ -1219,7 +1777,6 @@ class Dealership3DWorld {
     }
 
     buildDecorations() {
-        // Bunting / Forecourt Pennant Flag Poles along the road frontage
         const poleMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.7, roughness: 0.3 });
         const flagColors = ['#ef4444', '#3b82f6', '#facc15', '#10b981'];
 
@@ -1239,7 +1796,6 @@ class Dealership3DWorld {
             this.scene.add(banner);
         }
 
-        // Stylized British Oak / Ornamental Trees around perimeter
         const trunkMat = new THREE.MeshStandardMaterial({ color: '#5c4033', roughness: 0.9 });
         const foliageMat = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.8 });
         const treeCoords = [[-25, -14], [-25, 2], [-25, 16], [25, -14], [25, 2], [25, 16], [0, -17]];
@@ -1262,8 +1818,10 @@ class Dealership3DWorld {
     }
 
     /**
-     * PROCEDURAL 3D VEHICLE BUILDER
-     * Generates distinct 3D silhouettes (Hatchback, Saloon, Estate, SUV, Van, Coupe, Supercar, Classic)
+     * SEMI-REALISTIC 3D VEHICLE BUILDER
+     * Sculpted multi-part bodywork: tapered bonnet, angled windscreens & rear glass,
+     * wheel arches, side sills, dual exhausts, brake calipers, multi-spoke alloys,
+     * LED daytime running signatures, and UK rear plates.
      */
     createVehicleMesh(vehicle) {
         const carGroup = new THREE.Group();
@@ -1275,134 +1833,242 @@ class Dealership3DWorld {
 
         const bodyMat = new THREE.MeshStandardMaterial({
             color: vehicle.paint.hex,
-            roughness: vehicle.detailed ? 0.14 : (vehicle.paint.metallic ? 0.24 : 0.36),
-            metalness: vehicle.paint.metallic ? 0.65 : 0.25
+            roughness: vehicle.detailed ? 0.12 : (vehicle.paint.metallic ? 0.22 : 0.34),
+            metalness: vehicle.paint.metallic ? 0.68 : 0.28
         });
 
         const cabinGlassMat = new THREE.MeshStandardMaterial({
-            color: '#0f172a',
-            roughness: 0.1,
-            metalness: 0.85
+            color: '#0b1220',
+            roughness: 0.08,
+            metalness: 0.88
         });
 
-        const trimMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.6 });
+        const trimMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.55 });
+        const chromeMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', metalness: 0.9, roughness: 0.18 });
+        const caliperMat = new THREE.MeshStandardMaterial({
+            color: vehicle.bodyStyle === 'supercar' || vehicle.category === 'Hot Hatch' ? '#ef4444' : '#38bdf8',
+            roughness: 0.35
+        });
 
-        // Lower Chassis Body
-        const chassisHeight = vehicle.bodyStyle === 'suv' || vehicle.bodyStyle === 'van' ? h * 0.52 : h * 0.44;
-        const chassis = new THREE.Mesh(new THREE.BoxGeometry(w, chassisHeight, l), bodyMat);
-        chassis.position.y = 0.36 + chassisHeight / 2;
-        chassis.castShadow = true;
-        chassis.receiveShadow = true;
-        carGroup.add(chassis);
+        const rideHeight = vehicle.bodyStyle === 'suv' ? 0.40 : (vehicle.bodyStyle === 'supercar' ? 0.24 : 0.32);
+        const chassisHeight = vehicle.bodyStyle === 'suv' || vehicle.bodyStyle === 'van' ? h * 0.50 : h * 0.42;
 
-        // Cabin / Greenhouse tailored to bodyStyle
-        let cabinL = l * 0.56;
-        let cabinZ = -l * 0.04;
-        let cabinH = h * 0.44;
-        let cabinW = w * 0.86;
+        // 1. Sculpted Main Body Core + Aerodynamic Side Skirts & Bumpers
+        const coreBody = new THREE.Mesh(new THREE.BoxGeometry(w * 0.96, chassisHeight, l * 0.96), bodyMat);
+        coreBody.position.y = rideHeight + chassisHeight / 2;
+        coreBody.castShadow = true;
+        coreBody.receiveShadow = true;
+        carGroup.add(coreBody);
+
+        // Flared Side Sills & Fender Beltline
+        const beltLine = new THREE.Mesh(new THREE.BoxGeometry(w * 1.02, chassisHeight * 0.52, l * 0.88), bodyMat);
+        beltLine.position.y = rideHeight + chassisHeight * 0.55;
+        beltLine.castShadow = true;
+        carGroup.add(beltLine);
+
+        // Front Sculpted Bumper & Lower Splitter
+        const frontBumper = new THREE.Mesh(new THREE.BoxGeometry(w * 0.98, chassisHeight * 0.78, l * 0.08), bodyMat);
+        frontBumper.position.set(0, rideHeight + chassisHeight * 0.42, l * 0.48);
+        frontBumper.castShadow = true;
+        carGroup.add(frontBumper);
+
+        const frontSplitter = new THREE.Mesh(new THREE.BoxGeometry(w * 1.01, 0.07, l * 0.10), trimMat);
+        frontSplitter.position.set(0, rideHeight + 0.04, l * 0.49);
+        carGroup.add(frontSplitter);
+
+        // Rear Bumper & Diffuser Valance
+        const rearBumper = new THREE.Mesh(new THREE.BoxGeometry(w * 0.98, chassisHeight * 0.80, l * 0.08), bodyMat);
+        rearBumper.position.set(0, rideHeight + chassisHeight * 0.44, -l * 0.48);
+        rearBumper.castShadow = true;
+        carGroup.add(rearBumper);
+
+        const rearDiffuser = new THREE.Mesh(new THREE.BoxGeometry(w * 0.84, 0.14, 0.12), trimMat);
+        rearDiffuser.position.set(0, rideHeight + 0.08, -l * 0.51);
+        carGroup.add(rearDiffuser);
+
+        // Dual Chrome Exhaust Tailpipes
+        [-w * 0.28, w * 0.28].forEach(exX => {
+            const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.16, 12), chromeMat);
+            pipe.rotation.x = Math.PI / 2;
+            pipe.position.set(exX, rideHeight + 0.08, -l * 0.52);
+            carGroup.add(pipe);
+        });
+
+        // 2. Sculpted Cabin Greenhouse with Sloped Windscreen & Rear Screen
+        let cabinL = l * 0.50;
+        let cabinZ = -l * 0.05;
+        let cabinH = h * 0.43;
+        let cabinW = w * 0.84;
 
         if (vehicle.bodyStyle === 'hatchback' || vehicle.bodyStyle === 'suv') {
-            cabinL = l * 0.66;
-            cabinZ = -l * 0.08;
+            cabinL = l * 0.58;
+            cabinZ = -l * 0.10;
         } else if (vehicle.bodyStyle === 'estate') {
-            cabinL = l * 0.74;
-            cabinZ = -l * 0.09;
+            cabinL = l * 0.68;
+            cabinZ = -l * 0.11;
         } else if (vehicle.bodyStyle === 'van') {
-            cabinL = l * 0.82;
+            cabinL = l * 0.78;
             cabinZ = -l * 0.06;
             cabinH = h * 0.46;
-            cabinW = w * 0.94;
+            cabinW = w * 0.92;
         } else if (vehicle.bodyStyle === 'supercar' || vehicle.bodyStyle === 'coupe') {
-            cabinL = l * 0.48;
-            cabinZ = 0.04;
-            cabinH = h * 0.38;
+            cabinL = l * 0.42;
+            cabinZ = 0.02;
+            cabinH = h * 0.36;
+            cabinW = w * 0.80;
         } else if (vehicle.bodyStyle === 'classic') {
-            cabinL = l * 0.44;
+            cabinL = l * 0.40;
             cabinZ = -l * 0.12;
+            cabinW = w * 0.78;
         }
 
-        const cabin = new THREE.Mesh(new THREE.BoxGeometry(cabinW, cabinH, cabinL), cabinGlassMat);
-        cabin.position.set(0, 0.36 + chassisHeight + cabinH * 0.46, cabinZ);
-        cabin.castShadow = true;
-        carGroup.add(cabin);
+        const cabinBaseY = rideHeight + chassisHeight;
 
-        // Painted Roof Cap
-        const roofCap = new THREE.Mesh(new THREE.BoxGeometry(cabinW * 0.96, 0.08, cabinL * 0.92), bodyMat);
-        roofCap.position.set(0, 0.36 + chassisHeight + cabinH * 0.92, cabinZ);
+        // Main Cabin Core
+        const cabinCore = new THREE.Mesh(new THREE.BoxGeometry(cabinW, cabinH, cabinL), cabinGlassMat);
+        cabinCore.position.set(0, cabinBaseY + cabinH * 0.48, cabinZ);
+        cabinCore.castShadow = true;
+        carGroup.add(cabinCore);
+
+        // Sloped Front Windscreen Wedge
+        const frontGlassGeo = new THREE.BoxGeometry(cabinW * 0.96, cabinH * 0.95, 0.08);
+        const frontWindscreen = new THREE.Mesh(frontGlassGeo, cabinGlassMat);
+        frontWindscreen.position.set(0, cabinBaseY + cabinH * 0.46, cabinZ + cabinL * 0.52);
+        frontWindscreen.rotation.x = vehicle.bodyStyle === 'van' ? -0.35 : -0.62;
+        carGroup.add(frontWindscreen);
+
+        // Sloped Rear Windscreen
+        const rearWindscreen = new THREE.Mesh(frontGlassGeo, cabinGlassMat);
+        rearWindscreen.position.set(0, cabinBaseY + cabinH * 0.46, cabinZ - cabinL * 0.52);
+        rearWindscreen.rotation.x = vehicle.bodyStyle === 'van' || vehicle.bodyStyle === 'suv' ? 0.25 : 0.58;
+        carGroup.add(rearWindscreen);
+
+        // Painted Roof Panel & Shark-Fin Antenna
+        const roofCap = new THREE.Mesh(new THREE.BoxGeometry(cabinW * 0.95, 0.08, cabinL * 0.96), bodyMat);
+        roofCap.position.set(0, cabinBaseY + cabinH * 0.95, cabinZ);
         carGroup.add(roofCap);
 
-        // Manufacturer Front Grille & Splitters
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.12, 0.22), bodyMat);
+        fin.position.set(0, cabinBaseY + cabinH * 0.95 + 0.08, cabinZ - cabinL * 0.35);
+        carGroup.add(fin);
+
+        // 3. Manufacturer Front Grille, Chrome Surround & LED Daytime Running Lights
         const grille = new THREE.Mesh(
-            new THREE.BoxGeometry(w * 0.56, chassisHeight * 0.42, 0.08),
+            new THREE.BoxGeometry(w * 0.54, chassisHeight * 0.44, 0.08),
             trimMat
         );
-        grille.position.set(0, 0.36 + chassisHeight * 0.45, l / 2 + 0.02);
+        grille.position.set(0, rideHeight + chassisHeight * 0.44, l * 0.515);
         carGroup.add(grille);
 
-        // LED Headlights
-        const headMat = new THREE.MeshBasicMaterial({ color: '#e0f2fe' });
-        [-w * 0.34, w * 0.34].forEach(xPos => {
-            const hl = new THREE.Mesh(new THREE.BoxGeometry(w * 0.22, 0.14, 0.08), headMat);
-            hl.position.set(xPos, 0.36 + chassisHeight * 0.65, l / 2 + 0.02);
+        const grilleFrame = new THREE.Mesh(
+            new THREE.BoxGeometry(w * 0.58, chassisHeight * 0.48, 0.05),
+            chromeMat
+        );
+        grilleFrame.position.set(0, rideHeight + chassisHeight * 0.44, l * 0.51);
+        carGroup.add(grilleFrame);
+
+        // Sculpted LED Headlights + DRL Bars
+        const headMat = new THREE.MeshBasicMaterial({ color: '#f0f9ff' });
+        const drlMat = new THREE.MeshBasicMaterial({ color: '#38bdf8' });
+        [-w * 0.35, w * 0.35].forEach(xPos => {
+            const hl = new THREE.Mesh(new THREE.BoxGeometry(w * 0.22, 0.13, 0.08), headMat);
+            hl.position.set(xPos, rideHeight + chassisHeight * 0.66, l * 0.515);
             carGroup.add(hl);
+
+            const drl = new THREE.Mesh(new THREE.BoxGeometry(w * 0.24, 0.035, 0.09), drlMat);
+            drl.position.set(xPos, rideHeight + chassisHeight * 0.57, l * 0.516);
+            carGroup.add(drl);
         });
 
-        // LED Taillights
+        // LED Taillight Bar + Clusters
         const tailMat = new THREE.MeshBasicMaterial({ color: '#ef4444' });
         [-w * 0.34, w * 0.34].forEach(xPos => {
-            const tl = new THREE.Mesh(new THREE.BoxGeometry(w * 0.24, 0.14, 0.08), tailMat);
-            tl.position.set(xPos, 0.36 + chassisHeight * 0.68, -l / 2 - 0.02);
+            const tl = new THREE.Mesh(new THREE.BoxGeometry(w * 0.25, 0.14, 0.08), tailMat);
+            tl.position.set(xPos, rideHeight + chassisHeight * 0.68, -l * 0.515);
             carGroup.add(tl);
         });
+        const tailStrip = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, 0.04, 0.07), tailMat);
+        tailStrip.position.set(0, rideHeight + chassisHeight * 0.68, -l * 0.514);
+        carGroup.add(tailStrip);
 
         // UK Yellow Rear Number Plate
         const ukPlate = new THREE.Mesh(
-            new THREE.BoxGeometry(0.56, 0.14, 0.05),
+            new THREE.BoxGeometry(0.58, 0.14, 0.05),
             new THREE.MeshBasicMaterial({ color: '#facc15' })
         );
-        ukPlate.position.set(0, 0.36 + chassisHeight * 0.42, -l / 2 - 0.03);
+        ukPlate.position.set(0, rideHeight + chassisHeight * 0.40, -l * 0.52);
         carGroup.add(ukPlate);
 
-        // Side Mirrors
+        // Aerodynamic Door Mirrors + Door Handles
         [-w * 0.53, w * 0.53].forEach(xPos => {
-            const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.12, 0.2), bodyMat);
-            mirror.position.set(xPos, 0.36 + chassisHeight + 0.1, l * 0.16);
+            const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.11, 0.22), bodyMat);
+            mirror.position.set(xPos, cabinBaseY + 0.12, cabinZ + cabinL * 0.35);
             carGroup.add(mirror);
         });
 
-        // 4 Wheels with Alloy Rims
+        // 4. Detailed Wheels: Tyres, Wheel Arch Flares, Brake Discs, Calipers & Multi-Spoke Alloys
         const wheelRadius = vehicle.bodyStyle === 'suv' || vehicle.bodyStyle === 'van' ? 0.42 : 0.36;
-        const tyreGeo = new THREE.CylinderGeometry(wheelRadius, wheelRadius, 0.26, 16);
+        const tyreGeo = new THREE.CylinderGeometry(wheelRadius, wheelRadius, 0.27, 22);
         tyreGeo.rotateZ(Math.PI / 2);
-        const tyreMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.85 });
+        const tyreMat = new THREE.MeshStandardMaterial({ color: '#090d16', roughness: 0.82 });
 
-        const rimGeo = new THREE.CylinderGeometry(wheelRadius * 0.62, wheelRadius * 0.62, 0.27, 12);
+        const rimGeo = new THREE.CylinderGeometry(wheelRadius * 0.68, wheelRadius * 0.68, 0.28, 16);
         rimGeo.rotateZ(Math.PI / 2);
-        const rimMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.85, roughness: 0.2 });
+        const rimMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', metalness: 0.88, roughness: 0.18 });
+
+        const hubGeo = new THREE.CylinderGeometry(wheelRadius * 0.24, wheelRadius * 0.24, 0.295, 12);
+        hubGeo.rotateZ(Math.PI / 2);
+
+        const archGeo = new THREE.CylinderGeometry(wheelRadius * 1.16, wheelRadius * 1.16, 0.14, 18, 1, false, 0, Math.PI);
+        archGeo.rotateZ(Math.PI / 2);
+        archGeo.rotateX(Math.PI / 2);
 
         const wheelOffsets = [
-            [-w * 0.48, l * 0.31],
-            [w * 0.48, l * 0.31],
-            [-w * 0.48, -l * 0.31],
-            [w * 0.48, -l * 0.31]
+            [-w * 0.48, l * 0.31, -1],
+            [w * 0.48, l * 0.31, 1],
+            [-w * 0.48, -l * 0.31, -1],
+            [w * 0.48, -l * 0.31, 1]
         ];
 
-        wheelOffsets.forEach(([wx, wz]) => {
+        wheelOffsets.forEach(([wx, wz, side]) => {
+            // Wheel Arch Flare
+            const arch = new THREE.Mesh(archGeo, trimMat);
+            arch.position.set(wx - side * 0.04, wheelRadius + 0.02, wz);
+            carGroup.add(arch);
+
+            // Tyre
             const tyre = new THREE.Mesh(tyreGeo, tyreMat);
             tyre.position.set(wx, wheelRadius, wz);
             tyre.castShadow = true;
             carGroup.add(tyre);
 
+            // Alloy Rim
             const rim = new THREE.Mesh(rimGeo, rimMat);
             rim.position.set(wx, wheelRadius, wz);
             carGroup.add(rim);
+
+            // Dark Centre Hub Cap
+            const hub = new THREE.Mesh(hubGeo, trimMat);
+            hub.position.set(wx, wheelRadius, wz);
+            carGroup.add(hub);
+
+            // Performance Brake Caliper visible through rim
+            const caliper = new THREE.Mesh(new THREE.BoxGeometry(0.285, wheelRadius * 0.36, wheelRadius * 0.28), caliperMat);
+            caliper.position.set(wx, wheelRadius + wheelRadius * 0.26, wz + 0.08);
+            carGroup.add(caliper);
         });
 
-        // Rear Spoiler for Supercars & Hot Hatches
-        if (vehicle.bodyStyle === 'supercar' || vehicle.category === 'Hot Hatch') {
-            const wing = new THREE.Mesh(new THREE.BoxGeometry(w * 0.88, 0.08, 0.26), trimMat);
-            wing.position.set(0, 0.36 + chassisHeight + 0.22, -l * 0.46);
+        // Rear Wing Spoiler for Supercars & Hot Hatches
+        if (vehicle.bodyStyle === 'supercar' || vehicle.category === 'Hot Hatch' || vehicle.tuned) {
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(w * 0.90, 0.07, 0.26), trimMat);
+            wing.position.set(0, cabinBaseY + 0.24, -l * 0.46);
             carGroup.add(wing);
+
+            [-w * 0.32, w * 0.32].forEach(stX => {
+                const strut = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.22, 0.16), trimMat);
+                strut.position.set(stX, cabinBaseY + 0.12, -l * 0.46);
+                carGroup.add(strut);
+            });
         }
 
         return carGroup;
@@ -1707,10 +2373,12 @@ class Dealership3DWorld {
 class CarEmpireGame {
     constructor() {
         this.selectedDifficulty = 'normal';
+        this.currentAccount = 'Guest Dealer';
         this.state = this.getDefaultState('CROYDON MOTORS LTD', 'normal');
         this.tickInterval = null;
         this.lastAuctionTickSec = null;
         this.autoSaveCounter = 0;
+        this.ACCOUNT_KEY = 'car_empire_uk_account_v2';
         this.STORAGE_KEY = 'car_empire_uk_v2_slots';
         this.ACTIVE_SLOT_KEY = 'car_empire_uk_v2_active';
     }
@@ -1718,6 +2386,8 @@ class CarEmpireGame {
     getDefaultState(companyName, difficulty) {
         const startCash = difficulty === 'easy' ? 85000 : difficulty === 'hard' ? 30000 : 50000;
         return {
+            version: GAME_VERSION,
+            accountOwner: this.currentAccount || 'Guest Dealer',
             saveId: 'EMP-' + Date.now().toString(36).toUpperCase(),
             lastSavedAt: new Date().toISOString(),
             companyName: companyName || 'CROYDON MOTORS LTD',
@@ -1744,7 +2414,9 @@ class CarEmpireGame {
                 sales: { level: 1, count: 1, wage: 110 },
                 mechanic: { level: 1, count: 1, wage: 125 },
                 inspector: { level: 1, count: 0, wage: 95 },
-                detailer: { level: 1, count: 0, wage: 85 }
+                detailer: { level: 1, count: 0, wage: 85 },
+                pricingManager: { level: 1, count: 0, wage: 135, autoEnabled: true },
+                headBuyer: { level: 1, count: 0, wage: 145, autoBidEnabled: true }
             },
             research: {
                 autoInspect: false,
@@ -1764,8 +2436,12 @@ class CarEmpireGame {
     }
 
     init() {
+        const savedAccount = localStorage.getItem(this.ACCOUNT_KEY);
+        if (savedAccount) this.currentAccount = savedAccount;
+        ui.updateAccountUI();
+
         const saves = this.getAllSaves();
-        const activeId = localStorage.getItem(this.ACTIVE_SLOT_KEY);
+        const activeId = localStorage.getItem(`${this.ACTIVE_SLOT_KEY}_${this.currentAccount}`);
         const existingSave = saves.find(s => s.saveId === activeId) || saves[0];
 
         if (existingSave) {
@@ -1776,6 +2452,25 @@ class CarEmpireGame {
             ui.openCareerManager(true);
         }
         this.startLoop();
+    }
+
+    loginAccount(rawName) {
+        const clean = (rawName || '').trim();
+        if (!clean) {
+            ui.showToast('Please enter a username or email to sign in.', 'amber');
+            return;
+        }
+        this.saveGame(false);
+        this.currentAccount = clean;
+        localStorage.setItem(this.ACCOUNT_KEY, this.currentAccount);
+        ui.updateAccountUI();
+
+        const saves = this.getAllSaves();
+        if (saves.length > 0) {
+            this.loadSaveSlot(saves[0].saveId, true);
+        }
+        ui.renderSavedCareersList();
+        ui.showToast(`Signed in as ${this.currentAccount}!`, 'emerald');
     }
 
     selectDifficulty(diff) {
@@ -1814,7 +2509,8 @@ class CarEmpireGame {
     getAllSaves() {
         try {
             const raw = localStorage.getItem(this.STORAGE_KEY);
-            return raw ? JSON.parse(raw) : [];
+            const all = raw ? JSON.parse(raw) : [];
+            return all.filter(s => (s.accountOwner || 'Guest Dealer') === this.currentAccount);
         } catch (e) {
             return [];
         }
@@ -1822,24 +2518,28 @@ class CarEmpireGame {
 
     saveGame(showNotification = false) {
         try {
+            this.state.version = GAME_VERSION;
+            this.state.accountOwner = this.currentAccount;
             this.state.lastSavedAt = new Date().toISOString();
-            const saves = this.getAllSaves();
-            const idx = saves.findIndex(s => s.saveId === this.state.saveId);
+
+            const raw = localStorage.getItem(this.STORAGE_KEY);
+            const all = raw ? JSON.parse(raw) : [];
+            const idx = all.findIndex(s => s.saveId === this.state.saveId);
             if (idx >= 0) {
-                saves[idx] = this.state;
+                all[idx] = this.state;
             } else {
-                saves.unshift(this.state);
+                all.unshift(this.state);
             }
-            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(saves));
-            localStorage.setItem(this.ACTIVE_SLOT_KEY, this.state.saveId);
+            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(all));
+            localStorage.setItem(`${this.ACTIVE_SLOT_KEY}_${this.currentAccount}`, this.state.saveId);
 
             const label = document.getElementById('settings-last-saved');
             if (label) {
                 const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                label.innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i>Synced at ${timeStr}`;
+                label.innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i>Saved at ${timeStr}`;
             }
             if (showNotification) {
-                ui.showToast('Empire saved & synced to your account cloud!', 'emerald');
+                ui.showToast(`Empire saved to "${this.currentAccount}"!`, 'emerald');
             }
         } catch (err) {
             console.warn('Save failed:', err);
@@ -1851,8 +2551,14 @@ class CarEmpireGame {
         const found = saves.find(s => s.saveId === saveId);
         if (!found) return;
 
-        this.state = { ...this.getDefaultState(found.companyName, found.difficulty), ...found };
-        localStorage.setItem(this.ACTIVE_SLOT_KEY, this.state.saveId);
+        const def = this.getDefaultState(found.companyName, found.difficulty);
+        this.state = {
+            ...def,
+            ...found,
+            staff: { ...def.staff, ...(found.staff || {}) },
+            research: { ...def.research, ...(found.research || {}) }
+        };
+        localStorage.setItem(`${this.ACTIVE_SLOT_KEY}_${this.currentAccount}`, this.state.saveId);
 
         if (!this.state.marketListings || this.state.marketListings.length === 0) {
             this.refreshMarketListings();
@@ -1874,10 +2580,61 @@ class CarEmpireGame {
     }
 
     deleteSaveSlot(saveId) {
-        let saves = this.getAllSaves().filter(s => s.saveId !== saveId);
-        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(saves));
-        ui.renderSavedCareersList();
-        ui.showToast('Saved career deleted.', 'amber');
+        try {
+            const raw = localStorage.getItem(this.STORAGE_KEY);
+            const all = raw ? JSON.parse(raw) : [];
+            const filtered = all.filter(s => s.saveId !== saveId);
+            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(filtered));
+            ui.renderSavedCareersList();
+            ui.showToast('Saved career deleted.', 'amber');
+        } catch (e) {}
+    }
+
+    exportSaveBackup() {
+        this.saveGame(false);
+        const code = btoa(unescape(encodeURIComponent(JSON.stringify(this.state))));
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(() => {
+                ui.showToast('Backup save code copied to clipboard! Paste it on any device to restore.', 'emerald');
+            }).catch(() => {
+                this.promptImportSaveBackup(code);
+            });
+        } else {
+            this.promptImportSaveBackup(code);
+        }
+    }
+
+    promptImportSaveBackup(prefill = '') {
+        const box = document.getElementById('restore-box');
+        const input = document.getElementById('restore-code-input');
+        if (box) box.classList.remove('hidden');
+        if (input && prefill) {
+            input.value = prefill;
+            input.select();
+        }
+    }
+
+    importSaveBackup(code) {
+        try {
+            const trimmed = (code || '').trim();
+            if (!trimmed) return;
+            const parsed = JSON.parse(decodeURIComponent(escape(atob(trimmed))));
+            if (!parsed || !parsed.companyName) throw new Error('Invalid code');
+            parsed.saveId = 'EMP-' + Date.now().toString(36).toUpperCase();
+            parsed.accountOwner = this.currentAccount;
+            const def = this.getDefaultState(parsed.companyName, parsed.difficulty || 'normal');
+            this.state = {
+                ...def,
+                ...parsed,
+                staff: { ...def.staff, ...(parsed.staff || {}) },
+                research: { ...def.research, ...(parsed.research || {}) }
+            };
+            this.saveGame(false);
+            this.loadSaveSlot(this.state.saveId, true);
+            ui.showToast(`Restored "${this.state.companyName}" (Day ${this.state.day})!`, 'emerald');
+        } catch (e) {
+            ui.showToast('Invalid backup code. Please copy the full save code and try again.', 'rose');
+        }
     }
 
     setSpeed(spd) {
@@ -1906,10 +2663,30 @@ class CarEmpireGame {
             this.endOfDaySummary();
         }
 
-        // Live Auction Countdown (ticks smoothly in real-time regardless of sim speed)
+        // Live Auction Countdown & Head Buyer Auto-Bid
         if (this.state.activeAuction) {
             this.state.activeAuction.timeLeft -= 0.25;
             const currentSec = Math.ceil(this.state.activeAuction.timeLeft);
+
+            // Automated Head Buyer Auction Agent
+            const buyer = this.state.staff.headBuyer;
+            if (
+                buyer && buyer.count > 0 && buyer.autoBidEnabled &&
+                this.state.activeAuction.highBidder !== 'You' &&
+                this.state.activeAuction.timeLeft > 1.5 &&
+                Math.random() < 0.22
+            ) {
+                const maxSafe = Math.round(this.state.activeAuction.vehicle.trueMarketValue * (0.80 + buyer.level * 0.03));
+                const stepBid = this.state.activeAuction.vehicle.trueMarketValue > 60000 ? 1000 : 250;
+                const nextBid = this.state.activeAuction.currentBid + stepBid;
+                if (nextBid <= maxSafe && this.state.cash >= nextBid + 2500 && this.state.inventory.length < this.state.maxForecourtBays + 2) {
+                    this.state.activeAuction.currentBid = nextBid;
+                    this.state.activeAuction.highBidder = 'You';
+                    if (this.state.activeAuction.timeLeft < 10) this.state.activeAuction.timeLeft = 10;
+                    ui.setLiveTicker(`Head Buyer Agent auto-bid £${nextBid.toLocaleString()} on ${this.state.activeAuction.vehicle.make} ${this.state.activeAuction.vehicle.model}!`);
+                    if (this.state.activeTab === 'auctions') ui.renderCurrentTab();
+                }
+            }
 
             if (this.state.activeAuction.timeLeft <= 0) {
                 this.resolveAuction();
@@ -1947,7 +2724,7 @@ class CarEmpireGame {
             this.spawnCustomer(forecourtCars);
         }
 
-        // Periodic auto-save to account cloud every ~25 seconds
+        // Periodic auto-save every ~25 seconds
         this.autoSaveCounter++;
         if (this.autoSaveCounter >= 100) {
             this.autoSaveCounter = 0;
@@ -1985,15 +2762,21 @@ class CarEmpireGame {
         const dailyWages = (this.state.staff.sales.count * this.state.staff.sales.wage) +
                            (this.state.staff.mechanic.count * this.state.staff.mechanic.wage) +
                            (this.state.staff.inspector.count * this.state.staff.inspector.wage) +
-                           (this.state.staff.detailer.count * this.state.staff.detailer.wage);
+                           (this.state.staff.detailer.count * this.state.staff.detailer.wage) +
+                           ((this.state.staff.pricingManager?.count || 0) * (this.state.staff.pricingManager?.wage || 135)) +
+                           ((this.state.staff.headBuyer?.count || 0) * (this.state.staff.headBuyer?.wage || 145));
         const siteRent = Math.round(180 * branch.trafficMult);
         const totalOverhead = dailyWages + siteRent;
 
         this.state.cash -= totalOverhead;
         this.recordLedger(`Day ${this.state.day - 1} Staff Wages & Forecourt Rates`, -totalOverhead, 'debit');
 
-        // Refresh used listings & rotate market trend every 3 days
+        // Refresh used listings & auto-optimise prices if Pricing Strategist hired
         this.refreshMarketListings();
+        if (this.state.staff.pricingManager?.count > 0 && this.state.staff.pricingManager?.autoEnabled) {
+            this.autoOptimizeAllPrices(true);
+        }
+
         if (this.state.day % 3 === 1) {
             const trends = [
                 { title: 'Summer Sun Drives Convertible & Coupe Surge', hotCategory: 'Sports', multiplier: 1.15 },
@@ -2114,7 +2897,7 @@ class CarEmpireGame {
         }
         auc.currentBid = nextBid;
         auc.highBidder = 'You';
-        if (auc.timeLeft < 10) auc.timeLeft = 10; // Anti-snipe extension
+        if (auc.timeLeft < 10) auc.timeLeft = 10;
         ui.renderCurrentTab();
     }
 
@@ -2123,7 +2906,7 @@ class CarEmpireGame {
         if (!auc) return;
 
         if (auc.highBidder === 'You' && this.state.cash >= auc.currentBid) {
-            const fee = Math.round(auc.currentBid * 0.04); // 4% buyer's premium
+            const fee = Math.round(auc.currentBid * 0.04);
             const totalCost = auc.currentBid + fee;
             this.state.cash -= totalCost;
 
@@ -2145,6 +2928,64 @@ class CarEmpireGame {
         }
 
         this.generateNewAuction();
+    }
+
+    // AUTOMATED EMPLOYEE ACTIONS
+    autoOptimizeAllPrices(silent = false) {
+        const pm = this.state.staff.pricingManager;
+        if (!pm || pm.count === 0) {
+            ui.showToast('Hire a Pricing & Valuation Strategist in Staff & R&D first!', 'amber');
+            return;
+        }
+        const levelBonus = 1.12 + (pm.level * 0.02);
+        const trendCat = this.state.marketTrend?.hotCategory;
+        let count = 0;
+        this.state.inventory.forEach(car => {
+            const trendMult = car.category === trendCat ? 1.05 : 1.0;
+            const ageDisc = car.daysInStock > 4 ? 0.96 : 1.0;
+            const optimal = Math.round((car.trueMarketValue * levelBonus * trendMult * ageDisc) / 50) * 50;
+            const floor = car.purchasePrice + car.prepSpent + 250;
+            car.retailPrice = Math.max(floor, optimal);
+            count++;
+        });
+        ui.updateAllHUD();
+        if (!silent) {
+            ui.showToast(`Pricing Strategist optimised prices across ${count} vehicle(s)!`, 'emerald');
+            ui.renderCurrentTab();
+        }
+    }
+
+    scoutBestMarketDeals() {
+        const hb = this.state.staff.headBuyer;
+        if (!hb || hb.count === 0) {
+            ui.showToast('Hire a Head Buyer & Auction Agent in Staff & R&D first!', 'amber');
+            return;
+        }
+        const fee = 250;
+        if (this.state.cash < fee) {
+            ui.showToast('Need £250 scouting retainer for your Head Buyer.', 'rose');
+            return;
+        }
+        this.state.cash -= fee;
+        this.refreshMarketListings();
+        const discountMult = Math.max(0.74, 0.84 - hb.level * 0.02);
+        this.state.marketListings.slice(0, 2).forEach(car => {
+            car.askingPrice = Math.round((car.trueMarketValue * discountMult) / 50) * 50;
+            car.sourceChannel = 'Head Buyer Off-Market Deal';
+            car.negotiated = true;
+        });
+        this.recordLedger('Head Buyer Off-Market Deal Scouting', -fee, 'debit');
+        ui.updateAllHUD();
+        ui.showToast('Head Buyer sourced 2 below-trade off-market bargains!', 'emerald');
+        ui.renderCurrentTab();
+    }
+
+    toggleStaffAutomation(role, prop) {
+        const member = this.state.staff[role];
+        if (!member) return;
+        member[prop] = !member[prop];
+        ui.renderCurrentTab();
+        ui.showToast(`${member[prop] ? 'Enabled' : 'Paused'} automated ${role === 'pricingManager' ? 'pricing' : 'auction bidding'}.`, 'sky');
     }
 
     // WORKSHOP & MOT ACTIONS
@@ -2233,7 +3074,6 @@ class CarEmpireGame {
         car.retailPrice = Math.round((car.trueMarketValue * 1.14) / 50) * 50;
         this.recordLedger(`Stage-2 Ceramic Valet & Detail: ${car.plate}`, -cost, 'debit');
 
-        // Rebuild 3D mesh for glossy clearcoat finish
         const oldMesh = world3d.vehicleMeshes.get(car.uid);
         if (oldMesh) {
             world3d.scene.remove(oldMesh);
@@ -2259,6 +3099,14 @@ class CarEmpireGame {
         car.trueMarketValue += 1100;
         car.retailPrice += 1450;
         this.recordLedger(`Stage 1 ECU Remap & Exhaust: ${car.plate}`, -cost, 'debit');
+
+        const oldMesh = world3d.vehicleMeshes.get(car.uid);
+        if (oldMesh) {
+            world3d.scene.remove(oldMesh);
+            world3d.vehicleMeshes.delete(car.uid);
+            world3d.syncForecourtVehicles(this.state.inventory);
+        }
+
         ui.updateAllHUD();
         ui.showToast(`Stage 1 Tune complete! Now producing ${car.bhp} BHP.`, 'purple');
         ui.renderCurrentTab();
@@ -2309,9 +3157,8 @@ class CarEmpireGame {
         const personas = ['First-Time Buyer', 'Family Upgrader', 'Commuter', 'Performance Enthusiast', 'Executive Lease Buyer', 'Collector'];
         const targetCar = forecourtCars[Math.floor(Math.random() * forecourtCars.length)];
 
-        // Pricing fairness affects offer willingness
         const priceRatio = targetCar.retailPrice / targetCar.trueMarketValue;
-        if (priceRatio > 1.32) return; // Overpriced, customer walks past
+        if (priceRatio > 1.32) return;
 
         const wantsFinance = Math.random() > 0.48;
         const hasTradeIn = Math.random() > 0.65 && this.state.inventory.length < this.state.maxForecourtBays + 1;
@@ -2397,18 +3244,14 @@ class CarEmpireGame {
         this.state.cash += netCashReceived;
         this.state.inventory.splice(carIdx, 1);
         this.state.visitors.splice(vIdx, 1);
-
-        // Remove any other visitors who were also looking at the same sold car
         this.state.visitors = this.state.visitors.filter(v => v.targetVehUid !== car.uid);
 
-        // Add Trade-In car to stock if accepted
         if (vis.tradeInCar) {
             vis.tradeInCar.purchasePrice = vis.tradeInAllowance;
             vis.tradeInCar.status = this.state.inventory.filter(c => c.status === 'forecourt').length < this.state.maxForecourtBays ? 'forecourt' : 'workshop';
             this.state.inventory.push(vis.tradeInCar);
         }
 
-        // Reputation & Satisfaction impact
         const hadUnfixedCritical = car.faults.some(f => f.severity === 'Critical' || f.severity === 'Major');
         if (hadUnfixedCritical) {
             this.state.reputation = Math.max(1.0, +(this.state.reputation - 0.15).toFixed(2));
@@ -2592,7 +3435,52 @@ class CarEmpireGame {
 class DealershipUI {
     constructor() {
         this.currentTab = 'world';
+        this.deferredInstallPrompt = null;
         this.initResponsiveLayoutSync();
+        this.initPWAInstallSupport();
+    }
+
+    initPWAInstallSupport() {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><path d="M112 296l34-92c8-22 28-36 52-36h116c24 0 44 14 52 36l34 92c14 6 24 20 24 36v44c0 12-10 22-22 22h-20c-12 0-22-10-22-22v-16H152v16c0 12-10 22-22 22h-20c-12 0-22-10-22-22v-44c0-16 10-30 24-36zm48-24h192l-22-60c-3-8-11-14-20-14H202c-9 0-17 6-20 14l-22 60zm-8 56a20 20 0 1 0 0-40 20 20 0 0 0 0 40zm208 0a20 20 0 1 0 0-40 20 20 0 0 0 0 40z" fill="#ffffff"/></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const appleIcon = document.getElementById('apple-touch-icon');
+        if (appleIcon) appleIcon.href = iconUrl;
+
+        const manifestData = {
+            name: 'Car Empire: Ultimate Automotive Tycoon',
+            short_name: 'Car Empire',
+            start_url: window.location.href,
+            display: 'standalone',
+            background_color: '#0b0f19',
+            theme_color: '#0b0f19',
+            icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+        const manifestEl = document.getElementById('pwa-manifest');
+        if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            this.deferredInstallPrompt = e;
+        });
+    }
+
+    async promptInstallApp() {
+        if (this.deferredInstallPrompt) {
+            this.deferredInstallPrompt.prompt();
+            const choice = await this.deferredInstallPrompt.userChoice;
+            if (choice.outcome === 'accepted') {
+                this.showToast('Installing Car Empire to your home screen!', 'emerald');
+            }
+            this.deferredInstallPrompt = null;
+            return;
+        }
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (isIOS) {
+            this.showToast('iOS: Tap the Share button at the bottom of Safari, then select "Add to Home Screen".', 'sky');
+        } else {
+            this.showToast('Android / Chrome: Tap browser menu (⋮) and select "Install app" or "Add to Home screen".', 'sky');
+        }
     }
 
     initResponsiveLayoutSync() {
@@ -2616,6 +3504,18 @@ class DealershipUI {
             new ResizeObserver(syncOffsets).observe(header);
         }
         window.addEventListener('resize', syncOffsets);
+    }
+
+    updateAccountUI() {
+        const acc = window.game ? game.currentAccount : 'Guest Dealer';
+        const hudEl = document.getElementById('hud-account-name');
+        const badgeEl = document.getElementById('account-status-badge');
+        const settingsEl = document.getElementById('settings-account-name');
+        const inputEl = document.getElementById('account-login-input');
+        if (hudEl) hudEl.textContent = acc;
+        if (badgeEl) badgeEl.innerHTML = `<i class="fa-solid fa-shield-halved mr-1"></i>Signed In: ${acc}`;
+        if (settingsEl) settingsEl.textContent = acc;
+        if (inputEl && acc !== 'Guest Dealer') inputEl.value = acc;
     }
 
     openTab(tabName) {
@@ -2683,6 +3583,7 @@ class DealershipUI {
             : 'INDEPENDENT TRADER';
         document.getElementById('hud-tier-badge').textContent = tierText;
 
+        this.updateAccountUI();
         this.updateClockHUD();
         this.updateCustomerAlertBar();
     }
@@ -2746,12 +3647,14 @@ class DealershipUI {
 
         if (id === 'settings-modal' && !el.classList.contains('hidden')) {
             const nameEl = document.getElementById('settings-active-name');
-            if (nameEl) nameEl.textContent = game.state.companyName;
+            if (nameEl) nameEl.textContent = `${game.state.companyName} (Day ${game.state.day})`;
+            this.updateAccountUI();
         }
     }
 
     openCareerManager(isInitialLaunch = false) {
         this.toggleModal('settings-modal', false);
+        this.updateAccountUI();
         this.renderSavedCareersList();
         const resumeBtn = document.getElementById('btn-close-career-modal');
         if (resumeBtn) {
@@ -2822,10 +3725,15 @@ class DealershipUI {
                     <h2 class="text-xl sm:text-2xl font-bold text-white">Dealership Stock & Forecourt</h2>
                     <p class="text-xs text-slate-400">Manage retail sticker prices, inspect provenance, or move vehicles into the preparation bays.</p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
                     <span class="text-xs bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl text-slate-300">
                         Forecourt: <strong class="text-white">${inv.filter(c => c.status === 'forecourt').length}/${game.state.maxForecourtBays}</strong>
                     </span>
+                    ${game.state.staff.pricingManager?.count > 0 ? `
+                        <button onclick="game.autoOptimizeAllPrices()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white transition">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Auto-Price Stock
+                        </button>
+                    ` : ''}
                     <button onclick="ui.openTab('sourcing')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">
                         <i class="fa-solid fa-plus mr-1"></i> Source Cars
                     </button>
@@ -2918,9 +3826,16 @@ class DealershipUI {
                     <h2 class="text-xl sm:text-2xl font-bold text-white">UK Vehicle Sourcing & Trade Network</h2>
                     <p class="text-xs text-slate-400">Inspect vehicle provenance, negotiate with sellers, and acquire stock for preparation.</p>
                 </div>
-                <button onclick="game.refreshMarketListings()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-sky-300 transition">
-                    <i class="fa-solid fa-rotate mr-1.5"></i>Refresh Trade Leads
-                </button>
+                <div class="flex items-center gap-2 flex-wrap">
+                    ${game.state.staff.headBuyer?.count > 0 ? `
+                        <button onclick="game.scoutBestMarketDeals()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white transition">
+                            <i class="fa-solid fa-user-secret mr-1.5"></i>Scout Bargains (£250)
+                        </button>
+                    ` : ''}
+                    <button onclick="game.refreshMarketListings()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-sky-300 transition">
+                        <i class="fa-solid fa-rotate mr-1.5"></i>Refresh Trade Leads
+                    </button>
+                </div>
             </div>
 
             <!-- Market Intelligence Banner -->
@@ -3004,14 +3919,21 @@ class DealershipUI {
         const car = auc.vehicle;
         const isWinning = auc.highBidder === 'You';
         return `
-            <div class="flex items-center justify-between mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div>
                     <h2 class="text-xl sm:text-2xl font-bold text-white">Live UK Remarketing Auction</h2>
                     <p class="text-xs text-slate-400">Real-time competitive bidding against rival dealers. Beware of uninspected mechanical faults!</p>
                 </div>
-                <button onclick="game.generateNewAuction()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300">
-                    Skip to Next Lot
-                </button>
+                <div class="flex items-center gap-2">
+                    ${game.state.staff.headBuyer?.count > 0 ? `
+                        <button onclick="game.toggleStaffAutomation('headBuyer', 'autoBidEnabled')" class="px-3 py-2 rounded-xl ${game.state.staff.headBuyer.autoBidEnabled ? 'bg-emerald-600/25 border border-emerald-500/50 text-emerald-300' : 'bg-slate-800 border border-slate-700 text-slate-400'} text-xs font-bold transition">
+                            <i class="fa-solid fa-robot mr-1"></i>Auto-Bid: ${game.state.staff.headBuyer.autoBidEnabled ? 'ON' : 'OFF'}
+                        </button>
+                    ` : ''}
+                    <button onclick="game.generateNewAuction()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300">
+                        Skip to Next Lot
+                    </button>
+                </div>
             </div>
 
             <div class="glass-panel rounded-3xl p-5 sm:p-7 border border-amber-500/40 max-w-4xl mx-auto">
@@ -3317,7 +4239,9 @@ class DealershipUI {
             { key: 'sales', title: 'Sales Executive Team', desc: 'Improves negotiation discounts & buyer offer ceilings.', icon: 'fa-user-tie', color: 'sky' },
             { key: 'mechanic', title: 'Master Technicians', desc: 'Reduces workshop parts & repair costs by 8% per level.', icon: 'fa-wrench', color: 'orange' },
             { key: 'inspector', title: 'Pre-Purchase Inspectors', desc: 'Automatically uncovers hidden faults upon vehicle arrival.', icon: 'fa-magnifying-glass', color: 'emerald' },
-            { key: 'detailer', title: 'Valeting & Detailing Bay', desc: 'Boosts customer satisfaction and showroom appeal.', icon: 'fa-sparkles', color: 'purple' }
+            { key: 'detailer', title: 'Valeting & Detailing Bay', desc: 'Boosts customer satisfaction and showroom appeal.', icon: 'fa-sparkles', color: 'purple' },
+            { key: 'pricingManager', title: 'Pricing & Valuation Strategist', desc: 'Automatically sets optimal retail sticker prices for max margin & fast turnover.', icon: 'fa-tags', color: 'cyan', autoProp: 'autoEnabled' },
+            { key: 'headBuyer', title: 'Head Buyer & Auction Agent', desc: 'Auto-bids on profitable auction lots & scouts off-market trade bargains.', icon: 'fa-gavel', color: 'amber', autoProp: 'autoBidEnabled' }
         ];
 
         const techItems = [
@@ -3328,7 +4252,7 @@ class DealershipUI {
         ];
 
         return `
-            <h2 class="text-xl sm:text-2xl font-bold text-white mb-5">Dealership Personnel & Automotive R&D</h2>
+            <h2 class="text-xl sm:text-2xl font-bold text-white mb-5">Dealership Personnel, Automation & Automotive R&D</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                 ${roles.map(role => {
                     const data = st[role.key];
@@ -3341,8 +4265,13 @@ class DealershipUI {
                                 <h3 class="text-sm font-bold text-white">${role.title}</h3>
                             </div>
                             <p class="text-xs text-slate-400 mt-1">${role.desc}</p>
-                            <div class="text-[11px] text-slate-300 mt-2">
-                                Status: <strong>${data.count === 0 ? 'Unstaffed' : `Level ${data.level} (£${data.wage}/day)`}</strong>
+                            <div class="text-[11px] text-slate-300 mt-2 flex items-center flex-wrap gap-2">
+                                <span>Status: <strong>${data.count === 0 ? 'Unstaffed' : `Level ${data.level} (£${data.wage}/day)`}</strong></span>
+                                ${role.autoProp && data.count > 0 ? `
+                                    <button onclick="game.toggleStaffAutomation('${role.key}', '${role.autoProp}')" class="px-2 py-0.5 rounded text-[10px] font-bold ${data[role.autoProp] ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
+                                        Auto: ${data[role.autoProp] ? 'ON' : 'OFF'}
+                                    </button>
+                                ` : ''}
                             </div>
                         </div>
                         <button onclick="game.upgradeStaff('${role.key}')" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shrink-0">
