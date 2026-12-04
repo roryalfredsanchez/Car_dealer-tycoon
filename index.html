@@ -107,7 +107,7 @@
                 <div class="flex items-center gap-2 flex-wrap">
                     <h1 id="hud-company-name" class="font-bold text-xs sm:text-sm tracking-tight text-white uppercase">CROYDON MOTORS LTD</h1>
                     <span id="hud-tier-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">INDEPENDENT TRADER</span>
-                    <span class="font-mono-num text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800/90 text-sky-400 border border-slate-700">v2.3.0</span>
+                    <span class="font-mono-num text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800/90 text-sky-400 border border-slate-700">v2.4.0</span>
                 </div>
                 <div class="flex items-center gap-2 text-[11px] text-slate-400">
                     <span id="hud-branch-name"><i class="fa-solid fa-location-dot text-sky-400 mr-1"></i>South London Forecourt</span>
@@ -289,7 +289,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">CAR EMPIRE</h2>
-                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">v2.3.0</span>
+                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">v2.4.0</span>
                         </div>
                         <p class="text-xs text-sky-400 font-semibold uppercase tracking-widest">Account Portal, Cloud Saves & Restore</p>
                     </div>
@@ -386,7 +386,7 @@
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-sliders text-sky-400 mr-2"></i>Settings, Saves & App</h3>
-                    <span class="font-mono-num text-[10px] text-slate-400">Build Version v2.3.0 • UK Automotive Sim</span>
+                    <span class="font-mono-num text-[10px] text-slate-400">Build Version v2.4.0 • UK Automotive Sim</span>
                 </div>
                 <button onclick="ui.toggleModal('settings-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
@@ -432,7 +432,7 @@
     <div id="toast-container" class="fixed bottom-20 sm:bottom-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
 <script>
-const GAME_VERSION = 'v2.3.0';
+const GAME_VERSION = 'v2.4.0';
 
 /**
  * ============================================================================
@@ -2416,7 +2416,8 @@ class CarEmpireGame {
                 inspector: { level: 1, count: 0, wage: 95 },
                 detailer: { level: 1, count: 0, wage: 85 },
                 pricingManager: { level: 1, count: 0, wage: 135, autoEnabled: true },
-                headBuyer: { level: 1, count: 0, wage: 145, autoBidEnabled: true }
+                headBuyer: { level: 1, count: 0, wage: 145, autoBidEnabled: true },
+                autoSalesCloser: { level: 1, count: 0, wage: 155, autoSellEnabled: true }
             },
             research: {
                 autoInspect: false,
@@ -2724,6 +2725,39 @@ class CarEmpireGame {
             this.spawnCustomer(forecourtCars);
         }
 
+        // Automated Sales Closer: negotiates & closes profitable customer deals automatically
+        const closer = this.state.staff.autoSalesCloser;
+        if (closer && closer.count > 0 && closer.autoSellEnabled && this.state.visitors.length > 0 && Math.random() < 0.14 * step) {
+            const vis = this.state.visitors[0];
+            const car = this.state.inventory.find(c => c.uid === vis.targetVehUid);
+            if (car) {
+                const costBasis = car.purchasePrice + car.prepSpent;
+                const minTargetProfit = Math.max(400, Math.round(costBasis * 0.08));
+                if (vis.offerPrice - costBasis >= minTargetProfit) {
+                    this.acceptCustomerDeal(vis.id, vis.wantsFinance);
+                } else if (vis.patience > 0) {
+                    this.counterCustomerOffer(vis.id);
+                }
+            }
+        }
+
+        // Automated Head Buyer: buys high-margin trade deals automatically when bays are open
+        const buyer = this.state.staff.headBuyer;
+        if (
+            buyer && buyer.count > 0 && buyer.autoBidEnabled &&
+            this.state.inventory.length < this.state.maxForecourtBays &&
+            this.state.marketListings.length > 0 &&
+            Math.random() < 0.06 * step
+        ) {
+            const bargain = this.state.marketListings.find(c =>
+                (c.trueMarketValue - c.askingPrice) >= 1200 &&
+                this.state.cash >= c.askingPrice + 5000
+            );
+            if (bargain) {
+                this.buyMarketVehicle(bargain.uid);
+            }
+        }
+
         // Periodic auto-save every ~25 seconds
         this.autoSaveCounter++;
         if (this.autoSaveCounter >= 100) {
@@ -2764,7 +2798,8 @@ class CarEmpireGame {
                            (this.state.staff.inspector.count * this.state.staff.inspector.wage) +
                            (this.state.staff.detailer.count * this.state.staff.detailer.wage) +
                            ((this.state.staff.pricingManager?.count || 0) * (this.state.staff.pricingManager?.wage || 135)) +
-                           ((this.state.staff.headBuyer?.count || 0) * (this.state.staff.headBuyer?.wage || 145));
+                           ((this.state.staff.headBuyer?.count || 0) * (this.state.staff.headBuyer?.wage || 145)) +
+                           ((this.state.staff.autoSalesCloser?.count || 0) * (this.state.staff.autoSalesCloser?.wage || 155));
         const siteRent = Math.round(180 * branch.trafficMult);
         const totalOverhead = dailyWages + siteRent;
 
@@ -2985,7 +3020,8 @@ class CarEmpireGame {
         if (!member) return;
         member[prop] = !member[prop];
         ui.renderCurrentTab();
-        ui.showToast(`${member[prop] ? 'Enabled' : 'Paused'} automated ${role === 'pricingManager' ? 'pricing' : 'auction bidding'}.`, 'sky');
+        const label = role === 'pricingManager' ? 'pricing' : role === 'headBuyer' ? 'auto-buying & bidding' : 'auto-selling';
+        ui.showToast(`${member[prop] ? 'Enabled' : 'Paused'} automated ${label}.`, 'sky');
     }
 
     // WORKSHOP & MOT ACTIONS
@@ -4241,7 +4277,8 @@ class DealershipUI {
             { key: 'inspector', title: 'Pre-Purchase Inspectors', desc: 'Automatically uncovers hidden faults upon vehicle arrival.', icon: 'fa-magnifying-glass', color: 'emerald' },
             { key: 'detailer', title: 'Valeting & Detailing Bay', desc: 'Boosts customer satisfaction and showroom appeal.', icon: 'fa-sparkles', color: 'purple' },
             { key: 'pricingManager', title: 'Pricing & Valuation Strategist', desc: 'Automatically sets optimal retail sticker prices for max margin & fast turnover.', icon: 'fa-tags', color: 'cyan', autoProp: 'autoEnabled' },
-            { key: 'headBuyer', title: 'Head Buyer & Auction Agent', desc: 'Auto-bids on profitable auction lots & scouts off-market trade bargains.', icon: 'fa-gavel', color: 'amber', autoProp: 'autoBidEnabled' }
+            { key: 'headBuyer', title: 'Auto-Buyer & Auction Agent', desc: 'Automatically buys profitable trade bargains & auto-bids at live auctions.', icon: 'fa-gavel', color: 'amber', autoProp: 'autoBidEnabled' },
+            { key: 'autoSalesCloser', title: 'Auto-Sales Showroom Closer', desc: 'Automatically negotiates with customers & closes profitable deals at the Sales Desk.', icon: 'fa-handshake-angle', color: 'emerald', autoProp: 'autoSellEnabled' }
         ];
 
         const techItems = [
