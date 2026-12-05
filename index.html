@@ -289,7 +289,6 @@
 
     <!-- Handover Camera Flash & Polaroid Keepsake -->
     <div id="handover-flash" class="fixed inset-0 bg-white opacity-0 pointer-events-none transition-opacity duration-300 z-40"></div>
-    <div id="handover-polaroid" class="hidden fixed left-1/2 bottom-24 w-52 bg-white p-2 pb-1.5 rounded-lg shadow-2xl z-40 -translate-x-1/2 -rotate-3"></div>
 
     <!-- Main Management Overlay Drawer -->
     <main id="main-panel" style="top: 108px;" class="hidden fixed bottom-0 left-12 sm:left-48 right-0 z-20 bg-slate-950/92 backdrop-blur-xl overflow-y-auto p-3 sm:p-6">
@@ -2061,9 +2060,20 @@ class Dealership3DWorld {
         const lt = new THREE.PointLight('#ffffff', 7, 30);
         lt.position.set(spot.x, 6, spot.z + 8);
         this.scene.add(lt);
+
+        const flashCone = new THREE.Mesh(
+            new THREE.ConeGeometry(4.2, 6.5, 16, 1, true),
+            new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false })
+        );
+        flashCone.position.set(spot.x + 2.2, 2.8, spot.z + 5.8);
+        flashCone.lookAt(spot.x, 1.3, spot.z + 1.5);
+        flashCone.rotateX(Math.PI / 2);
+        this.scene.add(flashCone);
+
         const url = this.captureSnapshot(spot.x, spot.z + 2.5);
         if (window.ui) ui.showHandoverPolaroid(url, info);
         yield* this.waitGen(job, 0.25);
+        this.scene.remove(flashCone);
         this.scene.remove(lt);
         yield* this.waitGen(job, 3.2);
 
@@ -4963,27 +4973,14 @@ class DealershipUI {
     }
 
     showHandoverPolaroid(url, info) {
-        const flash = document.getElementById('handover-flash');
-        if (flash) {
-            flash.style.opacity = '0.85';
-            setTimeout(() => { flash.style.opacity = '0'; }, 120);
-        }
         if (!url) return;
 
         this.handoverPhotos.unshift({ url, info });
         if (this.handoverPhotos.length > 12) this.handoverPhotos.length = 12;
 
-        const el = document.getElementById('handover-polaroid');
-        if (!el) return;
-        el.innerHTML = `
-            <img src="${url}" class="w-full h-36 object-cover rounded">
-            <div class="text-slate-900 text-xs font-bold mt-1.5">New owner: ${info.owner}</div>
-            <div class="text-slate-600 text-[11px] font-semibold">${info.car} • ${info.plate}</div>
-            <a href="${url}" download="new-owner-${info.plate}.jpg" class="text-[11px] font-semibold text-sky-600 hover:underline">Save photo</a>
-        `;
-        el.classList.remove('hidden');
-        clearTimeout(this._polaroidTimer);
-        this._polaroidTimer = setTimeout(() => { el.classList.add('hidden'); }, 9000);
+        if (this.currentTab === 'expansion') {
+            this.renderCurrentTab();
+        }
         this.showToast(`Keys handed to ${info.owner}!`, 'emerald');
     }
 
@@ -6263,8 +6260,8 @@ class DealershipUI {
         const themeObj = SCENERY_THEMES[BRANCH_THEME_MAP[activeBranch.id] || 'country'];
         const nextBayCost = 15000 + (s.maxForecourtBays - 6) * 5000;
         const photoGallery = this.handoverPhotos.map(p => `
-            <a href="${p.url}" download="owner-${p.info.plate}.jpg">
-                <img src="${p.url}" class="w-20 h-14 object-cover rounded-lg border border-slate-700 hover:border-sky-400 transition" title="${p.info.owner} - ${p.info.car}">
+            <a href="${p.url}" download="owner-${p.info.plate}.jpg" class="block">
+                <img src="${p.url}" class="w-11 h-8 object-cover rounded border border-slate-700/80 hover:border-sky-400 transition opacity-85 hover:opacity-100" title="${p.info.owner} - ${p.info.car} (${p.info.plate})">
             </a>
         `).join('');
 
@@ -6333,9 +6330,9 @@ class DealershipUI {
             </div>
 
             ${photoGallery ? `
-                <div class="glass-panel rounded-2xl p-4 mb-8 border border-slate-700/80">
-                    <div class="text-xs font-bold text-slate-200 mb-2"><i class="fa-solid fa-camera text-amber-400 mr-1.5"></i>New-Owner Handover Keepsakes (${this.handoverPhotos.length})</div>
-                    <div class="flex flex-wrap gap-2">${photoGallery}</div>
+                <div class="glass-panel rounded-xl px-3.5 py-2.5 mb-8 border border-slate-800/80 flex flex-wrap items-center gap-2.5">
+                    <span class="text-[11px] font-semibold text-slate-400"><i class="fa-solid fa-camera text-slate-400 mr-1"></i>Handover Snapshots (${this.handoverPhotos.length}):</span>
+                    <div class="flex flex-wrap gap-1.5">${photoGallery}</div>
                 </div>
             ` : ''}
 
