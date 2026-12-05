@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Car Empire">
     <link id="pwa-manifest" rel="manifest" href="">
     <link id="apple-touch-icon" rel="apple-touch-icon" href="">
-    <title>Car Empire: Ultimate Automotive Tycoon v4.2.1</title>
+    <title>Car Empire: Ultimate Automotive Tycoon v4.3.1</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -104,7 +104,7 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <h1 id="hud-company-name" class="font-bold text-xs sm:text-sm tracking-tight text-white uppercase truncate">CROYDON MOTORS LTD</h1>
-                        <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700 shrink-0">v4.2.2</span>
+                        <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700 shrink-0">v4.3.1</span>
                         <span id="hud-net-pill" onclick="syncEngine.manualSyncNow()" class="cursor-pointer font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0" title="Offline-First Sync Engine">
                             <i class="fa-solid fa-wifi mr-0.5"></i><span id="hud-net-label">ONLINE</span>
                         </span>
@@ -407,7 +407,7 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
                             <h2 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">CAR EMPIRE</h2>
-                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">v4.2.2</span>
+                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">v4.3.1</span>
                         </div>
                         <p class="text-[11px] sm:text-xs text-sky-400 font-semibold uppercase tracking-wider truncate">Account Portal, Offline Sync & Restore</p>
                     </div>
@@ -505,7 +505,7 @@
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-sliders text-sky-400 mr-2"></i>Settings, Sync & App</h3>
-                    <span class="font-mono-num text-[10px] text-slate-400">Build Version v4.2.2 • Unlockable 12-Bay Rental & Emergency Fleet Hub</span>
+                    <span class="font-mono-num text-[10px] text-slate-400">Build Version v4.3.1 • Full 3D Vehicle Mesh Integrity & One-Way Fleet Dispatches</span>
                 </div>
                 <button type="button" onclick="ui.toggleModal('settings-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
@@ -544,7 +544,7 @@
     <div id="toast-container" class="fixed bottom-24 sm:bottom-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
 <script>
-const GAME_VERSION = 'v4.2.2';
+const GAME_VERSION = 'v4.3.1';
 
 /**
  * ============================================================================
@@ -1555,6 +1555,7 @@ class Dealership3DWorld {
         exitLbl.position.set(this.exitRoadX, 0.28, 25.2);
         this.scene.add(exitLbl);
 
+        // One-Way Dual-Lane Highway (All traffic flows East -> West, left-to-right / right-to-left consistently)
         const roadGeo = new THREE.PlaneGeometry(360, 12);
         const roadMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.85 });
         const road = new THREE.Mesh(roadGeo, roadMat);
@@ -1570,6 +1571,10 @@ class Dealership3DWorld {
             dash.position.set(x, 0.07, 34);
             this.scene.add(dash);
         }
+
+        const oneWayRoadLbl = this.createGroundLabel('ONE-WAY DUAL CARRIAGEWAY >>>', '#0f172a', '#38bdf8', 9.5, 1.0);
+        oneWayRoadLbl.position.set(0, 0.08, 34);
+        this.scene.add(oneWayRoadLbl);
 
         this.scene.add(this.themeGroup);
 
@@ -1764,8 +1769,9 @@ class Dealership3DWorld {
         this.roadTraffic.forEach(t => this.scene.remove(t.mesh));
         this.roadTraffic = [];
 
-        const totalCars = includeBuses ? 10 : 6;
-        const trafficColors = ['#cbd5e1', '#1e293b', '#991b1b', '#1d4ed8', '#f8fafc', '#475569'];
+        // Strict One-Way Dual-Lane Highway: Both lanes travel West -> East (dir = 1)
+        const totalCars = includeBuses ? 10 : 7;
+        const trafficColors = ['#cbd5e1', '#1e293b', '#991b1b', '#1d4ed8', '#f8fafc', '#475569', '#0284c7'];
         for (let i = 0; i < totalCars; i++) {
             const isBus = includeBuses && i % 4 === 0;
             const dummyVeh = {
@@ -1781,11 +1787,11 @@ class Dealership3DWorld {
                 scale: isBus ? { w: 2.35, h: 2.65, l: 7.4 } : { w: 1.8, h: 1.5, l: 4.3 }
             };
             const mesh = this.createVehicleMesh(dummyVeh);
-            const lane = i % 2 === 0 ? 1 : -1;
-            mesh.position.set(-130 + i * 28, 0.06, lane === 1 ? 36.4 : 31.6);
-            mesh.rotation.y = lane === 1 ? Math.PI / 2 : -Math.PI / 2;
+            const laneZ = i % 2 === 0 ? 31.8 : 36.2;
+            mesh.position.set(-140 + i * 38, 0.06, laneZ);
+            mesh.rotation.y = Math.PI / 2;
             this.scene.add(mesh);
-            this.roadTraffic.push({ mesh, dir: lane, speed: isBus ? 10 : 13 + Math.random() * 5 });
+            this.roadTraffic.push({ mesh, dir: 1, speed: isBus ? 11 : (i % 2 === 0 ? 15.5 : 13.0) });
         }
     }
 
@@ -2058,6 +2064,7 @@ class Dealership3DWorld {
                 bodyStyle: unit.bodyStyle,
                 category: unit.category,
                 detailed: true,
+                isRental: true,
                 isEmergency: unit.isEmergency,
                 emergencyType: unit.emergencyType,
                 wheelPkg: unit.isEmergency ? 'chrome_dish' : 'oem',
@@ -2075,13 +2082,18 @@ class Dealership3DWorld {
         });
     }
 
+    /**
+     * Strict One-Way Rental & Emergency Dispatch Loop:
+     * Exits via West Rental Corridor -> South Perimeter -> East Outbound Exit Road -> Highway East (+X),
+     * then re-enters from West Highway (-X) -> Inbound One-Way Lane (x=15.2) -> North Collector -> Rental Bay!
+     */
     triggerRentalDispatchLoop(rentalItem) {
         if (!rentalItem || this.rentalTrips.some(t => t.rentalId === rentalItem.id)) return;
         const baseMesh = this.rentalMeshes.get(rentalItem.id);
         if (!baseMesh) return;
 
         const homePos = { x: baseMesh.position.x, z: baseMesh.position.z, rotY: baseMesh.rotation.y };
-        const exitCorridorX = -32.2;
+        const rentalCorridorX = -31.8;
         this.rentalTrips.push({
             rentalId: rentalItem.id,
             carMesh: baseMesh,
@@ -2089,21 +2101,62 @@ class Dealership3DWorld {
             stage: 'out_to_road',
             waypoints: [
                 { x: homePos.x, z: homePos.z + 2.6 },
-                { x: exitCorridorX, z: homePos.z + 2.6 },
-                { x: exitCorridorX, z: 25.0 },
-                { x: 41.5, z: 25.0 },
-                { x: 41.5, z: 31.6 }
+                { x: rentalCorridorX, z: homePos.z + 2.6 },
+                { x: rentalCorridorX, z: 24.8 },
+                { x: this.exitRoadX, z: 24.8 },
+                { x: this.exitRoadX, z: 31.8 }
             ],
             returnWaypoints: [
-                { x: this.entryRoadX, z: 31.6 },
+                { x: this.entryRoadX, z: 31.8 },
                 { x: this.entryRoadX, z: this.northCollectorZ },
-                { x: exitCorridorX, z: this.northCollectorZ },
-                { x: exitCorridorX, z: homePos.z + 2.6 },
+                { x: rentalCorridorX, z: this.northCollectorZ },
+                { x: rentalCorridorX, z: homePos.z + 2.6 },
                 { x: homePos.x, z: homePos.z + 2.6 },
                 { x: homePos.x, z: homePos.z }
             ],
             timer: 0
         });
+    }
+
+    /**
+     * Routine Mechanic Maintenance Run on Owned Rental & Emergency Fleet Vehicles
+     */
+    triggerRentalMaintenanceRun(rentalId, onFinished = null) {
+        const carMesh = this.rentalMeshes.get(rentalId);
+        const mech = this.staffAgents.find(a => a.role === 'mechanic' && !a.busy);
+        if (!carMesh || !mech) return false;
+        if (this.rentalTrips.some(t => t.rentalId === rentalId)) return false;
+
+        const homePos = { x: carMesh.position.x, z: carMesh.position.z, rotY: carMesh.rotation.y };
+        const rentalCorridorX = -31.8;
+        mech.busy = true;
+
+        this.activeChoreography.push({
+            type: 'rental_maintenance',
+            agent: mech,
+            vehicleUid: rentalId,
+            carMesh,
+            onFinished,
+            bayHome: homePos,
+            waypoints: [
+                { x: homePos.x, z: homePos.z + 2.6 },
+                { x: rentalCorridorX, z: homePos.z + 2.6 },
+                { x: rentalCorridorX, z: this.northCollectorZ },
+                { x: 8.0, z: this.northCollectorZ },
+                { x: 8.0, z: -15.5 }
+            ],
+            returnWaypoints: [
+                { x: 8.0, z: this.northCollectorZ },
+                { x: rentalCorridorX, z: this.northCollectorZ },
+                { x: rentalCorridorX, z: homePos.z + 2.6 },
+                { x: homePos.x, z: homePos.z + 2.6 },
+                { x: homePos.x, z: homePos.z }
+            ],
+            stage: 'walk_to_car',
+            timer: 0,
+            yieldTimer: 0
+        });
+        return true;
     }
 
     triggerTradeInCarArrival(tradeInCar) {
@@ -2114,9 +2167,10 @@ class Dealership3DWorld {
             return;
         }
 
+        // Approach from West Highway (-X) heading East (+X) into Inbound One-Way Lane (x=15.2)
         const mesh = this.createVehicleMesh(tradeInCar);
-        mesh.position.set(58, 0.06, 31.6);
-        mesh.rotation.y = -Math.PI / 2;
+        mesh.position.set(-64, 0.06, 31.8);
+        mesh.rotation.y = Math.PI / 2;
         this.scene.add(mesh);
         this.vehicleMeshes.set(tradeInCar.uid, mesh);
         slot.occupiedBy = tradeInCar.uid;
@@ -2131,7 +2185,7 @@ class Dealership3DWorld {
             carMesh: mesh,
             bayHome: { x: slot.x, z: slot.z, rotY: slot.rotY },
             waypoints: [
-                { x: this.entryRoadX, z: 31.6 },
+                { x: this.entryRoadX, z: 31.8 },
                 { x: this.entryRoadX, z: aisleSpot.z },
                 { x: aisleSpot.x, z: aisleSpot.z }
             ],
@@ -2648,12 +2702,13 @@ class Dealership3DWorld {
             scale: { w: 1.8, h: 1.44, l: 4.45 }
         });
 
-        carMesh.position.set(62, 0.06, 31.6);
-        carMesh.rotation.y = -Math.PI / 2;
+        // Approach from West Highway (-X -> +X) into Inbound One-Way Lane (x=15.2)
+        carMesh.position.set(-64, 0.06, 31.8);
+        carMesh.rotation.y = Math.PI / 2;
         this.scene.add(carMesh);
 
         const entryWaypoints = [
-            { x: this.entryRoadX, z: 31.6 },
+            { x: this.entryRoadX, z: 31.8 },
             { x: this.entryRoadX, z: cfg.queueSlots[0].z },
             { x: cfg.queueSlots[0].x, z: cfg.queueSlots[0].z },
             { x: cfg.parkSpot.x, z: cfg.parkSpot.z }
@@ -2664,40 +2719,11 @@ class Dealership3DWorld {
             carMesh,
             stage: 'to_bay',
             waypoints: entryWaypoints,
-            exitWaypoints: cfg.exitWaypoints.map(p => ({ ...p })),
+            exitWaypoints: cfg.exitWaypoints.map(p => ({ ...p, z: p.z === 31.6 ? 31.8 : p.z })),
             parkSpot: cfg.parkSpot,
             garageSpot: cfg.garageSpot || null,
             timer: 0
         });
-    }
-
-    triggerLocalizedPodiumFlash(stage = 'gold') {
-        if (stage === 'vip') this.vipFlashTimer = 0.85;
-        else this.podiumFlashTimer = 0.85;
-        if (window.soundEngine) soundEngine.playPodiumShutter();
-    }
-
-    spawnCelebrationConfetti(cx, cz, count = 36) {
-        const colors = ['#facc15', '#ef4444', '#38bdf8', '#22c55e', '#a855f7', '#ffffff'];
-        for (let i = 0; i < count; i++) {
-            const p = new THREE.Mesh(
-                new THREE.BoxGeometry(0.24, 0.06, 0.16),
-                new THREE.MeshBasicMaterial({ color: colors[i % colors.length] })
-            );
-            p.position.set(
-                cx + (Math.random() - 0.5) * 5.0,
-                4.8 + Math.random() * 2.5,
-                cz + (Math.random() - 0.5) * 5.0
-            );
-            this.scene.add(p);
-            this.confettiParticles.push({
-                mesh: p,
-                vy: -2.2 - Math.random() * 2.0,
-                vx: (Math.random() - 0.5) * 2.8,
-                vz: (Math.random() - 0.5) * 2.8,
-                life: 2.5
-            });
-        }
     }
 
     createForecourtBays() {
@@ -2777,7 +2803,7 @@ class Dealership3DWorld {
         roofCap.position.set(0, 0.35 + chassisHeight + cabinH * 0.92, -l * 0.05);
         carGroup.add(roofCap);
 
-        // Emergency Service Roof Lightbar (Blue/Red/Amber)
+        // Emergency Service Roof Lightbar & UK Battenburg Side Liveries
         if (vehicle.isEmergency) {
             const barY = 0.35 + chassisHeight + cabinH * 0.98;
             const leftBeacon = new THREE.Mesh(
@@ -2793,6 +2819,27 @@ class Dealership3DWorld {
             );
             rightBeacon.position.set(w * 0.20, barY, 0.1);
             carGroup.add(rightBeacon);
+
+            // Battenburg Chequer Stripes along both flanks
+            const stripeC1 = vehicle.emergencyType === 'ambulance' ? '#16a34a' : vehicle.emergencyType === 'fire' ? '#facc15' : '#facc15';
+            const stripeC2 = vehicle.emergencyType === 'ambulance' ? '#facc15' : vehicle.emergencyType === 'fire' ? '#dc2626' : '#1d4ed8';
+            for (let b = 0; b < 5; b++) {
+                const zOff = -l * 0.30 + b * (l * 0.15);
+                const matB = new THREE.MeshBasicMaterial({ color: b % 2 === 0 ? stripeC1 : stripeC2 });
+                [-w * 0.505, w * 0.505].forEach(sx => {
+                    const patch = new THREE.Mesh(new THREE.BoxGeometry(0.03, chassisHeight * 0.36, l * 0.14), matB);
+                    patch.position.set(sx, 0.35 + chassisHeight * 0.45, zOff);
+                    carGroup.add(patch);
+                });
+            }
+        } else if (vehicle.isRental) {
+            // Teal Fleet Hire Side Stripe
+            const rentalStripeMat = new THREE.MeshBasicMaterial({ color: '#14b8a6' });
+            [-w * 0.505, w * 0.505].forEach(sx => {
+                const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.03, chassisHeight * 0.22, l * 0.68), rentalStripeMat);
+                stripe.position.set(sx, 0.35 + chassisHeight * 0.42, 0);
+                carGroup.add(stripe);
+            });
         }
 
         if (aeroSpec.hasSplitter) {
@@ -3089,7 +3136,7 @@ class Dealership3DWorld {
                 { x: targetStage.x, z: targetStage.z }
             ],
             driveOffWaypoints: [
-                { x: targetStage.x, z: 31.6 }
+                { x: targetStage.x, z: 31.8 }
             ],
             stage: 'walk_to_car',
             timer: 0,
@@ -3172,8 +3219,7 @@ class Dealership3DWorld {
                 }
             }
         }
-
-        // Rental & Emergency Fleet Dispatches Driving Out to Road & Returning
+        // Rental & Emergency Fleet Dispatches Driving One-Way Out to Highway (+X) & Re-entering from West (-X)
         for (let i = this.rentalTrips.length - 1; i >= 0; i--) {
             const rTrip = this.rentalTrips[i];
             if (rTrip.stage === 'out_to_road') {
@@ -3183,10 +3229,11 @@ class Dealership3DWorld {
                 }
             } else if (rTrip.stage === 'on_duty') {
                 rTrip.carMesh.position.y = 0.06;
-                this.moveEntityToward(rTrip.carMesh, -155, 31.6, 15.0 * dt, true, dt);
+                this.moveEntityToward(rTrip.carMesh, 155, 31.8, 15.5 * dt, true, dt);
                 rTrip.timer -= dt;
-                if (rTrip.timer <= 0) {
-                    rTrip.carMesh.position.set(62, 0.06, 31.6);
+                if (rTrip.timer <= 0 || rTrip.carMesh.position.x >= 145) {
+                    rTrip.carMesh.position.set(-64, 0.06, 31.8);
+                    rTrip.carMesh.rotation.y = Math.PI / 2;
                     rTrip.stage = 'returning';
                 }
             } else if (rTrip.stage === 'returning') {
@@ -3252,8 +3299,8 @@ class Dealership3DWorld {
                 }
             } else if (trip.stage === 'on_main_road') {
                 carMesh.position.y = 0.06;
-                this.moveEntityToward(carMesh, -155, 31.6, 13.5 * dt, true, dt);
-                if (carMesh.position.x <= -145) {
+                this.moveEntityToward(carMesh, 155, 31.8, 14.5 * dt, true, dt);
+                if (carMesh.position.x >= 145) {
                     this.scene.remove(carMesh);
                     this.serviceTrips.splice(i, 1);
                 }
@@ -3373,13 +3420,50 @@ class Dealership3DWorld {
                     }
                 } else if (job.stage === 'buyer_on_main_road') {
                     carMesh.position.y = 0.06;
-                    this.moveEntityToward(carMesh, -155, 31.6, 15.0 * dt, true, dt);
-                    if (carMesh.position.x <= -45) {
+                    this.moveEntityToward(carMesh, 155, 31.8, 15.0 * dt, true, dt);
+                    if (carMesh.position.x >= 75) {
                         this.scene.remove(carMesh);
                         if (job.onComplete) job.onComplete();
                         job.stage = 'sales_walk_home';
                     }
                 } else if (job.stage === 'sales_walk_home') {
+                    this.animatePersonStride(agent.mesh, true, dt);
+                    if (this.moveEntityToward(agent.mesh, agent.homeX, agent.homeZ, 5.5 * dt, true, dt) < 0.35) {
+                        this.animatePersonStride(agent.mesh, false, dt);
+                        agent.busy = false;
+                        this.activeChoreography.splice(i, 1);
+                    }
+                }
+            } else if (job.type === 'rental_maintenance') {
+                if (job.stage === 'walk_to_car') {
+                    this.animatePersonStride(agent.mesh, true, dt);
+                    if (this.moveEntityToward(agent.mesh, bayHome.x + 1.6, bayHome.z, 5.8 * dt, true, dt) < 0.35) {
+                        agent.mesh.visible = false;
+                        job.stage = 'to_garage';
+                    }
+                } else if (job.stage === 'to_garage') {
+                    if (this.followWaypoints(carMesh, job.waypoints, 8.6 * dt, dt, job)) {
+                        carMesh.rotation.y = Math.PI;
+                        job.stage = 'working';
+                        job.timer = 2.2;
+                    }
+                } else if (job.stage === 'working') {
+                    job.timer -= dt;
+                    carMesh.position.y = 0.25 + Math.abs(Math.sin(elapsed * 18)) * 0.03;
+                    if (job.timer <= 0) {
+                        carMesh.position.y = 0.25;
+                        job.stage = 'from_garage';
+                    }
+                } else if (job.stage === 'from_garage') {
+                    if (this.followWaypoints(carMesh, job.returnWaypoints, 8.6 * dt, dt, job)) {
+                        carMesh.position.set(bayHome.x, 0.25, bayHome.z);
+                        carMesh.rotation.y = bayHome.rotY;
+                        agent.mesh.position.set(bayHome.x + 1.6, 0.25, bayHome.z);
+                        agent.mesh.visible = true;
+                        if (job.onFinished) job.onFinished();
+                        job.stage = 'walk_home';
+                    }
+                } else if (job.stage === 'walk_home') {
                     this.animatePersonStride(agent.mesh, true, dt);
                     if (this.moveEntityToward(agent.mesh, agent.homeX, agent.homeZ, 5.5 * dt, true, dt) < 0.35) {
                         this.animatePersonStride(agent.mesh, false, dt);
@@ -4078,10 +4162,22 @@ class CarEmpireGame {
         const rentalStaff = this.state.staff.rentalManager;
         const dispatchChance = (0.045 + (rentalStaff?.count || 0) * 0.03) * step;
         if (this.state.rentalUnlocked && (this.state.rentalFleet?.length || 0) > 0 && Math.random() < dispatchChance) {
-            const idleUnits = this.state.rentalFleet.filter(u => !world3d.rentalTrips.some(t => t.rentalId === u.id));
+            const idleUnits = this.state.rentalFleet.filter(
+                u => (u.condition ?? 100) >= 35
+                    && !world3d.rentalTrips.some(t => t.rentalId === u.id)
+                    && !world3d.activeChoreography.some(c => c.vehicleUid === u.id)
+            );
             if (idleUnits.length > 0) {
-                const rPick = idleUnits[Math.floor(Math.random() * idleUnits.length)];
-                world3d.triggerRentalDispatchLoop(rPick);
+                const chosen = idleUnits[Math.floor(Math.random() * idleUnits.length)];
+                world3d.triggerRentalDispatchLoop(chosen);
+            }
+        }
+
+        // Automatic Routine Mechanic Maintenance Check on Owned Rental & Emergency Fleet
+        if (this.state.rentalUnlocked && (this.state.rentalFleet?.length || 0) > 0 && Math.random() < 0.08 * step) {
+            const needsRoutine = this.state.rentalFleet.find(u => (u.condition ?? 100) < 76 && (u.condition ?? 100) >= 42);
+            if (needsRoutine) {
+                this.serviceRentalUnit(needsRoutine.id, true);
             }
         }
 
@@ -4414,15 +4510,23 @@ class CarEmpireGame {
         });
         if (passiveIncome > 0) {
             this.state.cash += passiveIncome;
-            this.recordLedger(`Site Facilities Passive Revenue`, passiveIncome, 'credit');
+            this.recordLedger('East Wing & Site Facilities Passive Income', passiveIncome, 'credit');
         }
 
-        // Daily Income from Rental & Emergency Service Fleet (Boosted by Rental Operations Staff!)
+        // Daily Income, Mileage & Wear Accumulation for Rental & Emergency Service Fleet
+        let rentalDailyTotal = 0;
         if (this.state.rentalUnlocked) {
             const rentalStaff = this.state.staff.rentalManager || { count: 0, level: 1 };
             const rentalStaffMult = 1 + (rentalStaff.count * 0.12) + ((rentalStaff.level - 1) * 0.08);
-            const rawRentalTotal = (this.state.rentalFleet || []).reduce((sum, r) => sum + (r.dailyRate || 0), 0);
-            const rentalDailyTotal = Math.round(rawRentalTotal * rentalStaffMult);
+            (this.state.rentalFleet || []).forEach(unit => {
+                unit.daysInService = (unit.daysInService || 0) + 1;
+                unit.mileage = (unit.mileage || 120) + (unit.isEmergency ? 210 : 145);
+                const wear = unit.isEmergency ? (7 + Math.floor(Math.random() * 5)) : (5 + Math.floor(Math.random() * 4));
+                unit.condition = Math.max(12, (unit.condition ?? 100) - wear);
+
+                const condEfficiency = unit.condition >= 60 ? 1.0 : unit.condition >= 35 ? 0.72 : 0.40;
+                rentalDailyTotal += Math.round((unit.dailyRate || 0) * rentalStaffMult * condEfficiency);
+            });
             if (rentalDailyTotal > 0) {
                 this.state.cash += rentalDailyTotal;
                 this.recordLedger(`Rental & Emergency Fleet Hire (${this.state.rentalFleet.length} units • ${rentalStaff.count} staff)`, rentalDailyTotal, 'credit');
@@ -5233,7 +5337,11 @@ class CarEmpireGame {
         const unit = {
             ...tpl,
             id: 'RNT-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
-            plate: generateUKPlate(2025)
+            plate: generateUKPlate(2025),
+            condition: 100,
+            mileage: Math.floor(40 + Math.random() * 120),
+            daysInService: 0,
+            totalMaintSpent: 0
         };
         this.state.rentalFleet.push(unit);
         this.recordLedger(`Acquired Rental Fleet Unit: ${tpl.name} (${unit.plate})`, -tpl.buyCost, 'debit');
@@ -5245,17 +5353,106 @@ class CarEmpireGame {
         ui.renderCurrentTab();
     }
 
+    getRentalLifecycleAdvice(unit) {
+        const cond = unit.condition ?? 100;
+        const miles = unit.mileage || 0;
+        const days = unit.daysInService || 0;
+        const scrapVal = Math.round(unit.buyCost * Math.max(0.18, (cond / 100) * 0.65));
+        const routineCost = Math.round(240 + (100 - cond) * 9);
+        const majorOverhaulCost = Math.round(unit.buyCost * 0.22);
+
+        if (cond < 35 || miles >= 95000 || days >= 45) {
+            return {
+                level: 'critical',
+                badge: 'ADVICE: SCRAP OR MAJOR OVERHAUL',
+                badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/50',
+                summary: `Heavy wear (${cond}% health • ${miles.toLocaleString()} mi). Major overhaul (£${majorOverhaulCost.toLocaleString()}) exceeds economical value—recommended to Scrap/Decommission for £${scrapVal.toLocaleString()}.`,
+                scrapVal,
+                routineCost,
+                majorOverhaulCost
+            };
+        }
+        if (cond < 65 || miles >= 55000 || days >= 25) {
+            return {
+                level: 'warning',
+                badge: 'ADVICE: BIG REPAIR OR SELL SOON',
+                badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/50',
+                summary: `High fleet usage (${cond}% health • ${miles.toLocaleString()} mi). Book a Big Overhaul (£${majorOverhaulCost.toLocaleString()}) or retire/scrap for £${scrapVal.toLocaleString()} before breakdown.`,
+                scrapVal,
+                routineCost,
+                majorOverhaulCost
+            };
+        }
+        if (cond < 88) {
+            return {
+                level: 'routine',
+                badge: 'ADVICE: ROUTINE MAINTENANCE DUE',
+                badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+                summary: `Routine oil, brake & tyre service (£${routineCost.toLocaleString()}) will restore peak 100% hire reliability.`,
+                scrapVal,
+                routineCost,
+                majorOverhaulCost
+            };
+        }
+        return {
+            level: 'healthy',
+            badge: 'PRIME FLEET CONDITION',
+            badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+            summary: `Operating at peak efficiency (${cond}% health • ${miles.toLocaleString()} mi).`,
+            scrapVal,
+            routineCost,
+            majorOverhaulCost
+        };
+    }
+
+    serviceRentalUnit(rentalId, isAutoRoutine = false) {
+        const unit = (this.state.rentalFleet || []).find(r => r.id === rentalId);
+        if (!unit) return;
+        const advice = this.getRentalLifecycleAdvice(unit);
+        const isBigRepair = (unit.condition ?? 100) < 55;
+        const cost = isBigRepair ? advice.majorOverhaulCost : advice.routineCost;
+
+        if (this.state.cash < cost) {
+            if (!isAutoRoutine) ui.showToast(`Insufficient funds! Need £${cost.toLocaleString()}.`, 'rose');
+            return;
+        }
+
+        const started = world3d.triggerRentalMaintenanceRun(rentalId, () => {
+            unit.condition = 100;
+            if (this.state.activeTab === 'rentals') ui.renderCurrentTab();
+        });
+        if (!started && isAutoRoutine) return;
+
+        this.state.cash -= cost;
+        unit.totalMaintSpent = (unit.totalMaintSpent || 0) + cost;
+        if (!started) unit.condition = 100;
+
+        const label = isBigRepair ? 'Major Fleet Overhaul' : 'Routine Fleet Service';
+        this.recordLedger(`${label}: ${unit.name} (${unit.plate})`, -cost, 'debit');
+        if (window.soundEngine) soundEngine.playWrenchUpgrade();
+        ui.updateAllHUD();
+
+        if (isAutoRoutine) {
+            ui.setLiveTicker(`MECHANIC ROUTINE SERVICE: Servicing rental unit ${unit.name} (${unit.plate}) in garage (-£${cost.toLocaleString()})!`);
+        } else {
+            ui.showToast(`Mechanic driving ${unit.name} into garage for ${label} (-£${cost.toLocaleString()})!`, 'emerald');
+            ui.renderCurrentTab();
+        }
+    }
+
     sellRentalVehicle(rentalId) {
         const idx = (this.state.rentalFleet || []).findIndex(r => r.id === rentalId);
         if (idx === -1) return;
         const unit = this.state.rentalFleet[idx];
-        const refund = Math.round(unit.buyCost * 0.72);
+        const advice = this.getRentalLifecycleAdvice(unit);
+        const refund = advice.scrapVal;
         this.state.cash += refund;
         this.state.rentalFleet.splice(idx, 1);
-        this.recordLedger(`Retired Rental Unit: ${unit.name} (${unit.plate})`, refund, 'credit');
+        this.recordLedger(`Scrapped / Decommissioned Fleet Unit: ${unit.name} (${unit.plate})`, refund, 'credit');
+        if (window.soundEngine) soundEngine.playCashRegister();
         world3d.syncRentalFleetVehicles(this.state.rentalFleet);
         ui.updateAllHUD();
-        ui.showToast(`Retired ${unit.name} for £${refund.toLocaleString()}.`, 'sky');
+        ui.showToast(`Decommissioned / Scrapped ${unit.name} for £${refund.toLocaleString()}.`, 'sky');
         ui.renderCurrentTab();
     }
 
@@ -6095,20 +6292,35 @@ class DealershipUI {
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         ${fleet.map(unit => {
                             const isOut = world3d.rentalTrips.some(t => t.rentalId === unit.id);
+                            const inGarage = world3d.activeChoreography.some(c => c.vehicleUid === unit.id && c.type === 'rental_maintenance');
+                            const cond = unit.condition ?? 100;
+                            const advice = game.getRentalLifecycleAdvice(unit);
                             return `
-                            <div class="bg-slate-900/90 border ${unit.isEmergency ? 'border-rose-500/50' : 'border-slate-700/80'} rounded-xl p-3 flex items-center justify-between gap-3">
+                            <div class="bg-slate-900/90 border ${advice.level === 'critical' ? 'border-rose-500/70' : unit.isEmergency ? 'border-rose-500/40' : 'border-slate-700/80'} rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
                                 <div>
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        ${this.renderPlateBadge(unit.plate)}
-                                        <span class="text-xs sm:text-sm font-bold text-white">${unit.name}</span>
-                                        ${unit.isEmergency ? `<span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">Emergency</span>` : ''}
-                                        <span class="text-[9px] font-bold px-2 py-0.5 rounded ${isOut ? 'bg-sky-500/20 text-sky-300' : 'bg-emerald-500/20 text-emerald-300'}">${isOut ? 'On Road Duty' : 'Parked in Bay'}</span>
+                                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            ${this.renderPlateBadge(unit.plate)}
+                                            <span class="text-xs sm:text-sm font-bold text-white">${unit.name}</span>
+                                        </div>
+                                        <span class="text-[9px] font-extrabold px-2 py-0.5 rounded border ${advice.badgeClass}">${advice.badge}</span>
                                     </div>
-                                    <div class="text-[11px] text-emerald-400 font-mono-num mt-1">Base Rate: +£${unit.dailyRate.toLocaleString()}/day</div>
+                                    <div class="flex items-center gap-3 text-[11px] mt-1.5 flex-wrap">
+                                        <span class="text-emerald-400 font-mono-num">Rate: +£${unit.dailyRate.toLocaleString()}/day</span>
+                                        <span class="text-slate-300 font-mono-num">Health: <strong class="${cond < 40 ? 'text-rose-400' : cond < 70 ? 'text-amber-400' : 'text-emerald-400'}">${cond}%</strong></span>
+                                        <span class="text-slate-400 font-mono-num">${(unit.mileage || 0).toLocaleString()} mi • ${unit.daysInService || 0}d</span>
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${inGarage ? 'bg-amber-500/20 text-amber-300' : isOut ? 'bg-sky-500/20 text-sky-300' : 'bg-slate-800 text-slate-300'}">${inGarage ? 'In Garage' : isOut ? 'On One-Way Duty' : 'Parked'}</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-300 mt-1.5 bg-slate-950/70 border border-slate-800/80 rounded-lg px-2.5 py-1.5">${advice.summary}</p>
                                 </div>
-                                <div class="flex items-center gap-1.5">
+                                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                    <button type="button" onclick="game.serviceRentalUnit('${unit.id}', false)" class="flex-1 py-1.5 px-2.5 rounded-xl ${cond < 55 ? 'bg-orange-600 hover:bg-orange-500' : 'bg-blue-600 hover:bg-blue-500'} text-white text-xs font-bold">
+                                        <i class="fa-solid fa-wrench mr-1"></i>${cond < 55 ? `Big Overhaul (£${advice.majorOverhaulCost.toLocaleString()})` : `Routine Service (£${advice.routineCost.toLocaleString()})`}
+                                    </button>
                                     <button type="button" onclick="world3d.triggerRentalDispatchLoop(game.state.rentalFleet.find(x => x.id === '${unit.id}'))" class="px-2.5 py-1.5 rounded-xl bg-sky-600/30 border border-sky-500/40 text-sky-200 text-xs font-bold">Dispatch</button>
-                                    <button type="button" onclick="game.sellRentalVehicle('${unit.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-900/70 text-slate-300 text-xs font-bold">Retire</button>
+                                    <button type="button" onclick="game.sellRentalVehicle('${unit.id}')" class="px-2.5 py-1.5 rounded-xl ${advice.level === 'critical' || advice.level === 'warning' ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-slate-800 hover:bg-rose-900/70 text-slate-300'} text-xs font-bold">
+                                        ${advice.level === 'critical' ? `Scrap (£${advice.scrapVal.toLocaleString()})` : `Retire (£${advice.scrapVal.toLocaleString()})`}
+                                    </button>
                                 </div>
                             </div>`;
                         }).join('')}
