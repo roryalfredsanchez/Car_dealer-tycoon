@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Car Empire">
     <link id="pwa-manifest" rel="manifest" href="">
     <link id="apple-touch-icon" rel="apple-touch-icon" href="">
-    <title>Car Empire: Ultimate Automotive Tycoon v2.9.0</title>
+    <title>Car Empire: Ultimate Automotive Tycoon v2.9.2</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -79,11 +79,11 @@
             z-index: 0;
             touch-action: none;
         }
-        .car-photo-frame img {
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+        .car-studio-frame svg {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .glass-card:hover .car-photo-frame img {
-            transform: scale(1.04);
+        .glass-card:hover .car-studio-frame svg {
+            transform: scale(1.03);
         }
     </style>
 </head>
@@ -102,7 +102,7 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
                         <h1 id="hud-company-name" class="font-bold text-xs sm:text-sm tracking-tight text-white uppercase truncate">CROYDON MOTORS LTD</h1>
-                        <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700 shrink-0">v2.9.0</span>
+                        <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700 shrink-0">v2.9.2</span>
                         <span id="hud-tier-badge" class="hidden md:inline text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">INDEPENDENT TRADER</span>
                     </div>
                     <div class="flex items-center gap-1.5 text-[10px] text-slate-400 truncate">
@@ -295,7 +295,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">CAR EMPIRE</h2>
-                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">v2.9.0</span>
+                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">v2.9.2</span>
                         </div>
                         <p class="text-xs text-sky-400 font-semibold uppercase tracking-widest">Account Portal, Cloud Saves & Restore</p>
                     </div>
@@ -392,7 +392,7 @@
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-sliders text-sky-400 mr-2"></i>Settings, Saves & App</h3>
-                    <span class="font-mono-num text-[10px] text-slate-400">Build Version v2.9.0 • Live Photo Engine</span>
+                    <span class="font-mono-num text-[10px] text-slate-400">Build Version v2.9.2 • Studio Car Art & Rarity Edition</span>
                 </div>
                 <button onclick="ui.toggleModal('settings-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
@@ -438,90 +438,90 @@
     <div id="toast-container" class="fixed bottom-24 sm:bottom-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
 <script>
-const GAME_VERSION = 'v2.9.0';
+const GAME_VERSION = 'v2.9.2';
 
 /**
  * ============================================================================
- * 1. EXPANDED REAL-WORLD AUTOMOTIVE DATABASE + VERIFIED REAL PHOTO QUERIES
+ * 1. EXPANDED REAL-WORLD AUTOMOTIVE DATABASE + RARITY CLASSIFICATIONS
  * ============================================================================
  */
 const VEHICLE_CATALOGUE = [
     // MAINSTREAM HATCHBACKS & COMPACTS
-    { id: 'ford_fiesta', make: 'Ford', model: 'Fiesta', wiki: 'Ford_Fiesta', search: 'Ford Fiesta ST-Line car', trim: '1.0 EcoBoost ST-Line', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2018, 2023], engine: '1.0L 3-Cyl Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 125, torqueNm: 170, basePrice: 11800, reliability: 82, demand: 92, scale: { w: 1.75, h: 1.45, l: 4.04 } },
-    { id: 'ford_focus_st', make: 'Ford', model: 'Focus ST', wiki: 'Ford_Focus_(fourth_generation)', search: 'Ford Focus ST car', trim: '2.3 EcoBoost Track Pack', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2025], engine: '2.3L EcoBoost Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 280, torqueNm: 420, basePrice: 24900, reliability: 85, demand: 91, scale: { w: 1.82, h: 1.45, l: 4.38 } },
-    { id: 'vw_golf_gti', make: 'Volkswagen', model: 'Golf', wiki: 'Volkswagen_Golf_Mk8', search: 'Volkswagen Golf GTI Mk8', trim: '2.0 TSI GTI Mk8', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2025], engine: '2.0L EA888 Turbo', fuel: 'Petrol', transmission: '7-Speed DSG', bhp: 245, torqueNm: 370, basePrice: 24500, reliability: 85, demand: 94, scale: { w: 1.79, h: 1.45, l: 4.28 } },
-    { id: 'vw_golf_r', make: 'Volkswagen', model: 'Golf R', wiki: 'Volkswagen_Golf_Mk8', search: 'Volkswagen Golf R Mk8', trim: '2.0 TSI 4MOTION 20 Years', category: 'Hot Hatch', tier: 'Premium', bodyStyle: 'hatchback', years: [2021, 2025], engine: '2.0L EA888 Evo4 Turbo', fuel: 'Petrol', transmission: '7-Speed DSG AWD', bhp: 333, torqueNm: 420, basePrice: 36500, reliability: 86, demand: 95, scale: { w: 1.79, h: 1.44, l: 4.29 } },
-    { id: 'toyota_yaris', make: 'Toyota', model: 'Yaris', wiki: 'Toyota_Yaris_(XP210)', search: 'Toyota Yaris XP210 hybrid', trim: '1.5 VVT-i Design Hybrid', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2025], engine: '1.5L Atkinson Hybrid', fuel: 'Hybrid', transmission: 'e-CVT Auto', bhp: 116, torqueNm: 141, basePrice: 15200, reliability: 97, demand: 90, scale: { w: 1.74, h: 1.47, l: 3.94 } },
-    { id: 'toyota_gr_yaris', make: 'Toyota', model: 'GR Yaris', wiki: 'Toyota_GR_Yaris', search: 'Toyota GR Yaris', trim: '1.6T Circuit Pack AWD', category: 'Hot Hatch', tier: 'Premium', bodyStyle: 'hatchback', years: [2021, 2025], engine: '1.6L G16E-GTS 3-Cyl Turbo', fuel: 'Petrol', transmission: '6-Speed iMT Manual', bhp: 261, torqueNm: 360, basePrice: 31800, reliability: 93, demand: 96, scale: { w: 1.80, h: 1.45, l: 3.99 } },
-    { id: 'honda_civic_typer', make: 'Honda', model: 'Civic', wiki: 'Honda_Civic_Type_R', search: 'Honda Civic Type R FL5', trim: '2.0 i-VTEC Type R', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2019, 2025], engine: '2.0L K20C1 VTEC Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 329, torqueNm: 420, basePrice: 34500, reliability: 94, demand: 93, scale: { w: 1.87, h: 1.41, l: 4.55 } },
-    { id: 'hyundai_i30n', make: 'Hyundai', model: 'i30 N', wiki: 'Hyundai_i30', search: 'Hyundai i30 N', trim: '2.0 T-GDi Performance DCT', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '2.0L Theta II Turbo', fuel: 'Petrol', transmission: '8-Speed N DCT', bhp: 280, torqueNm: 392, basePrice: 23800, reliability: 87, demand: 89, scale: { w: 1.79, h: 1.44, l: 4.34 } },
-    { id: 'kia_ceed', make: 'Kia', model: 'Ceed', wiki: 'Kia_Ceed', search: 'Kia Ceed GT-Line', trim: '1.5 T-GDi GT-Line', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.5L Smartstream Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 158, torqueNm: 253, basePrice: 14900, reliability: 91, demand: 86, scale: { w: 1.80, h: 1.44, l: 4.31 } },
-    { id: 'peugeot_208', make: 'Peugeot', model: '208', wiki: 'Peugeot_208', search: 'Peugeot 208 II', trim: '1.2 PureTech Allure Premium', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.2L PureTech Turbo', fuel: 'Petrol', transmission: '8-Speed EAT8 Auto', bhp: 130, torqueNm: 230, basePrice: 13600, reliability: 81, demand: 88, scale: { w: 1.74, h: 1.43, l: 4.05 } },
-    { id: 'renault_clio', make: 'Renault', model: 'Clio', wiki: 'Renault_Clio_V', search: 'Renault Clio V', trim: '1.6 E-Tech R.S. Line Hybrid', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.6L E-Tech Hybrid', fuel: 'Hybrid', transmission: 'Multi-Mode Auto', bhp: 145, torqueNm: 205, basePrice: 13900, reliability: 83, demand: 85, scale: { w: 1.79, h: 1.44, l: 4.05 } },
-    { id: 'seat_leon', make: 'SEAT', model: 'Leon', wiki: 'SEAT_León', search: 'SEAT Leon Mk4 FR', trim: '1.5 eTSI FR DSG', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.5L Mild-Hybrid TSI', fuel: 'Hybrid', transmission: '7-Speed DSG', bhp: 150, torqueNm: 250, basePrice: 16400, reliability: 84, demand: 87, scale: { w: 1.80, h: 1.45, l: 4.36 } },
-    { id: 'mini_cooper_s', make: 'MINI', model: 'Hatch 3-Door', wiki: 'Mini_Hatch', search: 'Mini Cooper S F56', trim: '2.0 Cooper S Sport', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2019, 2024], engine: '2.0L TwinPower Turbo', fuel: 'Petrol', transmission: '7-Speed Steptronic', bhp: 178, torqueNm: 280, basePrice: 17400, reliability: 84, demand: 88, scale: { w: 1.73, h: 1.41, l: 3.85 } },
-    { id: 'vauxhall_corsa', make: 'Vauxhall', model: 'Corsa', wiki: 'Opel_Corsa_F', search: 'Opel Corsa F', trim: '1.2 Turbo SRi Nav', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.2L PureTech Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 100, torqueNm: 205, basePrice: 10900, reliability: 80, demand: 87, scale: { w: 1.76, h: 1.43, l: 4.06 } },
-    { id: 'fiat_500', make: 'Fiat', model: '500', wiki: 'Fiat_500_(2007)', search: 'Fiat 500 Dolcevita', trim: '1.0 Mild Hybrid Dolcevita', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.0L FireFly Hybrid', fuel: 'Hybrid', transmission: '6-Speed Manual', bhp: 70, torqueNm: 92, basePrice: 9800, reliability: 79, demand: 86, scale: { w: 1.63, h: 1.49, l: 3.57 } },
-    { id: 'suzuki_swift', make: 'Suzuki', model: 'Swift', wiki: 'Suzuki_Swift', search: 'Suzuki Swift Sport', trim: '1.4 Boosterjet Sport Hybrid', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.4L K14D Hybrid Turbo', fuel: 'Hybrid', transmission: '6-Speed Manual', bhp: 129, torqueNm: 235, basePrice: 13200, reliability: 95, demand: 84, scale: { w: 1.73, h: 1.49, l: 3.89 } },
+    { id: 'ford_fiesta', make: 'Ford', model: 'Fiesta', rarity: 'Common', trim: '1.0 EcoBoost ST-Line', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2018, 2023], engine: '1.0L 3-Cyl Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 125, torqueNm: 170, basePrice: 11800, reliability: 82, demand: 92, scale: { w: 1.75, h: 1.45, l: 4.04 } },
+    { id: 'ford_focus_st', make: 'Ford', model: 'Focus ST', rarity: 'Desirable', trim: '2.3 EcoBoost Track Pack', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2025], engine: '2.3L EcoBoost Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 280, torqueNm: 420, basePrice: 24900, reliability: 85, demand: 91, scale: { w: 1.82, h: 1.45, l: 4.38 } },
+    { id: 'vw_golf_gti', make: 'Volkswagen', model: 'Golf', rarity: 'Popular', trim: '2.0 TSI GTI Mk8', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2025], engine: '2.0L EA888 Turbo', fuel: 'Petrol', transmission: '7-Speed DSG', bhp: 245, torqueNm: 370, basePrice: 24500, reliability: 85, demand: 94, scale: { w: 1.79, h: 1.45, l: 4.28 } },
+    { id: 'vw_golf_r', make: 'Volkswagen', model: 'Golf R', rarity: 'Desirable', trim: '2.0 TSI 4MOTION 20 Years', category: 'Hot Hatch', tier: 'Premium', bodyStyle: 'hatchback', years: [2021, 2025], engine: '2.0L EA888 Evo4 Turbo', fuel: 'Petrol', transmission: '7-Speed DSG AWD', bhp: 333, torqueNm: 420, basePrice: 36500, reliability: 86, demand: 95, scale: { w: 1.79, h: 1.44, l: 4.29 } },
+    { id: 'toyota_yaris', make: 'Toyota', model: 'Yaris', rarity: 'Common', trim: '1.5 VVT-i Design Hybrid', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2025], engine: '1.5L Atkinson Hybrid', fuel: 'Hybrid', transmission: 'e-CVT Auto', bhp: 116, torqueNm: 141, basePrice: 15200, reliability: 97, demand: 90, scale: { w: 1.74, h: 1.47, l: 3.94 } },
+    { id: 'toyota_gr_yaris', make: 'Toyota', model: 'GR Yaris', rarity: 'Rare Collectible', trim: '1.6T Circuit Pack AWD', category: 'Hot Hatch', tier: 'Premium', bodyStyle: 'hatchback', years: [2021, 2025], engine: '1.6L G16E-GTS 3-Cyl Turbo', fuel: 'Petrol', transmission: '6-Speed iMT Manual', bhp: 261, torqueNm: 360, basePrice: 31800, reliability: 93, demand: 96, scale: { w: 1.80, h: 1.45, l: 3.99 } },
+    { id: 'honda_civic_typer', make: 'Honda', model: 'Civic', rarity: 'Rare Collectible', trim: '2.0 i-VTEC Type R', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2019, 2025], engine: '2.0L K20C1 VTEC Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 329, torqueNm: 420, basePrice: 34500, reliability: 94, demand: 93, scale: { w: 1.87, h: 1.41, l: 4.55 } },
+    { id: 'hyundai_i30n', make: 'Hyundai', model: 'i30 N', rarity: 'Desirable', trim: '2.0 T-GDi Performance DCT', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '2.0L Theta II Turbo', fuel: 'Petrol', transmission: '8-Speed N DCT', bhp: 280, torqueNm: 392, basePrice: 23800, reliability: 87, demand: 89, scale: { w: 1.79, h: 1.44, l: 4.34 } },
+    { id: 'kia_ceed', make: 'Kia', model: 'Ceed', rarity: 'Common', trim: '1.5 T-GDi GT-Line', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.5L Smartstream Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 158, torqueNm: 253, basePrice: 14900, reliability: 91, demand: 86, scale: { w: 1.80, h: 1.44, l: 4.31 } },
+    { id: 'peugeot_208', make: 'Peugeot', model: '208', rarity: 'Common', trim: '1.2 PureTech Allure Premium', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.2L PureTech Turbo', fuel: 'Petrol', transmission: '8-Speed EAT8 Auto', bhp: 130, torqueNm: 230, basePrice: 13600, reliability: 81, demand: 88, scale: { w: 1.74, h: 1.43, l: 4.05 } },
+    { id: 'renault_clio', make: 'Renault', model: 'Clio', rarity: 'Common', trim: '1.6 E-Tech R.S. Line Hybrid', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.6L E-Tech Hybrid', fuel: 'Hybrid', transmission: 'Multi-Mode Auto', bhp: 145, torqueNm: 205, basePrice: 13900, reliability: 83, demand: 85, scale: { w: 1.79, h: 1.44, l: 4.05 } },
+    { id: 'seat_leon', make: 'SEAT', model: 'Leon', rarity: 'Common', trim: '1.5 eTSI FR DSG', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.5L Mild-Hybrid TSI', fuel: 'Hybrid', transmission: '7-Speed DSG', bhp: 150, torqueNm: 250, basePrice: 16400, reliability: 84, demand: 87, scale: { w: 1.80, h: 1.45, l: 4.36 } },
+    { id: 'mini_cooper_s', make: 'MINI', model: 'Hatch 3-Door', rarity: 'Popular', trim: '2.0 Cooper S Sport', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2019, 2024], engine: '2.0L TwinPower Turbo', fuel: 'Petrol', transmission: '7-Speed Steptronic', bhp: 178, torqueNm: 280, basePrice: 17400, reliability: 84, demand: 88, scale: { w: 1.73, h: 1.41, l: 3.85 } },
+    { id: 'vauxhall_corsa', make: 'Vauxhall', model: 'Corsa', rarity: 'Common', trim: '1.2 Turbo SRi Nav', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.2L PureTech Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 100, torqueNm: 205, basePrice: 10900, reliability: 80, demand: 87, scale: { w: 1.76, h: 1.43, l: 4.06 } },
+    { id: 'fiat_500', make: 'Fiat', model: '500', rarity: 'Common', trim: '1.0 Mild Hybrid Dolcevita', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.0L FireFly Hybrid', fuel: 'Hybrid', transmission: '6-Speed Manual', bhp: 70, torqueNm: 92, basePrice: 9800, reliability: 79, demand: 86, scale: { w: 1.63, h: 1.49, l: 3.57 } },
+    { id: 'suzuki_swift', make: 'Suzuki', model: 'Swift', rarity: 'Popular', trim: '1.4 Boosterjet Sport Hybrid', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.4L K14D Hybrid Turbo', fuel: 'Hybrid', transmission: '6-Speed Manual', bhp: 129, torqueNm: 235, basePrice: 13200, reliability: 95, demand: 84, scale: { w: 1.73, h: 1.49, l: 3.89 } },
 
     // SALOONS & ESTATES
-    { id: 'bmw_320d', make: 'BMW', model: '3 Series', wiki: 'BMW_3_Series_(G20)', search: 'BMW G20 3 Series M Sport', trim: '320d M Sport Saloon', category: 'Saloon', tier: 'Premium', bodyStyle: 'saloon', years: [2019, 2025], engine: '2.0L TwinPower Diesel', fuel: 'Diesel', transmission: '8-Speed ZF Auto', bhp: 190, torqueNm: 400, basePrice: 23800, reliability: 86, demand: 89, scale: { w: 1.83, h: 1.44, l: 4.71 } },
-    { id: 'bmw_m3_comp', make: 'BMW', model: 'M3 Competition', wiki: 'BMW_M3', search: 'BMW M3 G80 Competition', trim: '3.0 BiTurbo xDrive', category: 'Sports', tier: 'Premium', bodyStyle: 'saloon', years: [2021, 2026], engine: '3.0L S58 Twin-Turbo', fuel: 'Petrol', transmission: '8-Speed M Steptronic', bhp: 510, torqueNm: 650, basePrice: 64500, reliability: 87, demand: 95, scale: { w: 1.90, h: 1.43, l: 4.79 } },
-    { id: 'audi_a4_avant', make: 'Audi', model: 'A4 Avant', wiki: 'Audi_A4', search: 'Audi A4 B9 Avant', trim: '35 TFSI Black Edition', category: 'Estate', tier: 'Premium', bodyStyle: 'estate', years: [2020, 2025], engine: '2.0L Mild-Hybrid Turbo', fuel: 'Petrol', transmission: '7-Speed S tronic', bhp: 150, torqueNm: 270, basePrice: 25200, reliability: 85, demand: 86, scale: { w: 1.84, h: 1.46, l: 4.76 } },
-    { id: 'audi_rs6_avant', make: 'Audi', model: 'RS6 Avant', wiki: 'Audi_RS_6', search: 'Audi RS6 Avant C8', trim: '4.0 TFSI V8 Vorsprung', category: 'Estate', tier: 'Luxury', bodyStyle: 'estate', years: [2020, 2026], engine: '4.0L Twin-Turbo V8', fuel: 'Petrol', transmission: '8-Speed Tiptronic', bhp: 600, torqueNm: 800, basePrice: 89500, reliability: 84, demand: 96, scale: { w: 1.95, h: 1.46, l: 4.99 } },
-    { id: 'mercedes_c300', make: 'Mercedes-Benz', model: 'C-Class', wiki: 'Mercedes-Benz_C-Class_(W206)', search: 'Mercedes-Benz W206 C-Class', trim: 'C300 AMG Line Premium', category: 'Saloon', tier: 'Premium', bodyStyle: 'saloon', years: [2021, 2026], engine: '2.0L EQ Boost Turbo', fuel: 'Petrol', transmission: '9G-TRONIC Auto', bhp: 258, torqueNm: 400, basePrice: 31500, reliability: 84, demand: 90, scale: { w: 1.82, h: 1.44, l: 4.75 } },
-    { id: 'mercedes_e63s', make: 'Mercedes-Benz', model: 'AMG E63 S', wiki: 'Mercedes-Benz_E-Class_(W213)', search: 'Mercedes-AMG E63 S W213', trim: '4.0 V8 BiTurbo 4MATIC+ Final Edition', category: 'Sports', tier: 'Luxury', bodyStyle: 'saloon', years: [2020, 2025], engine: '4.0L M177 Handcrafted V8', fuel: 'Petrol', transmission: '9-Speed AMG SPEEDSHIFT', bhp: 612, torqueNm: 850, basePrice: 78500, reliability: 83, demand: 94, scale: { w: 1.88, h: 1.44, l: 4.98 } },
-    { id: 'skoda_octavia_vrs', make: 'Skoda', model: 'Octavia vRS', wiki: 'Škoda_Octavia', search: 'Skoda Octavia IV Combi RS', trim: '2.0 TSI Estate DSG', category: 'Estate', tier: 'Mainstream', bodyStyle: 'estate', years: [2020, 2024], engine: '2.0L TSI Turbo', fuel: 'Petrol', transmission: '7-Speed DSG', bhp: 245, torqueNm: 370, basePrice: 22400, reliability: 89, demand: 90, scale: { w: 1.83, h: 1.47, l: 4.70 } },
-    { id: 'volvo_v60', make: 'Volvo', model: 'V60', wiki: 'Volvo_V60', search: 'Volvo V60 Cross Country', trim: 'B4 Momentum Cross Country', category: 'Estate', tier: 'Premium', bodyStyle: 'estate', years: [2020, 2024], engine: '2.0L Mild-Hybrid', fuel: 'Petrol', transmission: '8-Speed Geartronic', bhp: 197, torqueNm: 300, basePrice: 24600, reliability: 90, demand: 85, scale: { w: 1.85, h: 1.49, l: 4.78 } },
-    { id: 'alfa_giulia_qf', make: 'Alfa Romeo', model: 'Giulia', wiki: 'Alfa_Romeo_Giulia_(952)', search: 'Alfa Romeo Giulia Quadrifoglio', trim: '2.9 V6 Bi-Turbo Quadrifoglio', category: 'Sports', tier: 'Premium', bodyStyle: 'saloon', years: [2019, 2024], engine: '2.9L Ferrari-Derived V6', fuel: 'Petrol', transmission: '8-Speed ZF Auto', bhp: 510, torqueNm: 600, basePrice: 48500, reliability: 76, demand: 91, scale: { w: 1.86, h: 1.42, l: 4.64 } },
-    { id: 'lexus_es300h', make: 'Lexus', model: 'ES 300h', wiki: 'Lexus_ES', search: 'Lexus ES 300h', trim: '2.5 Takumi Self-Charging Hybrid', category: 'Saloon', tier: 'Premium', bodyStyle: 'saloon', years: [2020, 2024], engine: '2.5L Atkinson Hybrid', fuel: 'Hybrid', transmission: 'e-CVT Auto', bhp: 218, torqueNm: 221, basePrice: 27900, reliability: 98, demand: 84, scale: { w: 1.86, h: 1.44, l: 4.97 } },
-    { id: 'tesla_model3', make: 'Tesla', model: 'Model 3', wiki: 'Tesla_Model_3', search: 'Tesla Model 3 car', trim: 'Dual Motor Long Range AWD', category: 'Electric', tier: 'Premium', bodyStyle: 'saloon', years: [2021, 2026], engine: 'Dual AC Induction Motors', fuel: 'Electric', transmission: 'Single-Speed Direct', bhp: 346, torqueNm: 510, basePrice: 26900, reliability: 88, demand: 85, scale: { w: 1.85, h: 1.44, l: 4.69 } },
+    { id: 'bmw_320d', make: 'BMW', model: '3 Series', rarity: 'Popular', trim: '320d M Sport Saloon', category: 'Saloon', tier: 'Premium', bodyStyle: 'saloon', years: [2019, 2025], engine: '2.0L TwinPower Diesel', fuel: 'Diesel', transmission: '8-Speed ZF Auto', bhp: 190, torqueNm: 400, basePrice: 23800, reliability: 86, demand: 89, scale: { w: 1.83, h: 1.44, l: 4.71 } },
+    { id: 'bmw_m3_comp', make: 'BMW', model: 'M3 Competition', rarity: 'Rare Collectible', trim: '3.0 BiTurbo xDrive', category: 'Sports', tier: 'Premium', bodyStyle: 'saloon', years: [2021, 2026], engine: '3.0L S58 Twin-Turbo', fuel: 'Petrol', transmission: '8-Speed M Steptronic', bhp: 510, torqueNm: 650, basePrice: 64500, reliability: 87, demand: 95, scale: { w: 1.90, h: 1.43, l: 4.79 } },
+    { id: 'audi_a4_avant', make: 'Audi', model: 'A4 Avant', rarity: 'Popular', trim: '35 TFSI Black Edition', category: 'Estate', tier: 'Premium', bodyStyle: 'estate', years: [2020, 2025], engine: '2.0L Mild-Hybrid Turbo', fuel: 'Petrol', transmission: '7-Speed S tronic', bhp: 150, torqueNm: 270, basePrice: 25200, reliability: 85, demand: 86, scale: { w: 1.84, h: 1.46, l: 4.76 } },
+    { id: 'audi_rs6_avant', make: 'Audi', model: 'RS6 Avant', rarity: 'Rare Collectible', trim: '4.0 TFSI V8 Vorsprung', category: 'Estate', tier: 'Luxury', bodyStyle: 'estate', years: [2020, 2026], engine: '4.0L Twin-Turbo V8', fuel: 'Petrol', transmission: '8-Speed Tiptronic', bhp: 600, torqueNm: 800, basePrice: 89500, reliability: 84, demand: 96, scale: { w: 1.95, h: 1.46, l: 4.99 } },
+    { id: 'mercedes_c300', make: 'Mercedes-Benz', model: 'C-Class', rarity: 'Popular', trim: 'C300 AMG Line Premium', category: 'Saloon', tier: 'Premium', bodyStyle: 'saloon', years: [2021, 2026], engine: '2.0L EQ Boost Turbo', fuel: 'Petrol', transmission: '9G-TRONIC Auto', bhp: 258, torqueNm: 400, basePrice: 31500, reliability: 84, demand: 90, scale: { w: 1.82, h: 1.44, l: 4.75 } },
+    { id: 'mercedes_e63s', make: 'Mercedes-Benz', model: 'AMG E63 S', rarity: 'Rare Collectible', trim: '4.0 V8 BiTurbo 4MATIC+ Final Edition', category: 'Sports', tier: 'Luxury', bodyStyle: 'saloon', years: [2020, 2025], engine: '4.0L M177 Handcrafted V8', fuel: 'Petrol', transmission: '9-Speed AMG SPEEDSHIFT', bhp: 612, torqueNm: 850, basePrice: 78500, reliability: 83, demand: 94, scale: { w: 1.88, h: 1.44, l: 4.98 } },
+    { id: 'skoda_octavia_vrs', make: 'Skoda', model: 'Octavia vRS', rarity: 'Popular', trim: '2.0 TSI Estate DSG', category: 'Estate', tier: 'Mainstream', bodyStyle: 'estate', years: [2020, 2024], engine: '2.0L TSI Turbo', fuel: 'Petrol', transmission: '7-Speed DSG', bhp: 245, torqueNm: 370, basePrice: 22400, reliability: 89, demand: 90, scale: { w: 1.83, h: 1.47, l: 4.70 } },
+    { id: 'volvo_v60', make: 'Volvo', model: 'V60', rarity: 'Popular', trim: 'B4 Momentum Cross Country', category: 'Estate', tier: 'Premium', bodyStyle: 'estate', years: [2020, 2024], engine: '2.0L Mild-Hybrid', fuel: 'Petrol', transmission: '8-Speed Geartronic', bhp: 197, torqueNm: 300, basePrice: 24600, reliability: 90, demand: 85, scale: { w: 1.85, h: 1.49, l: 4.78 } },
+    { id: 'alfa_giulia_qf', make: 'Alfa Romeo', model: 'Giulia', rarity: 'Rare Collectible', trim: '2.9 V6 Bi-Turbo Quadrifoglio', category: 'Sports', tier: 'Premium', bodyStyle: 'saloon', years: [2019, 2024], engine: '2.9L Ferrari-Derived V6', fuel: 'Petrol', transmission: '8-Speed ZF Auto', bhp: 510, torqueNm: 600, basePrice: 48500, reliability: 76, demand: 91, scale: { w: 1.86, h: 1.42, l: 4.64 } },
+    { id: 'lexus_es300h', make: 'Lexus', model: 'ES 300h', rarity: 'Desirable', trim: '2.5 Takumi Self-Charging Hybrid', category: 'Saloon', tier: 'Premium', bodyStyle: 'saloon', years: [2020, 2024], engine: '2.5L Atkinson Hybrid', fuel: 'Hybrid', transmission: 'e-CVT Auto', bhp: 218, torqueNm: 221, basePrice: 27900, reliability: 98, demand: 84, scale: { w: 1.86, h: 1.44, l: 4.97 } },
+    { id: 'tesla_model3', make: 'Tesla', model: 'Model 3', rarity: 'Popular', trim: 'Dual Motor Long Range AWD', category: 'Electric', tier: 'Premium', bodyStyle: 'saloon', years: [2021, 2026], engine: 'Dual AC Induction Motors', fuel: 'Electric', transmission: 'Single-Speed Direct', bhp: 346, torqueNm: 510, basePrice: 26900, reliability: 88, demand: 85, scale: { w: 1.85, h: 1.44, l: 4.69 } },
 
     // SUVs & CROSSOVERS
-    { id: 'nissan_qashqai', make: 'Nissan', model: 'Qashqai', wiki: 'Nissan_Qashqai', search: 'Nissan Qashqai J12', trim: '1.3 DiG-T N-Connecta', category: 'SUV', tier: 'Mainstream', bodyStyle: 'suv', years: [2021, 2025], engine: '1.3L Mild-Hybrid Turbo', fuel: 'Petrol', transmission: 'Xtronic Auto', bhp: 158, torqueNm: 270, basePrice: 19800, reliability: 86, demand: 93, scale: { w: 1.84, h: 1.62, l: 4.42 } },
-    { id: 'dacia_duster', make: 'Dacia', model: 'Duster', wiki: 'Dacia_Duster', search: 'Dacia Duster II', trim: '1.3 TCe Prestige 4x4', category: 'SUV', tier: 'Mainstream', bodyStyle: 'suv', years: [2020, 2024], engine: '1.3L Turbo Petrol', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 150, torqueNm: 250, basePrice: 12800, reliability: 88, demand: 89, scale: { w: 1.80, h: 1.69, l: 4.34 } },
-    { id: 'mazda_cx5', make: 'Mazda', model: 'CX-5', wiki: 'Mazda_CX-5', search: 'Mazda CX-5 KF', trim: '2.0 Skyactiv-G Sport Edition', category: 'SUV', tier: 'Mainstream', bodyStyle: 'suv', years: [2020, 2024], engine: '2.0L Naturally Aspirated', fuel: 'Petrol', transmission: '6-Speed Skyactiv-Drive', bhp: 165, torqueNm: 213, basePrice: 19400, reliability: 93, demand: 87, scale: { w: 1.84, h: 1.68, l: 4.55 } },
-    { id: 'landrover_defender', make: 'Land Rover', model: 'Defender 110', wiki: 'Land_Rover_Defender_(L663)', search: 'Land Rover Defender 110 L663', trim: '3.0 D250 X-Dynamic SE', category: 'SUV', tier: 'Premium', bodyStyle: 'suv', years: [2021, 2026], engine: '3.0L Ingenium Straight-6', fuel: 'Diesel', transmission: '8-Speed Auto AWD', bhp: 249, torqueNm: 570, basePrice: 54500, reliability: 77, demand: 95, scale: { w: 2.00, h: 1.96, l: 5.01 } },
-    { id: 'range_rover_autobiog', make: 'Land Rover', model: 'Range Rover', wiki: 'Range_Rover', search: 'Range Rover L460', trim: '4.4 P530 V8 Autobiography', category: 'Luxury', tier: 'Luxury', bodyStyle: 'suv', years: [2022, 2026], engine: '4.4L Twin-Turbo V8', fuel: 'Petrol', transmission: '8-Speed ZF AWD', bhp: 530, torqueNm: 750, basePrice: 108000, reliability: 75, demand: 96, scale: { w: 2.05, h: 1.87, l: 5.05 } },
-    { id: 'porsche_macan', make: 'Porsche', model: 'Macan', wiki: 'Porsche_Macan', search: 'Porsche Macan GTS', trim: '2.9T V6 GTS PDK', category: 'SUV', tier: 'Premium', bodyStyle: 'suv', years: [2021, 2026], engine: '2.9L Twin-Turbo V6', fuel: 'Petrol', transmission: '7-Speed PDK', bhp: 440, torqueNm: 550, basePrice: 58900, reliability: 89, demand: 92, scale: { w: 1.92, h: 1.60, l: 4.72 } },
-    { id: 'lambo_urus', make: 'Lamborghini', model: 'Urus', wiki: 'Lamborghini_Urus', search: 'Lamborghini Urus Performante', trim: '4.0 V8 BiTurbo Performante', category: 'SUV', tier: 'Luxury', bodyStyle: 'suv', years: [2021, 2026], engine: '4.0L Twin-Turbo V8', fuel: 'Petrol', transmission: '8-Speed Auto AWD', bhp: 666, torqueNm: 850, basePrice: 192000, reliability: 82, demand: 95, scale: { w: 2.02, h: 1.62, l: 5.11 } },
+    { id: 'nissan_qashqai', make: 'Nissan', model: 'Qashqai', rarity: 'Common', trim: '1.3 DiG-T N-Connecta', category: 'SUV', tier: 'Mainstream', bodyStyle: 'suv', years: [2021, 2025], engine: '1.3L Mild-Hybrid Turbo', fuel: 'Petrol', transmission: 'Xtronic Auto', bhp: 158, torqueNm: 270, basePrice: 19800, reliability: 86, demand: 93, scale: { w: 1.84, h: 1.62, l: 4.42 } },
+    { id: 'dacia_duster', make: 'Dacia', model: 'Duster', rarity: 'Common', trim: '1.3 TCe Prestige 4x4', category: 'SUV', tier: 'Mainstream', bodyStyle: 'suv', years: [2020, 2024], engine: '1.3L Turbo Petrol', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 150, torqueNm: 250, basePrice: 12800, reliability: 88, demand: 89, scale: { w: 1.80, h: 1.69, l: 4.34 } },
+    { id: 'mazda_cx5', make: 'Mazda', model: 'CX-5', rarity: 'Common', trim: '2.0 Skyactiv-G Sport Edition', category: 'SUV', tier: 'Mainstream', bodyStyle: 'suv', years: [2020, 2024], engine: '2.0L Naturally Aspirated', fuel: 'Petrol', transmission: '6-Speed Skyactiv-Drive', bhp: 165, torqueNm: 213, basePrice: 19400, reliability: 93, demand: 87, scale: { w: 1.84, h: 1.68, l: 4.55 } },
+    { id: 'landrover_defender', make: 'Land Rover', model: 'Defender 110', rarity: 'Desirable', trim: '3.0 D250 X-Dynamic SE', category: 'SUV', tier: 'Premium', bodyStyle: 'suv', years: [2021, 2026], engine: '3.0L Ingenium Straight-6', fuel: 'Diesel', transmission: '8-Speed Auto AWD', bhp: 249, torqueNm: 570, basePrice: 54500, reliability: 77, demand: 95, scale: { w: 2.00, h: 1.96, l: 5.01 } },
+    { id: 'range_rover_autobiog', make: 'Land Rover', model: 'Range Rover', rarity: 'Rare Collectible', trim: '4.4 P530 V8 Autobiography', category: 'Luxury', tier: 'Luxury', bodyStyle: 'suv', years: [2022, 2026], engine: '4.4L Twin-Turbo V8', fuel: 'Petrol', transmission: '8-Speed ZF AWD', bhp: 530, torqueNm: 750, basePrice: 108000, reliability: 75, demand: 96, scale: { w: 2.05, h: 1.87, l: 5.05 } },
+    { id: 'porsche_macan', make: 'Porsche', model: 'Macan', rarity: 'Desirable', trim: '2.9T V6 GTS PDK', category: 'SUV', tier: 'Premium', bodyStyle: 'suv', years: [2021, 2026], engine: '2.9L Twin-Turbo V6', fuel: 'Petrol', transmission: '7-Speed PDK', bhp: 440, torqueNm: 550, basePrice: 58900, reliability: 89, demand: 92, scale: { w: 1.92, h: 1.60, l: 4.72 } },
+    { id: 'lambo_urus', make: 'Lamborghini', model: 'Urus', rarity: 'Ultra-Rare Exotic', trim: '4.0 V8 BiTurbo Performante', category: 'SUV', tier: 'Luxury', bodyStyle: 'suv', years: [2021, 2026], engine: '4.0L Twin-Turbo V8', fuel: 'Petrol', transmission: '8-Speed Auto AWD', bhp: 666, torqueNm: 850, basePrice: 192000, reliability: 82, demand: 95, scale: { w: 2.02, h: 1.62, l: 5.11 } },
 
     // COMMERCIAL VANS
-    { id: 'ford_transit', make: 'Ford Commercial', model: 'Transit Custom', wiki: 'Ford_Transit_Custom', search: 'Ford Transit Custom van', trim: '2.0 EcoBlue 300 Limited L1H1', category: 'Commercial', tier: 'Commercial', bodyStyle: 'van', years: [2020, 2026], engine: '2.0L EcoBlue TDCi', fuel: 'Diesel', transmission: '6-Speed Manual', bhp: 130, torqueNm: 360, basePrice: 18500, reliability: 87, demand: 91, scale: { w: 1.98, h: 1.97, l: 4.97 } },
-    { id: 'merc_sprinter', make: 'Mercedes-Benz Vans', model: 'Sprinter', wiki: 'Mercedes-Benz_Sprinter', search: 'Mercedes-Benz Sprinter van', trim: '2.0 CDI 315 Progressive L2H2', category: 'Commercial', tier: 'Commercial', bodyStyle: 'van', years: [2020, 2025], engine: '2.0L OM654 Turbo Diesel', fuel: 'Diesel', transmission: '9G-TRONIC Auto', bhp: 150, torqueNm: 340, basePrice: 23900, reliability: 89, demand: 90, scale: { w: 2.02, h: 2.35, l: 5.93 } },
-    { id: 'vw_transporter', make: 'Volkswagen Commercial', model: 'Transporter T6.1', wiki: 'Volkswagen_Transporter_(T6)', search: 'Volkswagen Transporter T6.1', trim: '2.0 BiTDI Highline Kombi DSG', category: 'Commercial', tier: 'Commercial', bodyStyle: 'van', years: [2020, 2024], engine: '2.0L BiTDI Diesel', fuel: 'Diesel', transmission: '7-Speed DSG', bhp: 204, torqueNm: 450, basePrice: 29500, reliability: 88, demand: 94, scale: { w: 1.90, h: 1.99, l: 4.90 } },
+    { id: 'ford_transit', make: 'Ford Commercial', model: 'Transit Custom', rarity: 'Common', trim: '2.0 EcoBlue 300 Limited L1H1', category: 'Commercial', tier: 'Commercial', bodyStyle: 'van', years: [2020, 2026], engine: '2.0L EcoBlue TDCi', fuel: 'Diesel', transmission: '6-Speed Manual', bhp: 130, torqueNm: 360, basePrice: 18500, reliability: 87, demand: 91, scale: { w: 1.98, h: 1.97, l: 4.97 } },
+    { id: 'merc_sprinter', make: 'Mercedes-Benz Vans', model: 'Sprinter', rarity: 'Common', trim: '2.0 CDI 315 Progressive L2H2', category: 'Commercial', tier: 'Commercial', bodyStyle: 'van', years: [2020, 2025], engine: '2.0L OM654 Turbo Diesel', fuel: 'Diesel', transmission: '9G-TRONIC Auto', bhp: 150, torqueNm: 340, basePrice: 23900, reliability: 89, demand: 90, scale: { w: 2.02, h: 2.35, l: 5.93 } },
+    { id: 'vw_transporter', make: 'Volkswagen Commercial', model: 'Transporter T6.1', rarity: 'Popular', trim: '2.0 BiTDI Highline Kombi DSG', category: 'Commercial', tier: 'Commercial', bodyStyle: 'van', years: [2020, 2024], engine: '2.0L BiTDI Diesel', fuel: 'Diesel', transmission: '7-Speed DSG', bhp: 204, torqueNm: 450, basePrice: 29500, reliability: 88, demand: 94, scale: { w: 1.90, h: 1.99, l: 4.90 } },
 
     // CLASSIC COLLECTIBLES
-    { id: 'jaguar_etype', make: 'Jaguar', model: 'E-Type Series 1', wiki: 'Jaguar_E-Type', search: 'Jaguar E-Type coupe', trim: '4.2 Fixed Head Coupe', category: 'Classic', tier: 'Classic', bodyStyle: 'classic', years: [1965, 1968], engine: '4.2L XK Straight-6', fuel: 'Petrol', transmission: '4-Speed Synchromesh', bhp: 265, torqueNm: 384, basePrice: 78000, reliability: 65, demand: 89, scale: { w: 1.66, h: 1.22, l: 4.45 } },
-    { id: 'mini_cooper_classic', make: 'MINI', model: 'Classic Cooper 1.3i', wiki: 'Mini', search: 'Classic Mini Cooper car', trim: 'John Cooper Works Heritage', category: 'Classic', tier: 'Classic', bodyStyle: 'classic', years: [1996, 2000], engine: '1.3L A-Series Injection', fuel: 'Petrol', transmission: '4-Speed Manual', bhp: 63, torqueNm: 95, basePrice: 18500, reliability: 72, demand: 91, scale: { w: 1.41, h: 1.35, l: 3.05 } },
-    { id: 'subaru_impreza_22b', make: 'Subaru', model: 'Impreza P1 / 22B', wiki: 'Subaru_Impreza_WRX_STI', search: 'Subaru Impreza 22B STi', trim: '2.0 Turbo Prodrive Edition', category: 'Classic', tier: 'Classic', bodyStyle: 'saloon', years: [1998, 2001], engine: '2.0L EJ20 Boxer Turbo', fuel: 'Petrol', transmission: '5-Speed Close-Ratio', bhp: 280, torqueNm: 353, basePrice: 46500, reliability: 79, demand: 94, scale: { w: 1.77, h: 1.40, l: 4.35 } },
+    { id: 'jaguar_etype', make: 'Jaguar', model: 'E-Type Series 1', rarity: 'Ultra-Rare Exotic', trim: '4.2 Fixed Head Coupe', category: 'Classic', tier: 'Classic', bodyStyle: 'classic', years: [1965, 1968], engine: '4.2L XK Straight-6', fuel: 'Petrol', transmission: '4-Speed Synchromesh', bhp: 265, torqueNm: 384, basePrice: 78000, reliability: 65, demand: 89, scale: { w: 1.66, h: 1.22, l: 4.45 } },
+    { id: 'mini_cooper_classic', make: 'MINI', model: 'Classic Cooper 1.3i', rarity: 'Rare Collectible', trim: 'John Cooper Works Heritage', category: 'Classic', tier: 'Classic', bodyStyle: 'classic', years: [1996, 2000], engine: '1.3L A-Series Injection', fuel: 'Petrol', transmission: '4-Speed Manual', bhp: 63, torqueNm: 95, basePrice: 18500, reliability: 72, demand: 91, scale: { w: 1.41, h: 1.35, l: 3.05 } },
+    { id: 'subaru_impreza_22b', make: 'Subaru', model: 'Impreza P1 / 22B', rarity: 'Ultra-Rare Exotic', trim: '2.0 Turbo Prodrive Edition', category: 'Classic', tier: 'Classic', bodyStyle: 'saloon', years: [1998, 2001], engine: '2.0L EJ20 Boxer Turbo', fuel: 'Petrol', transmission: '5-Speed Close-Ratio', bhp: 280, torqueNm: 353, basePrice: 46500, reliability: 79, demand: 94, scale: { w: 1.77, h: 1.40, l: 4.35 } },
 
     // LUXURY, PERFORMANCE & SUPERCARS
-    { id: 'porsche_911', make: 'Porsche', model: '911 Carrera S', wiki: 'Porsche_992', search: 'Porsche 911 992 Carrera S', trim: '3.0T (992) PDK', category: 'Sports', tier: 'Premium', bodyStyle: 'coupe', years: [2020, 2026], engine: '3.0L Twin-Turbo Flat-6', fuel: 'Petrol', transmission: '8-Speed PDK', bhp: 450, torqueNm: 530, basePrice: 88500, reliability: 92, demand: 96, scale: { w: 1.85, h: 1.30, l: 4.52 } },
-    { id: 'porsche_gt3rs', make: 'Porsche', model: '911 GT3 RS', wiki: 'Porsche_911_GT3', search: 'Porsche 911 GT3 RS 992', trim: '4.0 Weissach Package PDK', category: 'Supercar', tier: 'Luxury', bodyStyle: 'supercar', years: [2022, 2026], engine: '4.0L Naturally Aspirated Flat-6', fuel: 'Petrol', transmission: '7-Speed PDK', bhp: 525, torqueNm: 465, basePrice: 228000, reliability: 91, demand: 98, scale: { w: 1.90, h: 1.28, l: 4.57 } },
-    { id: 'lotus_emira', make: 'Lotus', model: 'Emira', wiki: 'Lotus_Emira', search: 'Lotus Emira car', trim: '3.5 V6 First Edition Manual', category: 'Sports', tier: 'Premium', bodyStyle: 'coupe', years: [2022, 2026], engine: '3.5L Supercharged V6', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 400, torqueNm: 420, basePrice: 67500, reliability: 84, demand: 91, scale: { w: 1.89, h: 1.22, l: 4.41 } },
-    { id: 'aston_vantage', make: 'Aston Martin', model: 'Vantage', wiki: 'Aston_Martin_Vantage_(2018)', search: 'Aston Martin Vantage 2018', trim: '4.0 V8 F1 Edition', category: 'Luxury', tier: 'Luxury', bodyStyle: 'coupe', years: [2021, 2026], engine: '4.0L Twin-Turbo V8', fuel: 'Petrol', transmission: '8-Speed ZF Auto', bhp: 535, torqueNm: 685, basePrice: 112000, reliability: 81, demand: 90, scale: { w: 1.94, h: 1.27, l: 4.46 } },
-    { id: 'bentley_cont_gt', make: 'Bentley', model: 'Continental GT', wiki: 'Bentley_Continental_GT', search: 'Bentley Continental GT', trim: '6.0 W12 Mulliner Driving Spec', category: 'Luxury', tier: 'Luxury', bodyStyle: 'coupe', years: [2020, 2026], engine: '6.0L Twin-Turbo W12', fuel: 'Petrol', transmission: '8-Speed Dual-Clutch', bhp: 659, torqueNm: 900, basePrice: 148000, reliability: 85, demand: 92, scale: { w: 1.96, h: 1.40, l: 4.85 } },
-    { id: 'ferrari_f8', make: 'Ferrari', model: 'F8 Tributo', wiki: 'Ferrari_F8', search: 'Ferrari F8 Tributo', trim: '3.9T V8 F1 DCT', category: 'Supercar', tier: 'Luxury', bodyStyle: 'supercar', years: [2020, 2025], engine: '3.9L Twin-Turbo V8', fuel: 'Petrol', transmission: '7-Speed F1 DCT', bhp: 720, torqueNm: 770, basePrice: 215000, reliability: 83, demand: 97, scale: { w: 1.98, h: 1.21, l: 4.61 } },
-    { id: 'ferrari_296gtb', make: 'Ferrari', model: '296 GTB', wiki: 'Ferrari_296_GTB', search: 'Ferrari 296 GTB', trim: '3.0 V6 Plug-In Hybrid Assetto Fiorano', category: 'Supercar', tier: 'Luxury', bodyStyle: 'supercar', years: [2022, 2026], engine: '3.0L Twin-Turbo V6 + Hybrid', fuel: 'Hybrid', transmission: '8-Speed F1 DCT', bhp: 830, torqueNm: 740, basePrice: 248000, reliability: 84, demand: 98, scale: { w: 1.96, h: 1.19, l: 4.56 } },
-    { id: 'lambo_huracan', make: 'Lamborghini', model: 'Huracán EVO', wiki: 'Lamborghini_Huracán', search: 'Lamborghini Huracan EVO', trim: '5.2 V10 LP 640-4 LDF', category: 'Supercar', tier: 'Luxury', bodyStyle: 'supercar', years: [2020, 2025], engine: '5.2L Naturally Aspirated V10', fuel: 'Petrol', transmission: '7-Speed LDF', bhp: 640, torqueNm: 600, basePrice: 189000, reliability: 84, demand: 96, scale: { w: 1.93, h: 1.16, l: 4.52 } },
-    { id: 'mclaren_720s', make: 'McLaren', model: '720S', wiki: 'McLaren_720S', search: 'McLaren 720S', trim: '4.0T V8 Performance SSG', category: 'Supercar', tier: 'Luxury', bodyStyle: 'supercar', years: [2019, 2025], engine: '4.0L M840T Twin-Turbo V8', fuel: 'Petrol', transmission: '7-Speed SSG', bhp: 720, torqueNm: 770, basePrice: 174000, reliability: 78, demand: 94, scale: { w: 1.93, h: 1.19, l: 4.54 } }
+    { id: 'porsche_911', make: 'Porsche', model: '911 Carrera S', rarity: 'Rare Collectible', trim: '3.0T (992) PDK', category: 'Sports', tier: 'Premium', bodyStyle: 'coupe', years: [2020, 2026], engine: '3.0L Twin-Turbo Flat-6', fuel: 'Petrol', transmission: '8-Speed PDK', bhp: 450, torqueNm: 530, basePrice: 88500, reliability: 92, demand: 96, scale: { w: 1.85, h: 1.30, l: 4.52 } },
+    { id: 'porsche_gt3rs', make: 'Porsche', model: '911 GT3 RS', rarity: 'Ultra-Rare Exotic', trim: '4.0 Weissach Package PDK', category: 'Supercar', tier: 'Luxury', bodyStyle: 'supercar', years: [2022, 2026], engine: '4.0L Naturally Aspirated Flat-6', fuel: 'Petrol', transmission: '7-Speed PDK', bhp: 525, torqueNm: 465, basePrice: 228000, reliability: 91, demand: 98, scale: { w: 1.90, h: 1.28, l: 4.57 } },
+    { id: 'lotus_emira', make: 'Lotus', model: 'Emira', rarity: 'Rare Collectible', trim: '3.5 V6 First Edition Manual', category: 'Sports', tier: 'Premium', bodyStyle: 'coupe', years: [2022, 2026], engine: '3.5L Supercharged V6', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 400, torqueNm: 420, basePrice: 67500, reliability: 84, demand: 91, scale: { w: 1.89, h: 1.22, l: 4.41 } },
+    { id: 'aston_vantage', make: 'Aston Martin', model: 'Vantage', rarity: 'Rare Collectible', trim: '4.0 V8 F1 Edition', category: 'Luxury', tier: 'Luxury', bodyStyle: 'coupe', years: [2021, 2026], engine: '4.0L Twin-Turbo V8', fuel: 'Petrol', transmission: '8-Speed ZF Auto', bhp: 535, torqueNm: 685, basePrice: 112000, reliability: 81, demand: 90, scale: { w: 1.94, h: 1.27, l: 4.46 } },
+    { id: 'bentley_cont_gt', make: 'Bentley', model: 'Continental GT', rarity: 'Rare Collectible', trim: '6.0 W12 Mulliner Driving Spec', category: 'Luxury', tier: 'Luxury', bodyStyle: 'coupe', years: [2020, 2026], engine: '6.0L Twin-Turbo W12', fuel: 'Petrol', transmission: '8-Speed Dual-Clutch', bhp: 659, torqueNm: 900, basePrice: 148000, reliability: 85, demand: 92, scale: { w: 1.96, h: 1.40, l: 4.85 } },
+    { id: 'ferrari_f8', make: 'Ferrari', model: 'F8 Tributo', rarity: 'Ultra-Rare Exotic', trim: '3.9T V8 F1 DCT', category: 'Supercar', tier: 'Luxury', bodyStyle: 'supercar', years: [2020, 2025], engine: '3.9L Twin-Turbo V8', fuel: 'Petrol', transmission: '7-Speed F1 DCT', bhp: 720, torqueNm: 770, basePrice: 215000, reliability: 83, demand: 97, scale: { w: 1.98, h: 1.21, l: 4.61 } },
+    { id: 'ferrari_296gtb', make: 'Ferrari', model: '296 GTB', rarity: 'Ultra-Rare Exotic', trim: '3.0 V6 Plug-In Hybrid Assetto Fiorano', category: 'Supercar', tier: 'Luxury', bodyStyle: 'supercar', years: [2022, 2026], engine: '3.0L Twin-Turbo V6 + Hybrid', fuel: 'Hybrid', transmission: '8-Speed F1 DCT', bhp: 830, torqueNm: 740, basePrice: 248000, reliability: 84, demand: 98, scale: { w: 1.96, h: 1.19, l: 4.56 } },
+    { id: 'lambo_huracan', make: 'Lamborghini', model: 'Huracán EVO', rarity: 'Ultra-Rare Exotic', trim: '5.2 V10 LP 640-4 LDF', category: 'Supercar', tier: 'Luxury', bodyStyle: 'supercar', years: [2020, 2025], engine: '5.2L Naturally Aspirated V10', fuel: 'Petrol', transmission: '7-Speed LDF', bhp: 640, torqueNm: 600, basePrice: 189000, reliability: 84, demand: 96, scale: { w: 1.93, h: 1.16, l: 4.52 } },
+    { id: 'mclaren_720s', make: 'McLaren', model: '720S', rarity: 'Ultra-Rare Exotic', trim: '4.0T V8 Performance SSG', category: 'Supercar', tier: 'Luxury', bodyStyle: 'supercar', years: [2019, 2025], engine: '4.0L M840T Twin-Turbo V8', fuel: 'Petrol', transmission: '7-Speed SSG', bhp: 720, torqueNm: 770, basePrice: 174000, reliability: 78, demand: 94, scale: { w: 1.93, h: 1.19, l: 4.54 } }
 ];
 
 const PROCEDURAL_TRIM_PACKAGES = [
-    { suffix: 'Plus Pack', priceMult: 1.03, bhpAdd: 0 },
-    { suffix: 'Black Edition', priceMult: 1.05, bhpAdd: 0 },
-    { suffix: 'Pro Nav & Tech', priceMult: 1.04, bhpAdd: 0 },
-    { suffix: 'Carbon Pack', priceMult: 1.08, bhpAdd: 10 },
-    { suffix: 'Launch Edition', priceMult: 1.06, bhpAdd: 5 },
-    { suffix: 'Executive Spec', priceMult: 1.04, bhpAdd: 0 },
-    { suffix: 'Sport Chrono / Track', priceMult: 1.07, bhpAdd: 15 },
-    { suffix: 'Standard UK Spec', priceMult: 0.98, bhpAdd: 0 }
+    { suffix: 'Plus Pack', priceMult: 1.03, bhpAdd: 0, rarityBoost: 0 },
+    { suffix: 'Black Edition', priceMult: 1.05, bhpAdd: 0, rarityBoost: 0 },
+    { suffix: 'Pro Nav & Tech', priceMult: 1.04, bhpAdd: 0, rarityBoost: 0 },
+    { suffix: 'Carbon Pack', priceMult: 1.08, bhpAdd: 10, rarityBoost: 1 },
+    { suffix: 'Launch Edition', priceMult: 1.06, bhpAdd: 5, rarityBoost: 1 },
+    { suffix: 'Executive Spec', priceMult: 1.04, bhpAdd: 0, rarityBoost: 0 },
+    { suffix: 'Sport Chrono / Track', priceMult: 1.07, bhpAdd: 15, rarityBoost: 1 },
+    { suffix: 'Standard UK Spec', priceMult: 0.98, bhpAdd: 0, rarityBoost: 0 }
 ];
 
 const PAINT_FINISHES = [
     { name: 'Glacier White', hex: '#f1f5f9', metallic: false },
-    { name: 'Obsidian Black Metallic', hex: '#111827', metallic: true },
+    { name: 'Obsidian Black Metallic', hex: '#1e293b', metallic: true },
     { name: 'Nardo Slate Grey', hex: '#475569', metallic: false },
     { name: 'Estoril Blue Metallic', hex: '#1d4ed8', metallic: true },
     { name: 'Guards Rosso Red', hex: '#dc2626', metallic: false },
@@ -597,117 +597,22 @@ const MILESTONE_BADGES = [
     { id: 'concours_master', title: 'Pebble Beach & Goodwood Standard', desc: 'Complete a 100% Concours Restoration.', rewardCash: 25000, rewardRep: 0.3, icon: 'fa-gem', check: s => s.inventory.some(c => c.restored) || s.vault.some(c => c.restored) }
 ];
 
-/**
- * ============================================================================
- * 1B. REAL-WORLD AUTOMOTIVE PHOTOGRAPHY ENGINE (DUAL WIKIPEDIA + COMMONS API)
- * ============================================================================
- */
-class CarPhotoService {
-    constructor() {
-        this.CACHE_KEY = 'car_empire_real_photos_v2';
-        this.cache = this.loadCache();
-        this.inFlight = new Set();
-    }
+const RARITY_TIERS = ['Common', 'Popular', 'Desirable', 'Rare Collectible', 'Ultra-Rare Exotic'];
 
-    loadCache() {
-        try {
-            return JSON.parse(localStorage.getItem(this.CACHE_KEY) || '{}');
-        } catch (e) {
-            return {};
-        }
-    }
-
-    saveCache() {
-        try {
-            localStorage.setItem(this.CACHE_KEY, JSON.stringify(this.cache));
-        } catch (e) {}
-    }
-
-    getPhotoUrl(car) {
-        if (car.customPhotoUrl) return car.customPhotoUrl;
-        const tpl = VEHICLE_CATALOGUE.find(v => v.id === car.templateId);
-        const key = tpl?.id || `${car.make}_${car.model}`.toLowerCase().replace(/\s+/g, '_');
-        if (this.cache[key] && this.cache[key] !== 'NONE') return this.cache[key];
-        this.resolveRealCarPhoto(key, tpl?.wiki || `${car.make}_${car.model}`, tpl?.search || `${car.make} ${car.model} car`);
-        return null;
-    }
-
-    applyPhotoToDOM(key, url) {
-        document.querySelectorAll(`img[data-photo-key="${key}"]`).forEach(img => {
-            img.src = url;
-            const preferPhoto = img.dataset.preferPhoto === 'true';
-            if (preferPhoto) {
-                img.classList.remove('hidden');
-                const grad = img.parentElement?.querySelector('.photo-gradient-overlay');
-                if (grad) grad.classList.remove('hidden');
-                const fallback = img.parentElement?.querySelector('.studio-svg-fallback');
-                if (fallback) fallback.classList.add('hidden');
-            }
-        });
-    }
-
-    async resolveRealCarPhoto(key, wikiSlug, searchQuery) {
-        if (!key || this.inFlight.has(key) || this.cache[key] === 'NONE') return;
-        this.inFlight.add(key);
-
-        try {
-            // 1. Primary: Wikipedia REST Summary API (CORS enabled with origin=*)
-            const summaryResp = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiSlug)}`);
-            if (summaryResp.ok) {
-                const data = await summaryResp.json();
-                const rawUrl = data?.thumbnail?.source || data?.originalimage?.source;
-                if (rawUrl && !rawUrl.endsWith('.svg')) {
-                    const hiRes = rawUrl.replace(/\/\d+px-/, '/640px-');
-                    this.cache[key] = hiRes;
-                    this.saveCache();
-                    this.applyPhotoToDOM(key, hiRes);
-                    this.inFlight.delete(key);
-                    return;
-                }
-            }
-
-            // 2. Secondary Fallback: Wikipedia MediaWiki Action Search API for exact car photo
-            const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(searchQuery)}&gsrlimit=3&prop=pageimages&pithumbsize=640&format=json&origin=*`;
-            const searchResp = await fetch(searchUrl);
-            if (searchResp.ok) {
-                const sData = await searchResp.json();
-                const pages = Object.values(sData?.query?.pages || {});
-                const withImg = pages.find(p => p?.thumbnail?.source && !p.thumbnail.source.endsWith('.svg'));
-                if (withImg) {
-                    this.cache[key] = withImg.thumbnail.source;
-                    this.saveCache();
-                    this.applyPhotoToDOM(key, withImg.thumbnail.source);
-                    this.inFlight.delete(key);
-                    return;
-                }
-            }
-
-            // 3. Tertiary Fallback: Wikimedia Commons File Search for high-res real vehicle photographs
-            const commonsUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(searchQuery + ' filetype:bitmap')}&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=640&format=json&origin=*`;
-            const commonsResp = await fetch(commonsUrl);
-            if (commonsResp.ok) {
-                const cData = await commonsResp.json();
-                const cPages = Object.values(cData?.query?.pages || {});
-                const validFile = cPages.find(p => p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url);
-                const foundUrl = validFile?.imageinfo?.[0]?.thumburl || validFile?.imageinfo?.[0]?.url;
-                if (foundUrl) {
-                    this.cache[key] = foundUrl;
-                    this.saveCache();
-                    this.applyPhotoToDOM(key, foundUrl);
-                    this.inFlight.delete(key);
-                    return;
-                }
-            }
-
-            this.cache[key] = 'NONE';
-        } catch (e) {
-            // Network offline: keep studio visual seamlessly
-        } finally {
-            this.inFlight.delete(key);
-        }
-    }
+function getVehicleRarity(car) {
+    if (car.rarity && RARITY_TIERS.includes(car.rarity)) return car.rarity;
+    if (car.category === 'Supercar' || car.tier === 'Luxury' || car.category === 'Classic') return 'Ultra-Rare Exotic';
+    if (car.tier === 'Premium' || car.category === 'Sports') return 'Rare Collectible';
+    if (car.category === 'Hot Hatch') return 'Desirable';
+    return 'Common';
 }
-window.carPhotos = new CarPhotoService();
+
+function isCarRareOrLuxury(car) {
+    const r = getVehicleRarity(car);
+    return ['Rare Collectible', 'Ultra-Rare Exotic'].includes(r)
+        || ['Classic', 'Luxury'].includes(car.tier)
+        || ['Supercar', 'Classic', 'Luxury'].includes(car.category);
+}
 
 /**
  * ============================================================================
@@ -751,6 +656,9 @@ function createVehicleInstance(templateId = null, options = {}) {
     const trimPkg = PROCEDURAL_TRIM_PACKAGES[Math.floor(Math.random() * PROCEDURAL_TRIM_PACKAGES.length)];
     const fullTrim = trimPkg.suffix === 'Standard UK Spec' ? tpl.trim : `${tpl.trim} (${trimPkg.suffix})`;
 
+    const baseRarityIdx = Math.max(0, RARITY_TIERS.indexOf(tpl.rarity || 'Common'));
+    const finalRarity = RARITY_TIERS[Math.min(RARITY_TIERS.length - 1, baseRarityIdx + (trimPkg.rarityBoost || 0))];
+
     const paint = PAINT_FINISHES[Math.floor(Math.random() * PAINT_FINISHES.length)];
     const story = options.isNew
         ? { title: 'Brand New Factory Delivery', desc: 'Zero-owner UK dealer specification with full 3-year manufacturer warranty.', condMod: 25, priceMod: 1.18, faultChance: 0 }
@@ -777,11 +685,9 @@ function createVehicleInstance(templateId = null, options = {}) {
     return {
         uid: 'VEH-' + Math.random().toString(36).substring(2, 9).toUpperCase(),
         templateId: tpl.id,
-        wikiSlug: tpl.wiki,
-        customPhotoUrl: null,
-        preferStudioSpec: false,
         make: tpl.make,
         model: tpl.model,
+        rarity: finalRarity,
         trim: fullTrim,
         category: tpl.category,
         tier: tpl.tier,
@@ -1921,8 +1827,7 @@ class CarEmpireGame {
 
             const buyer = this.state.staff.headBuyer;
             const aucCar = this.state.activeAuction.vehicle;
-            const aucIsRareOrLuxury = ['Classic', 'Luxury'].includes(aucCar.tier) || ['Supercar', 'Classic', 'Luxury'].includes(aucCar.category);
-            const aucAllowedByFilter = !(buyer?.skipRareOrLuxury && aucIsRareOrLuxury) && aucCar.trueMarketValue <= (buyer?.maxAutoPrice || 25000);
+            const aucAllowedByFilter = !(buyer?.skipRareOrLuxury && isCarRareOrLuxury(aucCar)) && aucCar.trueMarketValue <= (buyer?.maxAutoPrice || 25000);
 
             if (
                 buyer && buyer.count > 0 && buyer.autoBidEnabled && aucAllowedByFilter &&
@@ -1990,8 +1895,7 @@ class CarEmpireGame {
             const eligibleVis = this.state.visitors.find(v => {
                 const c = this.state.inventory.find(x => x.uid === v.targetVehUid);
                 if (!c) return false;
-                const isRareOrExpensive = ['Classic', 'Luxury'].includes(c.tier) || ['Supercar', 'Classic', 'Luxury'].includes(c.category);
-                if (closer.skipRareOrLuxury && isRareOrExpensive) return false;
+                if (closer.skipRareOrLuxury && isCarRareOrLuxury(c)) return false;
                 if (c.retailPrice > (closer.maxAutoPrice || 30000)) return false;
                 return true;
             });
@@ -2019,8 +1923,7 @@ class CarEmpireGame {
             Math.random() < 0.06 * step
         ) {
             const bargain = this.state.marketListings.find(c => {
-                const isRareOrLuxury = ['Classic', 'Luxury'].includes(c.tier) || ['Supercar', 'Classic', 'Luxury'].includes(c.category);
-                if (buyer.skipRareOrLuxury && isRareOrLuxury) return false;
+                if (buyer.skipRareOrLuxury && isCarRareOrLuxury(c)) return false;
                 if (c.askingPrice > (buyer.maxAutoPrice || 25000)) return false;
                 return (c.trueMarketValue - c.askingPrice) >= 1200 && this.state.cash >= c.askingPrice + 5000;
             });
@@ -2268,57 +2171,11 @@ class CarEmpireGame {
         this.generateNewAuction();
     }
 
-    // CUSTOM PHOTO & VIEW MODE CONTROLS
     findVehicleAnywhere(uid) {
         return this.state.inventory.find(v => v.uid === uid)
             || this.state.vault.find(v => v.uid === uid)
             || this.state.marketListings.find(v => v.uid === uid)
             || (this.state.activeAuction?.vehicle?.uid === uid ? this.state.activeAuction.vehicle : null);
-    }
-
-    toggleVehicleVisualMode(uid) {
-        const car = this.findVehicleAnywhere(uid);
-        if (!car) return;
-        car.preferStudioSpec = !car.preferStudioSpec;
-        ui.renderCurrentTab();
-        if (!document.getElementById('vehicle-modal').classList.contains('hidden')) {
-            ui.openVehicleModal(uid);
-        }
-    }
-
-    setCustomCarPhotoUrl(uid, url) {
-        const car = this.findVehicleAnywhere(uid);
-        if (!car) return;
-        const clean = (url || '').trim();
-        car.customPhotoUrl = clean || null;
-        car.preferStudioSpec = false;
-        this.saveGame(false);
-        ui.renderCurrentTab();
-        if (!document.getElementById('vehicle-modal').classList.contains('hidden')) {
-            ui.openVehicleModal(uid);
-        }
-        ui.showToast(clean ? 'Custom vehicle photograph attached!' : 'Reset to real model photograph.', 'emerald');
-    }
-
-    handleCarPhotoUpload(uid, inputEl) {
-        const file = inputEl?.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            const img = new Image();
-            img.onload = () => {
-                const canvas = document.createElement('canvas');
-                const scale = Math.min(1, 640 / img.width);
-                canvas.width = Math.round(img.width * scale);
-                canvas.height = Math.round(img.height * scale);
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-                this.setCustomCarPhotoUrl(uid, compressedDataUrl);
-            };
-            img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
     }
 
     // AUTOMATED EMPLOYEE ACTIONS
@@ -2557,7 +2414,6 @@ class CarEmpireGame {
         this.state.cash -= cost;
         car.prepSpent += cost;
         car.paint = { ...paint };
-        car.preferStudioSpec = true;
         car.condition = Math.min(100, car.condition + 5);
         car.trueMarketValue += 1100;
         car.retailPrice += 1350;
@@ -3173,86 +3029,186 @@ class DealershipUI {
         this.initPWAInstallSupport();
     }
 
+    renderRarityBadge(car) {
+        const r = getVehicleRarity(car);
+        const styles = {
+            'Common': 'bg-slate-800/90 text-slate-300 border-slate-600/60',
+            'Popular': 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+            'Desirable': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+            'Rare Collectible': 'bg-purple-500/25 text-purple-200 border-purple-400/50',
+            'Ultra-Rare Exotic': 'bg-gradient-to-r from-amber-500/30 to-rose-500/30 text-amber-200 border-amber-400/60'
+        };
+        const icons = {
+            'Common': 'fa-circle-dot',
+            'Popular': 'fa-fire',
+            'Desirable': 'fa-gem',
+            'Rare Collectible': 'fa-star',
+            'Ultra-Rare Exotic': 'fa-crown'
+        };
+        return `<span class="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border ${styles[r] || styles['Common']}">
+            <i class="fa-solid ${icons[r] || 'fa-circle-dot'} text-[8px]"></i>${r}
+        </span>`;
+    }
+
     /**
-     * REAL PHOTOGRAPHY + STUDIO VISUAL RENDERER
-     * Displays real-world Wikimedia/custom photographs with a toggle to inspect
-     * the custom studio paint/aero build anytime.
+     * HIGH-DETAIL STYLIZED REAL-PROPORTION VEHICLE ILLUSTRATION ENGINE
+     * Renders bespoke body silhouettes, windows, door lines, grilles, headlights,
+     * taillights, metallic clearcoat highlights, brake calipers, multi-spoke rims,
+     * and custom aero/wheel upgrades for every single car in the game.
      */
-    renderVehicleVisual(car, heightClass = 'h-32', allowToggle = true) {
+    renderVehicleVisual(car, heightClass = 'h-32') {
         const body = car.bodyStyle || 'saloon';
         const color = car.paint?.hex || '#38bdf8';
+        const isMetallic = car.paint?.metallic !== false;
         const hasWing = car.carbonAero || body === 'supercar' || car.category === 'Hot Hatch' || (car.tuneStage || 0) >= 2;
         const rimColor = (car.forgedWheels || (car.tuneStage || 0) >= 2) ? '#1e293b' : '#cbd5e1';
+        const rimAccent = (car.forgedWheels || (car.tuneStage || 0) >= 2) ? '#64748b' : '#f8fafc';
         const caliperColor = (car.forgedWheels || (car.tuneStage || 0) >= 1) ? '#ef4444' : '#64748b';
+        const roofFill = car.carbonAero ? '#1e293b' : `url(#bodyGrad-${car.uid})`;
 
-        let silhouettePath = 'M32,58 L46,42 L78,34 L146,34 L182,45 L212,50 L216,64 L26,64 Z';
-        let glassPath = 'M52,43 L80,36 L142,36 L172,45 Z';
+        let bodyPath = '';
+        let glassPath = '';
+        let pillarLines = '';
+        let doorSeam = '';
+        let grilleMarkup = '';
+        let extraDetails = '';
+        let wheelFront = { x: 186, y: 68, r: 14 };
+        let wheelRear = { x: 64, y: 68, r: 14 };
 
         if (body === 'hatchback') {
-            silhouettePath = 'M36,58 L46,36 L138,34 L176,45 L208,50 L212,64 L32,64 Z';
-            glassPath = 'M52,38 L134,36 L168,45 L50,45 Z';
+            bodyPath = 'M28,64 L32,45 L44,28 L138,26 L176,43 L214,49 L218,67 L24,67 Z';
+            glassPath = 'M48,31 L134,29 L169,43 L44,44 Z';
+            pillarLines = '<line x1="96" y1="29" x2="96" y2="44" stroke="#1e293b" stroke-width="2.5"/><line x1="132" y1="29" x2="136" y2="43" stroke="#1e293b" stroke-width="2"/>';
+            doorSeam = '<path d="M96,44 L96,65 M136,43 L138,65" stroke="rgba(15,23,42,0.45)" stroke-width="1.2" fill="none"/>';
+            grilleMarkup = '<path d="M212,52 L218,52 L217,63 L210,63 Z" fill="#0f172a"/>';
+            wheelRear = { x: 62, y: 67, r: 13.5 };
+            wheelFront = { x: 184, y: 67, r: 13.5 };
         } else if (body === 'estate') {
-            silhouettePath = 'M28,58 L38,35 L144,34 L180,45 L212,50 L216,64 L24,64 Z';
-            glassPath = 'M44,37 L140,36 L172,45 L42,45 Z';
+            bodyPath = 'M22,64 L26,44 L36,27 L146,26 L184,43 L220,49 L223,67 L18,67 Z';
+            glassPath = 'M40,30 L142,29 L176,43 L36,44 Z';
+            pillarLines = '<line x1="82" y1="29" x2="80" y2="44" stroke="#1e293b" stroke-width="2"/><line x1="126" y1="29" x2="126" y2="44" stroke="#1e293b" stroke-width="2.5"/>';
+            doorSeam = '<path d="M80,44 L80,65 M126,44 L126,65" stroke="rgba(15,23,42,0.45)" stroke-width="1.2" fill="none"/>';
+            extraDetails = '<line x1="42" y1="25" x2="142" y2="25" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>';
+            grilleMarkup = '<path d="M216,52 L223,52 L222,63 L215,63 Z" fill="#0f172a"/>';
+            wheelRear = { x: 58, y: 67, r: 14 };
+            wheelFront = { x: 188, y: 67, r: 14 };
         } else if (body === 'suv') {
-            silhouettePath = 'M30,56 L42,30 L146,29 L178,42 L212,46 L216,62 L26,62 Z';
-            glassPath = 'M48,32 L142,31 L170,42 L46,42 Z';
+            bodyPath = 'M24,62 L28,42 L38,22 L148,21 L182,39 L218,44 L222,64 L20,64 Z';
+            glassPath = 'M44,25 L144,24 L175,39 L40,40 Z';
+            pillarLines = '<line x1="84" y1="24" x2="82" y2="40" stroke="#1e293b" stroke-width="2.2"/><line x1="128" y1="24" x2="128" y2="40" stroke="#1e293b" stroke-width="2.8"/>';
+            doorSeam = '<path d="M82,40 L82,61 M128,40 L128,61" stroke="rgba(15,23,42,0.45)" stroke-width="1.2" fill="none"/>';
+            extraDetails = '<line x1="44" y1="19.5" x2="144" y2="19.5" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round"/><rect x="76" y="62" width="96" height="3" rx="1" fill="#334155"/>';
+            grilleMarkup = '<path d="M215,47 L222,47 L221,60 L214,60 Z" fill="#0f172a"/>';
+            wheelRear = { x: 60, y: 65, r: 15.5 };
+            wheelFront = { x: 186, y: 65, r: 15.5 };
         } else if (body === 'van') {
-            silhouettePath = 'M26,56 L30,24 L158,24 L192,42 L214,48 L216,62 L24,62 Z';
-            glassPath = 'M144,27 L156,27 L184,42 L144,42 Z';
-        } else if (body === 'supercar' || body === 'coupe' || body === 'classic') {
-            silhouettePath = 'M28,60 L54,46 L94,35 L144,36 L186,48 L216,52 L218,64 L24,64 Z';
-            glassPath = 'M64,45 L96,37 L138,38 L168,47 Z';
+            bodyPath = 'M20,63 L22,20 L162,19 L196,40 L220,46 L222,65 L18,65 Z';
+            glassPath = 'M144,23 L160,23 L190,40 L144,41 Z';
+            pillarLines = '<line x1="142" y1="20" x2="142" y2="63" stroke="rgba(15,23,42,0.55)" stroke-width="1.5"/>';
+            doorSeam = '<rect x="52" y="25" width="84" height="34" rx="2" stroke="rgba(15,23,42,0.35)" stroke-width="1.1" fill="none"/>';
+            extraDetails = '<rect x="24" y="55" width="194" height="4" rx="1" fill="#1e293b"/>';
+            grilleMarkup = '<path d="M215,49 L222,49 L221,61 L214,61 Z" fill="#0f172a"/>';
+            wheelRear = { x: 58, y: 66, r: 14.5 };
+            wheelFront = { x: 188, y: 66, r: 14.5 };
+        } else if (body === 'supercar') {
+            bodyPath = 'M20,65 L26,50 L54,44 L92,29 L146,30 L188,46 L222,52 L224,67 L18,67 Z';
+            glassPath = 'M74,43 L96,32 L142,33 L176,45 Z';
+            pillarLines = '<line x1="126" y1="32" x2="124" y2="45" stroke="#1e293b" stroke-width="2.2"/>';
+            doorSeam = '<path d="M88,46 L112,54 L106,64 L82,64 Z" fill="#0f172a" opacity="0.75"/>';
+            extraDetails = '<path d="M42,46 L70,46 L66,51 L38,51 Z" fill="#0f172a" opacity="0.6"/>';
+            grilleMarkup = '<path d="M216,56 L224,56 L223,65 L212,65 Z" fill="#0f172a"/>';
+            wheelRear = { x: 62, y: 67, r: 14.5 };
+            wheelFront = { x: 186, y: 67, r: 14 };
+        } else if (body === 'coupe' || body === 'classic') {
+            bodyPath = 'M22,65 L28,48 L56,43 L86,30 L144,30 L182,45 L218,50 L221,67 L20,67 Z';
+            glassPath = 'M64,43 L89,32 L140,32 L172,44 Z';
+            pillarLines = '<line x1="122" y1="32" x2="120" y2="44" stroke="#1e293b" stroke-width="2"/>';
+            doorSeam = '<path d="M116,44 L116,65" stroke="rgba(15,23,42,0.45)" stroke-width="1.2" fill="none"/>';
+            extraDetails = body === 'classic'
+                ? '<rect x="17" y="59" width="12" height="4" rx="2" fill="#e2e8f0"/><rect x="213" y="59" width="12" height="4" rx="2" fill="#e2e8f0"/>'
+                : '<path d="M156,48 L166,48 L164,55 L154,55 Z" fill="#0f172a" opacity="0.65"/>';
+            grilleMarkup = '<path d="M214,53 L221,53 L220,64 L212,64 Z" fill="#0f172a"/>';
+            wheelRear = { x: 62, y: 67, r: 14 };
+            wheelFront = { x: 184, y: 67, r: 14 };
+        } else {
+            // Saloon
+            bodyPath = 'M22,65 L26,47 L48,43 L76,29 L148,29 L184,44 L218,49 L221,67 L20,67 Z';
+            glassPath = 'M54,43 L79,31 L144,31 L176,44 Z';
+            pillarLines = '<line x1="112" y1="31" x2="112" y2="44" stroke="#1e293b" stroke-width="2.5"/>';
+            doorSeam = '<path d="M74,44 L74,65 M112,44 L112,65 M152,44 L154,65" stroke="rgba(15,23,42,0.45)" stroke-width="1.2" fill="none"/>';
+            grilleMarkup = '<path d="M214,52 L221,52 L220,64 L212,64 Z" fill="#0f172a"/>';
+            wheelRear = { x: 62, y: 67, r: 14 };
+            wheelFront = { x: 186, y: 67, r: 14 };
         }
 
-        const tpl = VEHICLE_CATALOGUE.find(v => v.id === car.templateId);
-        const photoKey = tpl?.id || `${car.make}_${car.model}`.toLowerCase().replace(/\s+/g, '_');
-        const photoUrl = window.carPhotos ? window.carPhotos.getPhotoUrl(car) : null;
-        const showPhoto = !car.preferStudioSpec;
+        const renderWheel = (w) => `
+            <g transform="translate(${w.x},${w.y})">
+                <circle r="${w.r + 2.2}" fill="#070a12"/>
+                <circle r="${w.r}" fill="#111827" stroke="#1e293b" stroke-width="1"/>
+                <circle r="${w.r * 0.68}" fill="${rimColor}" stroke="${rimAccent}" stroke-width="0.9"/>
+                <circle cx="3.2" cy="-2.2" r="${w.r * 0.28}" fill="${caliperColor}"/>
+                <!-- Multi-spoke alloy lines -->
+                <line x1="-${w.r * 0.62}" y1="0" x2="${w.r * 0.62}" y2="0" stroke="${rimAccent}" stroke-width="1.3"/>
+                <line x1="0" y1="-${w.r * 0.62}" x2="0" y2="${w.r * 0.62}" stroke="${rimAccent}" stroke-width="1.3"/>
+                <line x1="-${w.r * 0.44}" y1="-${w.r * 0.44}" x2="${w.r * 0.44}" y2="${w.r * 0.44}" stroke="${rimAccent}" stroke-width="1.1"/>
+                <line x1="-${w.r * 0.44}" y1="${w.r * 0.44}" x2="${w.r * 0.44}" y2="-${w.r * 0.44}" stroke="${rimAccent}" stroke-width="1.1"/>
+                <circle r="2.6" fill="#0f172a" stroke="${rimAccent}" stroke-width="0.8"/>
+            </g>`;
 
         return `
-        <div class="car-photo-frame relative w-full ${heightClass} rounded-xl bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 border border-slate-800/90 overflow-hidden flex items-center justify-center group">
-            <!-- Real-World Photograph Layer -->
-            <img
-                src="${photoUrl || ''}"
-                data-photo-key="${photoKey}"
-                data-prefer-photo="${showPhoto ? 'true' : 'false'}"
-                alt="${car.year} ${car.make} ${car.model}"
-                onerror="this.classList.add('hidden'); const gd = this.parentElement.querySelector('.photo-gradient-overlay'); if(gd) gd.classList.add('hidden'); const fb = this.parentElement.querySelector('.studio-svg-fallback'); if(fb) fb.classList.remove('hidden');"
-                class="${photoUrl && showPhoto ? '' : 'hidden'} absolute inset-0 w-full h-full object-cover object-center"
-            />
-            <div class="photo-gradient-overlay ${photoUrl && showPhoto ? '' : 'hidden'} absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/35 pointer-events-none"></div>
+        <div class="car-studio-frame relative w-full ${heightClass} rounded-xl bg-gradient-to-b from-slate-900 via-[#0d1424] to-slate-950 border border-slate-800/90 overflow-hidden flex items-center justify-center">
+            <!-- Showroom Floor Reflection & Spotlight Glow -->
+            <div class="absolute inset-x-10 top-0 h-14 bg-sky-400/5 blur-xl pointer-events-none"></div>
+            <div class="absolute inset-x-5 bottom-2 h-2.5 rounded-full bg-black/85 blur-sm"></div>
+            <div class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-slate-900/90 to-transparent border-t border-slate-800/40"></div>
 
-            <!-- Studio Spec Vector Fallback / Paint Config View -->
-            <div class="studio-svg-fallback ${photoUrl && showPhoto ? 'hidden' : ''} relative w-full h-full flex items-center justify-center">
-                <div class="absolute inset-x-6 bottom-2 h-2 rounded-full bg-black/75 blur-sm"></div>
-                <svg viewBox="0 0 240 82" class="w-full h-full max-w-[240px] drop-shadow-lg">
-                    <defs>
-                        <linearGradient id="paint-${car.uid}" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="${color}" stop-opacity="1"/>
-                            <stop offset="55%" stop-color="${color}" stop-opacity="0.9"/>
-                            <stop offset="100%" stop-color="#090d16" stop-opacity="0.75"/>
-                        </linearGradient>
-                    </defs>
-                    ${hasWing ? `<path d="M26,46 L38,46 L34,37 L22,37 Z" fill="#1e293b" stroke="#475569" stroke-width="1"/>` : ''}
-                    <path d="${silhouettePath}" fill="url(#paint-${car.uid})" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
-                    <path d="${glassPath}" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1"/>
-                    <rect x="204" y="51" width="11" height="4" rx="1.5" fill="#e0f2fe"/>
-                    <rect x="26" y="50" width="9" height="4" rx="1.5" fill="#ef4444"/>
-                    <g transform="translate(64,63)">
-                        <circle r="13" fill="#090d16"/>
-                        <circle r="8.5" fill="${rimColor}"/>
-                        <circle cx="3" cy="-2" r="3" fill="${caliperColor}"/>
-                        <circle r="2.5" fill="#0f172a"/>
-                    </g>
-                    <g transform="translate(176,63)">
-                        <circle r="13" fill="#090d16"/>
-                        <circle r="8.5" fill="${rimColor}"/>
-                        <circle cx="3" cy="-2" r="3" fill="${caliperColor}"/>
-                        <circle r="2.5" fill="#0f172a"/>
-                    </g>
-                </svg>
-            </div>
+            <svg viewBox="0 0 246 88" class="w-full h-full max-w-[270px] drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)]">
+                <defs>
+                    <linearGradient id="bodyGrad-${car.uid}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${color}" stop-opacity="1"/>
+                        <stop offset="48%" stop-color="${color}" stop-opacity="0.94"/>
+                        <stop offset="100%" stop-color="#070b14" stop-opacity="0.82"/>
+                    </linearGradient>
+                    <linearGradient id="glassGrad-${car.uid}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#1e293b"/>
+                        <stop offset="50%" stop-color="#090d16"/>
+                        <stop offset="100%" stop-color="#172554"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Carbon / Performance Rear Spoiler -->
+                ${hasWing ? `<path d="M24,44 L37,44 L33,34 L20,34 Z" fill="#1e293b" stroke="#64748b" stroke-width="1"/>` : ''}
+
+                <!-- Main Sculpted Body Shell -->
+                <path d="${bodyPath}" fill="${roofFill}" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-linejoin="round"/>
+
+                <!-- Specular Shoulder Highlight Line -->
+                <path d="M36,48 Q125,44 210,50" stroke="rgba(255,255,255,${isMetallic || car.detailed ? '0.45' : '0.22'})" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+
+                <!-- Lower Side Skirt & Splitter -->
+                <rect x="22" y="64.5" width="200" height="3" rx="1.5" fill="#0f172a"/>
+
+                <!-- Windows & Pillars -->
+                <path d="${glassPath}" fill="url(#glassGrad-${car.uid})" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1"/>
+                ${pillarLines}
+                ${doorSeam}
+                ${grilleMarkup}
+                ${extraDetails}
+
+                <!-- Wing Mirror -->
+                <rect x="158" y="41" width="7" height="4.5" rx="2" fill="${car.carbonAero ? '#0f172a' : color}" stroke="rgba(255,255,255,0.25)" stroke-width="0.7"/>
+
+                <!-- LED Headlight & DRL Signature -->
+                <path d="M204,50 L218,51 L215,55 L202,54 Z" fill="#e0f2fe"/>
+                <line x1="203" y1="54.5" x2="217" y2="55.5" stroke="#38bdf8" stroke-width="1.2"/>
+
+                <!-- LED Taillight Cluster -->
+                <path d="M23,49 L35,49 L34,54 L22,54 Z" fill="#ef4444"/>
+
+                <!-- Alloy Wheels, Tyres & Brake Calipers -->
+                ${renderWheel(wheelRear)}
+                ${renderWheel(wheelFront)}
+            </svg>
 
             <!-- Paint Swatch Badge -->
             <div class="absolute top-1.5 left-2 flex items-center gap-1 z-10">
@@ -3260,12 +3216,10 @@ class DealershipUI {
                 <span class="text-[9px] font-semibold text-slate-200 bg-slate-950/80 backdrop-blur-sm px-1.5 py-0.5 rounded">${car.paint.name}</span>
             </div>
 
-            <!-- Photo / Spec View Toggle -->
-            ${allowToggle ? `
-                <button type="button" onclick="event.stopPropagation(); game.toggleVehicleVisualMode('${car.uid}')" class="absolute top-1.5 right-2 z-10 text-[9px] font-bold px-2 py-0.5 rounded bg-slate-950/80 hover:bg-sky-600 text-slate-200 hover:text-white border border-slate-700/80 backdrop-blur-sm transition" title="Switch between Real Photo & Custom Spec View">
-                    <i class="fa-solid ${showPhoto ? 'fa-palette' : 'fa-camera'} mr-1 text-sky-400"></i>${showPhoto ? 'Spec' : 'Photo'}
-                </button>
-            ` : ''}
+            <!-- Rarity Badge Overlay -->
+            <div class="absolute top-1.5 right-2 z-10">
+                ${this.renderRarityBadge(car)}
+            </div>
 
             ${car.detailed || car.restored ? `<span class="absolute bottom-1.5 right-2 z-10 text-[9px] font-bold px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-200 border border-sky-400/40 backdrop-blur-sm">${car.restored ? 'CONCOURS 100%' : 'CERAMIC GLOSS'}</span>` : ''}
         </div>`;
@@ -3605,10 +3559,12 @@ class DealershipUI {
                         return `
                         <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
                             <div>
-                                ${this.renderVehicleVisual(car, 'h-36 sm:h-40 mb-3')}
+                                ${this.renderVehicleVisual(car, 'h-28 sm:h-32 mb-3')}
                                 <div class="flex items-start justify-between gap-2 mb-2">
                                     <div>
-                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-sky-400">${car.category}</span>
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-sky-400">${car.category}</span>
+                                        </div>
                                         <h3 class="text-base font-bold text-white mt-1">${car.year} ${car.make} ${car.model}</h3>
                                         <p class="text-xs text-slate-400">${car.trim}</p>
                                     </div>
@@ -3647,7 +3603,7 @@ class DealershipUI {
 
                             <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
                                 <button onclick="ui.openVehicleModal('${car.uid}')" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
-                                    <i class="fa-solid fa-camera mr-1 text-sky-400"></i> Photo & Spec
+                                    <i class="fa-solid fa-file-lines mr-1 text-sky-400"></i> History & Customise
                                 </button>
                                 ${car.status === 'forecourt' ? `
                                     <button onclick="game.toggleCarLocation('${car.uid}', 'workshop')" class="px-3 py-2 rounded-xl bg-orange-600/20 hover:bg-orange-600/35 border border-orange-500/40 text-xs font-semibold text-orange-300 transition" title="Send to Workshop">
@@ -3674,7 +3630,7 @@ class DealershipUI {
             <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
                 <div>
                     <h2 class="text-xl sm:text-2xl font-bold text-white">UK Vehicle Sourcing & Trade Network</h2>
-                    <p class="text-xs text-slate-400">Inspect vehicle provenance, negotiate with sellers, and acquire stock for preparation.</p>
+                    <p class="text-xs text-slate-400">Inspect vehicle rarity & provenance, negotiate with sellers, and acquire stock for preparation.</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     ${game.state.staff.headBuyer?.count > 0 ? `
@@ -3704,10 +3660,11 @@ class DealershipUI {
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 ${listings.map(car => {
                     const spread = car.trueMarketValue - car.askingPrice;
+                    const rareFlag = isCarRareOrLuxury(car);
                     return `
-                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3 ${rareFlag ? 'border-amber-500/45' : ''}">
                         <div>
-                            ${this.renderVehicleVisual(car, 'h-36 sm:h-40 mb-2.5')}
+                            ${this.renderVehicleVisual(car, 'h-28 sm:h-32 mb-2.5')}
                             <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1.5">
                                 <span class="font-semibold text-amber-400"><i class="fa-solid fa-tag mr-1"></i>${car.sourceChannel}</span>
                                 <span>${car.owners} Prev. Owner${car.owners === 1 ? '' : 's'}</span>
@@ -3721,14 +3678,20 @@ class DealershipUI {
                                 ${this.renderPlateBadge(car.plate)}
                             </div>
 
-                            <div class="mt-2.5 flex flex-wrap gap-1.5 text-[10px]">
+                            <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[10px]">
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-semibold">${car.category}</span>
                                 <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${car.fuel}</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${car.transmission}</span>
                                 <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${car.bhp} BHP</span>
                                 <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${car.mileage.toLocaleString()} mi</span>
                             </div>
 
-                            <div class="mt-3 bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+                            ${rareFlag ? `
+                                <div class="mt-2 text-[10px] font-bold text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-lg px-2.5 py-1">
+                                    <i class="fa-solid fa-crown mr-1"></i>Collector / Prestige Grade • Held for Your Personal Decision
+                                </div>
+                            ` : ''}
+
+                            <div class="mt-2.5 bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
                                 <div class="text-[11px] font-bold text-slate-200">${car.story.title}</div>
                                 <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${car.story.desc}</p>
                             </div>
@@ -3788,7 +3751,10 @@ class DealershipUI {
             <div class="glass-panel rounded-3xl p-5 sm:p-7 border border-amber-500/40 max-w-4xl mx-auto">
                 <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">${auc.house} • LOT #${auc.lotNumber}</span>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">${auc.house} • LOT #${auc.lotNumber}</span>
+                            ${this.renderRarityBadge(car)}
+                        </div>
                         <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">${car.year} ${car.make} ${car.model} <span class="text-sm font-normal text-slate-400">${car.trim}</span></h3>
                     </div>
                     <div class="flex items-center gap-3">
@@ -3801,7 +3767,7 @@ class DealershipUI {
                 </div>
 
                 <div class="my-4">
-                    ${this.renderVehicleVisual(car, 'h-48 sm:h-56')}
+                    ${this.renderVehicleVisual(car, 'h-32 sm:h-36')}
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-4">
@@ -3873,7 +3839,7 @@ class DealershipUI {
                         <div class="glass-card rounded-2xl p-4 sm:p-5">
                             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pb-3 border-b border-slate-800 items-center">
                                 <div class="lg:col-span-4">
-                                    ${this.renderVehicleVisual(car, 'h-32 sm:h-36')}
+                                    ${this.renderVehicleVisual(car, 'h-28 sm:h-32')}
                                 </div>
                                 <div class="lg:col-span-8 flex flex-col justify-between gap-3">
                                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -4007,12 +3973,16 @@ class DealershipUI {
                         const costBasis = car.purchasePrice + car.prepSpent;
                         const finComm = vis.wantsFinance ? Math.round(vis.offerPrice * (game.state.research.pcpFinance ? 0.065 : 0.04)) : 0;
                         const netProfit = (vis.offerPrice + finComm) - costBasis;
+                        const rareFlag = isCarRareOrLuxury(car);
 
                         return `
-                        <div class="glass-card rounded-2xl p-5 border border-purple-500/40">
+                        <div class="glass-card rounded-2xl p-5 border ${rareFlag ? 'border-amber-500/60' : 'border-purple-500/40'}">
                             <div class="flex items-start justify-between gap-3 mb-3">
                                 <div>
-                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">${vis.persona}</span>
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">${vis.persona}</span>
+                                        ${rareFlag ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300"><i class="fa-solid fa-crown mr-1"></i>VIP / Rare Deal</span>` : ''}
+                                    </div>
                                     <h3 class="text-lg font-bold text-white mt-1">${vis.name}</h3>
                                 </div>
                                 <div class="text-right">
@@ -4023,7 +3993,7 @@ class DealershipUI {
                                 </div>
                             </div>
 
-                            ${this.renderVehicleVisual(car, 'h-32 sm:h-36 mb-2.5')}
+                            ${this.renderVehicleVisual(car, 'h-28 sm:h-32 mb-2.5')}
 
                             <div class="bg-slate-950/75 rounded-xl p-3 mb-3">
                                 <div class="text-[11px] text-slate-400">Interested In:</div>
@@ -4039,7 +4009,10 @@ class DealershipUI {
 
                             ${vis.tradeInCar ? `
                                 <div class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-2.5 mb-3 text-xs">
-                                    <div class="font-bold text-amber-300"><i class="fa-solid fa-right-left mr-1"></i>Part-Exchange Offered:</div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-bold text-amber-300"><i class="fa-solid fa-right-left mr-1"></i>Part-Exchange Offered:</span>
+                                        ${this.renderRarityBadge(vis.tradeInCar)}
+                                    </div>
                                     <div class="text-slate-200 mt-0.5">${vis.tradeInCar.year} ${vis.tradeInCar.make} ${vis.tradeInCar.model} (${vis.tradeInCar.mileage.toLocaleString()} mi)</div>
                                     <div class="text-amber-400 font-mono-num mt-0.5">Trade-In Allowance: -£${vis.tradeInAllowance.toLocaleString()} (Guide: £${vis.tradeInCar.trueMarketValue.toLocaleString()})</div>
                                 </div>
@@ -4290,7 +4263,10 @@ class DealershipUI {
                         return `
                         <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
                             <div>
-                                <div class="text-xs font-bold text-sky-400">NEW 2026 DELIVERY</div>
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <span class="text-[10px] font-bold text-sky-400">NEW 2026</span>
+                                    ${this.renderRarityBadge(tpl)}
+                                </div>
                                 <div class="text-sm font-bold text-white">${tpl.make} ${tpl.model}</div>
                                 <div class="text-[11px] text-slate-400">${tpl.trim}</div>
                             </div>
@@ -4423,14 +4399,14 @@ class DealershipUI {
                 <div class="glass-panel rounded-3xl p-8 text-center mb-8">
                     <i class="fa-solid fa-trophy text-4xl text-amber-500/50 mb-3"></i>
                     <h3 class="text-base font-bold text-white">Your Heritage Collection is Empty</h3>
-                    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">Open any vehicle's "Photo & Spec" dossier from your inventory and transfer special cars into your private vault.</p>
+                    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">Open any vehicle's "History & Customise" dossier from your inventory and transfer special cars into your private vault.</p>
                 </div>
             ` : `
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
                     ${vault.map(car => `
                         <div class="glass-card rounded-2xl p-4 border border-amber-500/40 flex flex-col justify-between gap-3">
                             <div>
-                                ${this.renderVehicleVisual(car, 'h-36 sm:h-40 mb-2.5')}
+                                ${this.renderVehicleVisual(car, 'h-28 sm:h-32 mb-2.5')}
                                 <div class="flex items-center justify-between mb-1.5">
                                     <span class="text-[10px] font-bold uppercase text-amber-400">${car.category}</span>
                                     ${this.renderPlateBadge(car.plate)}
@@ -4477,7 +4453,7 @@ class DealershipUI {
         `;
     }
 
-    // FULL VEHICLE DOSSIER, REAL PHOTO UPLOAD & CUSTOMISATION MODAL
+    // FULL VEHICLE DOSSIER & CUSTOMISATION MODAL
     openVehicleModal(uid) {
         const car = game.findVehicleAnywhere(uid);
         if (!car) return;
@@ -4486,7 +4462,7 @@ class DealershipUI {
         body.innerHTML = `
             <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-800">
                 <div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
                         <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">${car.tier} • ${car.category}</span>
                         <span class="font-mono-num text-[11px] text-slate-400">VIN: ${car.vin}</span>
                     </div>
@@ -4502,27 +4478,7 @@ class DealershipUI {
             </div>
 
             <div class="my-3.5">
-                ${this.renderVehicleVisual(car, 'h-52 sm:h-60')}
-            </div>
-
-            <!-- Custom Real Car Photo Uploader / URL Attachment -->
-            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 mb-3.5 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-sky-400"><i class="fa-solid fa-camera-retro mr-1.5"></i>Vehicle Showroom Photography</span>
-                    <div class="flex items-center gap-2">
-                        <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold transition">
-                            <i class="fa-solid fa-upload mr-1"></i>Upload Photo
-                            <input type="file" accept="image/*" class="hidden" onchange="game.handleCarPhotoUpload('${car.uid}', this)">
-                        </label>
-                        ${car.customPhotoUrl ? `
-                            <button onclick="game.setCustomCarPhotoUrl('${car.uid}', '')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-900/60 text-slate-300 text-[11px] font-bold">Reset Photo</button>
-                        ` : ''}
-                    </div>
-                </div>
-                <div class="flex gap-2">
-                    <input id="custom-photo-url-input" type="url" placeholder="Or paste direct real car photo URL (https://...)" value="${car.customPhotoUrl && !car.customPhotoUrl.startsWith('data:') ? car.customPhotoUrl : ''}" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-sky-500">
-                    <button onclick="game.setCustomCarPhotoUrl('${car.uid}', document.getElementById('custom-photo-url-input').value)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold">Set URL</button>
-                </div>
+                ${this.renderVehicleVisual(car, 'h-36 sm:h-40')}
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-3.5 text-xs">
