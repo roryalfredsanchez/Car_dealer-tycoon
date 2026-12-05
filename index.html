@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Car Empire">
     <link id="pwa-manifest" rel="manifest" href="">
     <link id="apple-touch-icon" rel="apple-touch-icon" href="">
-    <title>Car Empire: Ultimate Automotive Tycoon v2.9.2</title>
+    <title>Car Empire: Ultimate Automotive Tycoon v3.2.0</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -28,20 +28,10 @@
             font-family: 'JetBrains Mono', monospace;
             font-variant-numeric: tabular-nums;
         }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.6);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(71, 85, 105, 0.7);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(100, 116, 139, 0.9);
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+        ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.7); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.9); }
         .uk-plate-rear {
             background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
             color: #0f172a;
@@ -79,12 +69,8 @@
             z-index: 0;
             touch-action: none;
         }
-        .car-studio-frame svg {
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .glass-card:hover .car-studio-frame svg {
-            transform: scale(1.03);
-        }
+        .car-studio-frame svg { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .glass-card:hover .car-studio-frame svg { transform: scale(1.03); }
     </style>
 </head>
 <body class="h-screen w-screen overflow-hidden relative">
@@ -102,13 +88,15 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
                         <h1 id="hud-company-name" class="font-bold text-xs sm:text-sm tracking-tight text-white uppercase truncate">CROYDON MOTORS LTD</h1>
-                        <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700 shrink-0">v2.9.2</span>
+                        <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700 shrink-0">v3.2.0</span>
                         <span id="hud-tier-badge" class="hidden md:inline text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">INDEPENDENT TRADER</span>
                     </div>
                     <div class="flex items-center gap-1.5 text-[10px] text-slate-400 truncate">
                         <span id="hud-branch-name" class="truncate"><i class="fa-solid fa-location-dot text-sky-400 mr-1"></i>Croydon</span>
                         <span>•</span>
                         <span id="hud-account-pill" onclick="ui.openCareerManager()" class="cursor-pointer hover:text-sky-300 transition truncate"><i class="fa-solid fa-user-circle text-emerald-400 mr-1"></i><span id="hud-account-name">Guest</span></span>
+                        <span class="hidden sm:inline">•</span>
+                        <span id="hud-event-pill" class="hidden sm:inline text-amber-300 font-semibold truncate"><i class="fa-solid fa-bolt mr-1"></i>Regular Trading</span>
                     </div>
                 </div>
             </div>
@@ -186,9 +174,12 @@
                 </div>
                 <span id="badge-stock" class="hidden sm:inline font-mono-num text-[10px] bg-slate-800 px-1.5 py-0.5 rounded-md text-slate-300">0</span>
             </button>
-            <button onclick="ui.openTab('sourcing')" data-tab="sourcing" class="nav-btn flex items-center gap-3 px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-300 hover:bg-slate-800/80 transition" title="Buy Vehicles">
-                <i class="fa-solid fa-magnifying-glass-dollar w-4 text-center text-emerald-400"></i>
-                <span class="hidden sm:inline">Buy Vehicles</span>
+            <button onclick="ui.openTab('sourcing')" data-tab="sourcing" class="nav-btn flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-300 hover:bg-slate-800/80 transition" title="Buy & Walk-Ins">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-magnifying-glass-dollar w-4 text-center text-emerald-400"></i>
+                    <span class="hidden sm:inline">Buy & Walk-Ins</span>
+                </div>
+                <span id="badge-walkins" class="hidden sm:inline font-mono-num text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded-md">0</span>
             </button>
             <button onclick="ui.openTab('auctions')" data-tab="auctions" class="nav-btn flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-300 hover:bg-slate-800/80 transition" title="Live Auctions">
                 <div class="flex items-center gap-3">
@@ -211,12 +202,19 @@
                 </div>
                 <span id="badge-sales" class="hidden sm:inline font-mono-num text-[10px] bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded-md">0</span>
             </button>
+            <button onclick="ui.openTab('contracts')" data-tab="contracts" class="nav-btn flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-300 hover:bg-slate-800/80 transition" title="Fleet Contracts">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-file-signature w-4 text-center text-lime-400"></i>
+                    <span class="hidden sm:inline">Fleet Contracts</span>
+                </div>
+                <span id="badge-contracts" class="hidden sm:inline font-mono-num text-[10px] bg-lime-500/20 text-lime-300 px-1.5 py-0.5 rounded-md">0</span>
+            </button>
 
             <div class="my-0.5 border-t border-slate-800"></div>
 
-            <button onclick="ui.openTab('expansion')" data-tab="expansion" class="nav-btn flex items-center gap-3 px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-300 hover:bg-slate-800/80 transition" title="Showroom & Branding">
+            <button onclick="ui.openTab('expansion')" data-tab="expansion" class="nav-btn flex items-center gap-3 px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-300 hover:bg-slate-800/80 transition" title="Offices, Bays & Brand">
                 <i class="fa-solid fa-building-circle-arrow-right w-4 text-center text-cyan-400"></i>
-                <span class="hidden sm:inline">Showroom & Brand</span>
+                <span class="hidden sm:inline">Offices & Sites</span>
             </button>
             <button onclick="ui.openTab('staff')" data-tab="staff" class="nav-btn flex items-center gap-3 px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-300 hover:bg-slate-800/80 transition" title="Staff & R&D">
                 <i class="fa-solid fa-users-gear w-4 text-center text-blue-400"></i>
@@ -230,7 +228,7 @@
                 <i class="fa-solid fa-chart-line w-4 text-center text-teal-400"></i>
                 <span class="hidden sm:inline">Finance & Ledger</span>
             </button>
-            <button onclick="ui.openTab('collection')" data-tab="collection" class="nav-btn flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-300 hover:bg-slate-800/80 transition" title="Vault & Milestones">
+            <button onclick="ui.openTab('collection')" data-tab="collection" class="nav-btn flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs font-medium text-slate-300 hover:bg-slate-800/80 transition" title="Glass Vault & Badges">
                 <div class="flex items-center gap-3">
                     <i class="fa-solid fa-trophy w-4 text-center text-yellow-400"></i>
                     <span class="hidden sm:inline">Vault & Badges</span>
@@ -241,6 +239,10 @@
 
         <!-- Camera Helper Controls -->
         <div class="px-1.5 pt-1.5 border-t border-slate-800 flex flex-col gap-1">
+            <button onclick="world3d.focusHeritagePavilion()" class="w-full py-1.5 px-2 rounded-xl bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/40 text-[11px] font-semibold text-amber-200 flex items-center justify-center gap-1.5 transition" title="View Glass Heritage Pavilion">
+                <i class="fa-solid fa-building-columns text-amber-400"></i>
+                <span class="hidden sm:inline">Vault Pavilion</span>
+            </button>
             <button onclick="world3d.resetCamera()" class="w-full py-1.5 px-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-[11px] font-semibold text-slate-300 flex items-center justify-center gap-1.5 transition" title="Center Camera">
                 <i class="fa-solid fa-compress text-sky-400"></i>
                 <span class="hidden sm:inline">Center View</span>
@@ -257,9 +259,9 @@
         <div class="glass-panel rounded-2xl px-3 py-1.5 pointer-events-auto max-w-md shadow-xl">
             <div class="flex items-center justify-between gap-3 mb-0.5">
                 <span class="text-[9px] font-bold uppercase tracking-wider text-sky-400"><i class="fa-solid fa-tower-broadcast mr-1"></i>Dealership Live Feed</span>
-                <span id="live-visitors-count" class="text-[9px] text-slate-400">0 Customers on Forecourt</span>
+                <span id="live-visitors-count" class="text-[9px] text-slate-400">0 Customers • Active Staff</span>
             </div>
-            <p id="live-ticker-text" class="text-[11px] sm:text-xs text-slate-200 truncate">Welcome to Croydon Motors! Browse "Buy Vehicles" or "Live Auctions" to source stock.</p>
+            <p id="live-ticker-text" class="text-[11px] sm:text-xs text-slate-200 truncate">Welcome to Croydon Motors! Lane-safe driving active across expanded bays.</p>
         </div>
 
         <div class="grid grid-cols-2 sm:flex items-center gap-2 pointer-events-auto w-full sm:w-auto">
@@ -295,7 +297,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">CAR EMPIRE</h2>
-                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">v2.9.2</span>
+                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">v3.2.0</span>
                         </div>
                         <p class="text-xs text-sky-400 font-semibold uppercase tracking-widest">Account Portal, Cloud Saves & Restore</p>
                     </div>
@@ -305,7 +307,6 @@
                 </button>
             </div>
 
-            <!-- Account Login / Profile Switcher -->
             <div class="bg-slate-900/90 border border-sky-500/30 rounded-2xl p-4 mb-5">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-sky-400"><i class="fa-solid fa-user-check mr-1.5"></i>Dealer Account Login</span>
@@ -320,7 +321,6 @@
                 <p class="text-[11px] text-slate-400 mt-1.5">Your empires are automatically saved per account. Use <strong>Copy Save Code / Restore Save</strong> below to transfer saves across any phone or PC.</p>
             </div>
 
-            <!-- Saved Empires List -->
             <div id="saved-careers-section" class="hidden mb-5">
                 <div class="flex items-center justify-between mb-2">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300"><i class="fa-solid fa-clock-rotate-left text-sky-400 mr-1.5"></i>Saved Empires for This Account</h3>
@@ -329,7 +329,6 @@
                 <div id="saved-careers-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
             </div>
 
-            <!-- Start a New Empire -->
             <div class="bg-slate-900/80 border border-slate-700/80 rounded-2xl p-4 mb-4">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2.5"><i class="fa-solid fa-plus-circle mr-1.5"></i>Start New Automotive Empire</h3>
                 <div class="space-y-3">
@@ -365,7 +364,6 @@
                 </div>
             </div>
 
-            <!-- Cross-Device Backup & Restore -->
             <div class="bg-slate-900/70 border border-slate-700/70 rounded-2xl p-3.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-bold text-slate-300"><i class="fa-solid fa-cloud-arrow-down text-amber-400 mr-1.5"></i>Cross-Device Save & Restore</span>
@@ -392,7 +390,7 @@
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-sliders text-sky-400 mr-2"></i>Settings, Saves & App</h3>
-                    <span class="font-mono-num text-[10px] text-slate-400">Build Version v2.9.2 • Studio Car Art & Rarity Edition</span>
+                    <span class="font-mono-num text-[10px] text-slate-400">Build Version v3.2.0 • Bigger Bays & Lane-Safe Driving</span>
                 </div>
                 <button onclick="ui.toggleModal('settings-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
@@ -438,7 +436,7 @@
     <div id="toast-container" class="fixed bottom-24 sm:bottom-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
 <script>
-const GAME_VERSION = 'v2.9.2';
+const GAME_VERSION = 'v3.2.0';
 
 /**
  * ============================================================================
@@ -550,11 +548,23 @@ const POSSIBLE_FAULTS = [
 ];
 
 const UK_BRANCH_LOCATIONS = [
-    { id: 'croydon', name: 'Croydon (South London)', subtitle: 'Independent Forecourt', unlockCost: 0, maxSlots: 6, trafficMult: 1.0, prestigeMult: 1.0, unlocked: true },
-    { id: 'manchester', name: 'Manchester Trafford Hub', subtitle: 'Regional Volume Supercentre', unlockCost: 120000, maxSlots: 10, trafficMult: 1.45, prestigeMult: 1.15, unlocked: false },
-    { id: 'birmingham', name: 'Birmingham Midlands Park', subtitle: 'Prestige & Fleet Hub', unlockCost: 260000, maxSlots: 14, trafficMult: 1.75, prestigeMult: 1.3, unlocked: false },
-    { id: 'mayfair', name: 'London Mayfair Atelier', subtitle: 'Luxury & Supercar Showroom', unlockCost: 650000, maxSlots: 18, trafficMult: 2.1, prestigeMult: 1.85, unlocked: false },
-    { id: 'edinburgh', name: 'Edinburgh International HQ', subtitle: 'Global Group Flagship', unlockCost: 1400000, maxSlots: 24, trafficMult: 2.6, prestigeMult: 2.2, unlocked: false }
+    { id: 'croydon', name: 'Croydon (South London)', subtitle: 'Independent Forecourt & Office', unlockCost: 0, maxSlots: 10, trafficMult: 1.0, prestigeMult: 1.0, unlocked: true },
+    { id: 'guildford', name: 'Guildford Surrey Hub', subtitle: 'Surrey Hills Performance Office', unlockCost: 65000, maxSlots: 12, trafficMult: 1.25, prestigeMult: 1.12, unlocked: false },
+    { id: 'manchester', name: 'Manchester Trafford Hub', subtitle: 'Regional Volume Supercentre', unlockCost: 120000, maxSlots: 14, trafficMult: 1.45, prestigeMult: 1.15, unlocked: false },
+    { id: 'bristol', name: 'Bristol Harbourside Office', subtitle: 'South West Fleet & EV Centre', unlockCost: 190000, maxSlots: 16, trafficMult: 1.6, prestigeMult: 1.25, unlocked: false },
+    { id: 'birmingham', name: 'Birmingham Midlands Park', subtitle: 'Prestige & Fleet HQ', unlockCost: 260000, maxSlots: 18, trafficMult: 1.75, prestigeMult: 1.32, unlocked: false },
+    { id: 'leeds', name: 'Leeds Yorkshire Centre', subtitle: 'Northern Executive Offices', unlockCost: 390000, maxSlots: 20, trafficMult: 1.9, prestigeMult: 1.45, unlocked: false },
+    { id: 'mayfair', name: 'London Mayfair Atelier', subtitle: 'Luxury & Supercar Showroom', unlockCost: 650000, maxSlots: 22, trafficMult: 2.15, prestigeMult: 1.85, unlocked: false },
+    { id: 'edinburgh', name: 'Edinburgh International HQ', subtitle: 'UK Corporate Flagship', unlockCost: 1100000, maxSlots: 24, trafficMult: 2.45, prestigeMult: 2.05, unlocked: false },
+    { id: 'monaco', name: 'Monaco & Geneva Riviera Office', subtitle: 'Global Hypercar Concierge HQ', unlockCost: 2200000, maxSlots: 24, trafficMult: 2.9, prestigeMult: 2.45, unlocked: false }
+];
+
+const SITE_FACILITY_UPGRADES = [
+    { id: 'execBoardroom', title: 'Executive Glass Boardroom & Sales Suite', desc: 'Adds a second-floor glass office wing to your showroom and boosts buyer offer ceilings by +4%.', cost: 14000, icon: 'fa-building' },
+    { id: 'vipLounge', title: 'VIP Client Espresso & Spec Lounge', desc: 'Increases customer patience during negotiations and adds +0.25★ instant reputation.', cost: 18500, icon: 'fa-mug-hot' },
+    { id: 'photoTurntable', title: '360° Studio Turntable & Lighting Arch', desc: 'Installs an illuminated forecourt display arch that boosts retail values across all stock by +3%.', cost: 24000, icon: 'fa-camera-rotate' },
+    { id: 'evSuperchargers', title: 'Solar Canopy & Rapid EV Chargers', desc: 'Cuts daily site overhead rates by 35% and attracts high-margin Hybrid/EV buyers.', cost: 32000, icon: 'fa-charging-station' },
+    { id: 'heritageSkybridge', title: 'Glass Pavilion Upper Mezzanine & Skybridge', desc: 'Expands your Glass Heritage Pavilion to 8 display pedestals with museum-grade spotlights.', cost: 45000, icon: 'fa-landmark' }
 ];
 
 const MANUFACTURER_FRANCHISES = [
@@ -591,10 +601,19 @@ const MILESTONE_BADGES = [
     { id: 'rep_4', title: 'AutoTrader 4-Star Rated', desc: 'Achieve a 4.0★ dealership reputation rating.', rewardCash: 15000, rewardRep: 0.2, icon: 'fa-star', check: s => s.reputation >= 4.0 },
     { id: 'first_franchise', title: 'Authorised Main Dealer', desc: 'Sign your first official OEM manufacturer franchise.', rewardCash: 18000, rewardRep: 0.2, icon: 'fa-certificate', check: s => s.franchises.length >= 1 },
     { id: 'three_franchises', title: 'Multi-Franchise PLC', desc: 'Hold 3 or more official manufacturer franchises.', rewardCash: 55000, rewardRep: 0.35, icon: 'fa-award', check: s => s.franchises.length >= 3 },
-    { id: 'vault_collector', title: 'Curator of Motoring', desc: 'Preserve at least 1 vehicle in your Heritage Vault.', rewardCash: 12000, rewardRep: 0.15, icon: 'fa-trophy', check: s => s.vault.length >= 1 },
-    { id: 'second_branch', title: 'National Expansion', desc: 'Acquire a second UK regional dealership site.', rewardCash: 30000, rewardRep: 0.25, icon: 'fa-map-location-dot', check: s => s.branches.filter(b => b.unlocked).length >= 2 },
+    { id: 'vault_collector', title: 'Curator of Motoring', desc: 'Park at least 1 vehicle in your Glass Heritage Pavilion.', rewardCash: 12000, rewardRep: 0.15, icon: 'fa-trophy', check: s => s.vault.length >= 1 },
+    { id: 'second_branch', title: 'National Expansion', desc: 'Acquire a second regional dealership office.', rewardCash: 30000, rewardRep: 0.25, icon: 'fa-map-location-dot', check: s => s.branches.filter(b => b.unlocked).length >= 2 },
     { id: 'stage3_build', title: 'Motorsport Engineer', desc: 'Build a Stage 3 tuned performance car.', rewardCash: 15000, rewardRep: 0.2, icon: 'fa-gauge-high', check: s => s.inventory.some(c => (c.tuneStage || 0) >= 3) || s.vault.some(c => (c.tuneStage || 0) >= 3) },
-    { id: 'concours_master', title: 'Pebble Beach & Goodwood Standard', desc: 'Complete a 100% Concours Restoration.', rewardCash: 25000, rewardRep: 0.3, icon: 'fa-gem', check: s => s.inventory.some(c => c.restored) || s.vault.some(c => c.restored) }
+    { id: 'concours_master', title: 'Pebble Beach & Goodwood Standard', desc: 'Complete a 100% Concours Restoration.', rewardCash: 25000, rewardRep: 0.3, icon: 'fa-gem', check: s => s.inventory.some(c => c.restored) || s.vault.some(c => c.restored) },
+    { id: 'fleet_partner', title: 'Corporate Fleet Supplier', desc: 'Fulfil your first UK corporate fleet contract.', rewardCash: 16000, rewardRep: 0.2, icon: 'fa-truck-fast', check: s => (s.contractsCompleted || 0) >= 1 }
+];
+
+const SEASONAL_EVENTS = [
+    { id: 'goodwood', title: 'Goodwood Festival of Speed', hotCategory: 'Sports', bonusMult: 1.18 },
+    { id: 'ulez_rush', title: 'London ULEZ Hybrid & EV Surge', hotCategory: 'Hybrid', bonusMult: 1.16 },
+    { id: 'fleet_week', title: 'UK Commercial & Trade Fleet Expo', hotCategory: 'Commercial', bonusMult: 1.18 },
+    { id: 'family_suv', title: 'Autumn School Run 4x4 & SUV Demand', hotCategory: 'SUV', bonusMult: 1.15 },
+    { id: 'classic_concours', title: 'Salon Privé Classic Car Week', hotCategory: 'Classic', bonusMult: 1.22 }
 ];
 
 const RARITY_TIERS = ['Common', 'Popular', 'Desirable', 'Rare Collectible', 'Ultra-Rare Exotic'];
@@ -733,6 +752,9 @@ function createVehicleInstance(templateId = null, options = {}) {
 /**
  * ============================================================================
  * 3. SEMI-REALISTIC 3D AUTOMOTIVE WORLD ENGINE (THREE.JS)
+ *    - Wider forecourt parking bays with clear driving aisles
+ *    - Waypoint lane-following navigation so animated cars never cross bay
+ *      lines or collide with parked vehicles
  * ============================================================================
  */
 class Dealership3DWorld {
@@ -745,7 +767,7 @@ class Dealership3DWorld {
         this.pointer = new THREE.Vector2();
 
         this.camTarget = new THREE.Vector3(0, 0, 2);
-        this.camDistance = window.innerWidth < 640 ? 58 : 42;
+        this.camDistance = window.innerWidth < 640 ? 66 : 48;
         this.camTheta = Math.PI * 0.25;
         this.camPhi = 0.82;
         this.anglePreset = 0;
@@ -757,13 +779,19 @@ class Dealership3DWorld {
         this.pinchDist = 0;
 
         this.forecourtSlots = [];
+        this.vaultSlots = [];
         this.vehicleMeshes = new Map();
+        this.vaultMeshes = new Map();
         this.npcHumans = [];
+        this.staffAgents = [];
+        this.activeChoreography = [];
         this.roadTraffic = [];
         this.sunLight = null;
         this.ambientLight = null;
         this.showroomLights = [];
         this.showroomAccentMat = null;
+        this.execOfficeWing = null;
+        this.archTurntable = null;
         this.clock = new THREE.Clock();
 
         this.init();
@@ -772,10 +800,10 @@ class Dealership3DWorld {
     init() {
         this.scene = new THREE.Scene();
         this.scene.background = new THREE.Color('#0f172a');
-        this.scene.fog = new THREE.FogExp2('#0f172a', 0.0065);
+        this.scene.fog = new THREE.FogExp2('#0f172a', 0.0052);
 
         const aspect = window.innerWidth / window.innerHeight;
-        this.camera = new THREE.PerspectiveCamera(38, aspect, 0.5, 300);
+        this.camera = new THREE.PerspectiveCamera(38, aspect, 0.5, 340);
         this.updateCameraTransform();
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -794,17 +822,17 @@ class Dealership3DWorld {
     }
 
     setupLighting() {
-        this.ambientLight = new THREE.HemisphereLight('#e0f2fe', '#1e293b', 0.78);
+        this.ambientLight = new THREE.HemisphereLight('#e0f2fe', '#1e293b', 0.82);
         this.scene.add(this.ambientLight);
 
-        this.sunLight = new THREE.DirectionalLight('#fffbeb', 1.2);
-        this.sunLight.position.set(32, 48, 28);
+        this.sunLight = new THREE.DirectionalLight('#fffbeb', 1.25);
+        this.sunLight.position.set(36, 54, 32);
         this.sunLight.castShadow = true;
         this.sunLight.shadow.mapSize.width = 2048;
         this.sunLight.shadow.mapSize.height = 2048;
         this.sunLight.shadow.camera.near = 10;
-        this.sunLight.shadow.camera.far = 140;
-        const d = 42;
+        this.sunLight.shadow.camera.far = 160;
+        const d = 56;
         this.sunLight.shadow.camera.left = -d;
         this.sunLight.shadow.camera.right = d;
         this.sunLight.shadow.camera.top = d;
@@ -814,57 +842,71 @@ class Dealership3DWorld {
     }
 
     buildEnvironment() {
-        const groundGeo = new THREE.PlaneGeometry(240, 240);
+        const groundGeo = new THREE.PlaneGeometry(300, 300);
         const groundMat = new THREE.MeshStandardMaterial({ color: '#1e3a2f', roughness: 0.9 });
         const ground = new THREE.Mesh(groundGeo, groundMat);
         ground.rotation.x = -Math.PI / 2;
         ground.receiveShadow = true;
         this.scene.add(ground);
 
-        const lotGeo = new THREE.BoxGeometry(44, 0.25, 34);
+        // Generously sized tarmac car park with wide driving lanes between rows
+        const lotGeo = new THREE.BoxGeometry(74, 0.25, 48);
         const lotMat = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.78, metalness: 0.08 });
         const lot = new THREE.Mesh(lotGeo, lotMat);
-        lot.position.set(0, 0.12, 2);
+        lot.position.set(2, 0.12, 1.5);
         lot.receiveShadow = true;
         this.scene.add(lot);
 
+        // Subtle lane-divider guide dashes in the main driving aisles
+        const aisleMat = new THREE.MeshBasicMaterial({ color: '#64748b', transparent: true, opacity: 0.35 });
+        [14.2, 6.2, -1.8].forEach(laneZ => {
+            for (let x = -28; x <= 14; x += 5) {
+                const dash = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.12), aisleMat);
+                dash.rotation.x = -Math.PI / 2;
+                dash.position.set(x, 0.26, laneZ);
+                this.scene.add(dash);
+            }
+        });
+
         const kerbMat = new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.7 });
-        const kerbBack = new THREE.Mesh(new THREE.BoxGeometry(44.6, 0.38, 0.5), kerbMat);
-        kerbBack.position.set(0, 0.19, -15);
+        const kerbBack = new THREE.Mesh(new THREE.BoxGeometry(74.6, 0.38, 0.5), kerbMat);
+        kerbBack.position.set(2, 0.19, -22.5);
         this.scene.add(kerbBack);
 
-        const roadGeo = new THREE.PlaneGeometry(240, 11);
+        // A-Road Passing in Front of Dealership
+        const roadGeo = new THREE.PlaneGeometry(300, 11);
         const roadMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.85 });
         const road = new THREE.Mesh(roadGeo, roadMat);
         road.rotation.x = -Math.PI / 2;
-        road.position.set(0, 0.05, 26);
+        road.position.set(0, 0.05, 32);
         road.receiveShadow = true;
         this.scene.add(road);
 
         const dashMat = new THREE.MeshBasicMaterial({ color: '#f8fafc' });
-        for (let x = -110; x <= 110; x += 6) {
+        for (let x = -140; x <= 140; x += 6) {
             const dash = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 0.22), dashMat);
             dash.rotation.x = -Math.PI / 2;
-            dash.position.set(x, 0.07, 26);
+            dash.position.set(x, 0.07, 32);
             this.scene.add(dash);
         }
         const yellowMat = new THREE.MeshBasicMaterial({ color: '#facc15' });
-        [-20.8, -21.2].forEach(zPos => {
-            const line = new THREE.Mesh(new THREE.PlaneGeometry(240, 0.14), yellowMat);
+        [26.8, 27.2].forEach(zPos => {
+            const line = new THREE.Mesh(new THREE.PlaneGeometry(300, 0.14), yellowMat);
             line.rotation.x = -Math.PI / 2;
-            line.position.set(0, 0.07, -zPos);
+            line.position.set(0, 0.07, zPos);
             this.scene.add(line);
         });
 
         this.buildShowroomBuilding();
         this.buildWorkshopBuilding();
+        this.buildHeritageGlassPavilion();
         this.createForecourtBays();
         this.buildDecorations();
     }
 
     buildShowroomBuilding() {
         const group = new THREE.Group();
-        group.position.set(-10.5, 0.25, -8.5);
+        group.position.set(-19.5, 0.25, -15.5);
 
         const floor = new THREE.Mesh(new THREE.BoxGeometry(19, 0.3, 11), new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.4 }));
         floor.position.y = 0.15;
@@ -899,6 +941,19 @@ class Dealership3DWorld {
         desk.position.set(-4.5, 0.8, -2.5);
         group.add(desk);
 
+        this.execOfficeWing = new THREE.Group();
+        this.execOfficeWing.visible = false;
+        const upperFloor = new THREE.Mesh(new THREE.BoxGeometry(14, 0.3, 9), new THREE.MeshStandardMaterial({ color: '#1e293b' }));
+        upperFloor.position.set(-2, 5.1, -0.5);
+        this.execOfficeWing.add(upperFloor);
+        const upperGlass = new THREE.Mesh(new THREE.BoxGeometry(13.6, 3.2, 8.6), glassMat);
+        upperGlass.position.set(-2, 6.8, -0.5);
+        this.execOfficeWing.add(upperGlass);
+        const upperRoof = new THREE.Mesh(new THREE.BoxGeometry(14.4, 0.5, 9.4), new THREE.MeshStandardMaterial({ color: '#0f172a' }));
+        upperRoof.position.set(-2, 8.6, -0.5);
+        this.execOfficeWing.add(upperRoof);
+        group.add(this.execOfficeWing);
+
         const pointLight = new THREE.PointLight('#fef3c7', 0.9, 18);
         pointLight.position.set(0, 3.6, 0);
         group.add(pointLight);
@@ -914,23 +969,32 @@ class Dealership3DWorld {
         }
     }
 
+    syncFacilityVisuals(facilities = {}) {
+        if (this.execOfficeWing) {
+            this.execOfficeWing.visible = Boolean(facilities.execBoardroom);
+        }
+        if (this.archTurntable) {
+            this.archTurntable.visible = Boolean(facilities.photoTurntable);
+        }
+    }
+
     buildWorkshopBuilding() {
         const group = new THREE.Group();
-        group.position.set(11.5, 0.25, -8.5);
+        group.position.set(3.5, 0.25, -15.5);
 
-        const body = new THREE.Mesh(new THREE.BoxGeometry(15, 4.6, 11), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.65, metalness: 0.25 }));
+        const body = new THREE.Mesh(new THREE.BoxGeometry(16, 4.6, 11), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.65, metalness: 0.25 }));
         body.position.y = 2.3;
         body.castShadow = true;
         body.receiveShadow = true;
         group.add(body);
 
-        const roof = new THREE.Mesh(new THREE.BoxGeometry(15.6, 0.5, 11.6), new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.5 }));
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(16.6, 0.5, 11.6), new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.5 }));
         roof.position.y = 4.75;
         group.add(roof);
 
         const shutterMat = new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.45, metalness: 0.6 });
-        [-3.6, 3.6].forEach((xOff, idx) => {
-            const shutter = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.3, 0.25), shutterMat);
+        [-3.8, 3.8].forEach((xOff, idx) => {
+            const shutter = new THREE.Mesh(new THREE.BoxGeometry(4.6, 3.3, 0.25), shutterMat);
             shutter.position.set(xOff, 1.75, 5.48);
             group.add(shutter);
 
@@ -945,45 +1009,214 @@ class Dealership3DWorld {
         this.scene.add(group);
     }
 
+    buildHeritageGlassPavilion() {
+        const group = new THREE.Group();
+        const baseX = 28.5;
+        const baseZ = -3.0;
+        group.position.set(baseX, 0.25, baseZ);
+
+        const plinth = new THREE.Mesh(
+            new THREE.BoxGeometry(16, 0.35, 26),
+            new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.25, metalness: 0.55 })
+        );
+        plinth.position.y = 0.17;
+        plinth.receiveShadow = true;
+        group.add(plinth);
+
+        const goldMat = new THREE.MeshStandardMaterial({ color: '#f59e0b', emissive: '#d97706', emissiveIntensity: 0.45, metalness: 0.85, roughness: 0.2 });
+        const lowerGoldTrim = new THREE.Mesh(new THREE.BoxGeometry(16.2, 0.18, 26.2), goldMat);
+        lowerGoldTrim.position.y = 0.38;
+        group.add(lowerGoldTrim);
+
+        const mezzDeck = new THREE.Mesh(
+            new THREE.BoxGeometry(15.2, 0.28, 11.5),
+            new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.3, metalness: 0.5 })
+        );
+        mezzDeck.position.set(0, 4.35, -6.8);
+        mezzDeck.receiveShadow = true;
+        group.add(mezzDeck);
+
+        const mezzGoldRim = new THREE.Mesh(new THREE.BoxGeometry(15.4, 0.16, 11.7), goldMat);
+        mezzGoldRim.position.set(0, 4.42, -6.8);
+        group.add(mezzGoldRim);
+
+        const pavilionGlass = new THREE.MeshPhysicalMaterial({
+            color: '#fef3c7',
+            transparent: true,
+            opacity: 0.22,
+            roughness: 0.08,
+            metalness: 0.15
+        });
+        const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(15.6, 8.2, 0.14), pavilionGlass);
+        frontGlass.position.set(0, 4.3, 12.8);
+        group.add(frontGlass);
+
+        const leftGlass = new THREE.Mesh(new THREE.BoxGeometry(0.14, 8.2, 25.6), pavilionGlass);
+        leftGlass.position.set(-7.8, 4.3, 0);
+        group.add(leftGlass);
+
+        const rightGlass = new THREE.Mesh(new THREE.BoxGeometry(0.14, 8.2, 25.6), pavilionGlass);
+        rightGlass.position.set(7.8, 4.3, 0);
+        group.add(rightGlass);
+
+        const colMat = new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.8, roughness: 0.2 });
+        [[-7.8, -12.8], [7.8, -12.8], [-7.8, 0], [7.8, 0], [-7.8, 12.8], [7.8, 12.8]].forEach(([cx, cz]) => {
+            const col = new THREE.Mesh(new THREE.BoxGeometry(0.32, 8.6, 0.32), colMat);
+            col.position.set(cx, 4.4, cz);
+            group.add(col);
+        });
+
+        const roofGlass = new THREE.Mesh(
+            new THREE.BoxGeometry(15.8, 0.12, 25.8),
+            new THREE.MeshPhysicalMaterial({ color: '#e0f2fe', transparent: true, opacity: 0.16, roughness: 0.05 })
+        );
+        roofGlass.position.y = 8.65;
+        group.add(roofGlass);
+
+        const frontBeam = new THREE.Mesh(new THREE.BoxGeometry(16.2, 0.32, 0.4), goldMat);
+        frontBeam.position.set(0, 8.6, 12.9);
+        group.add(frontBeam);
+        const backBeam = new THREE.Mesh(new THREE.BoxGeometry(16.2, 0.32, 0.4), goldMat);
+        backBeam.position.set(0, 8.6, -12.9);
+        group.add(backBeam);
+
+        const galleryLight1 = new THREE.PointLight('#fde68a', 1.25, 24);
+        galleryLight1.position.set(0, 7.2, 5);
+        group.add(galleryLight1);
+        const galleryLight2 = new THREE.PointLight('#fde68a', 1.25, 24);
+        galleryLight2.position.set(0, 7.5, -6);
+        group.add(galleryLight2);
+        this.showroomLights.push(galleryLight1, galleryLight2);
+
+        const padMat = new THREE.MeshBasicMaterial({ color: '#f59e0b', transparent: true, opacity: 0.35 });
+        const slotConfigs = [
+            { lx: -3.8, ly: 0.36, lz: 7.5, rotY: 0.35 },
+            { lx: 3.8, ly: 0.36, lz: 7.5, rotY: -0.35 },
+            { lx: -3.8, ly: 0.36, lz: 1.2, rotY: 0.35 },
+            { lx: 3.8, ly: 0.36, lz: 1.2, rotY: -0.35 },
+            { lx: -3.8, ly: 4.52, lz: -4.2, rotY: 0.28 },
+            { lx: 3.8, ly: 4.52, lz: -4.2, rotY: -0.28 },
+            { lx: -3.8, ly: 4.52, lz: -9.5, rotY: 0.28 },
+            { lx: 3.8, ly: 4.52, lz: -9.5, rotY: -0.28 }
+        ];
+
+        slotConfigs.forEach((sc, idx) => {
+            const pad = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 5.2), padMat);
+            pad.rotation.x = -Math.PI / 2;
+            pad.rotation.z = sc.rotY;
+            pad.position.set(sc.lx, sc.ly + 0.02, sc.lz);
+            group.add(pad);
+
+            this.vaultSlots.push({
+                index: idx,
+                x: baseX + sc.lx,
+                y: 0.25 + sc.ly,
+                z: baseZ + sc.lz,
+                rotY: sc.rotY,
+                occupiedBy: null
+            });
+        });
+
+        this.scene.add(group);
+    }
+
+    syncVaultVehicles(vaultCars = []) {
+        const activeUids = new Set(vaultCars.map(v => v.uid));
+
+        for (const [uid, mesh] of this.vaultMeshes.entries()) {
+            if (!activeUids.has(uid)) {
+                this.scene.remove(mesh);
+                this.vaultMeshes.delete(uid);
+            }
+        }
+        this.vaultSlots.forEach(s => {
+            if (s.occupiedBy && !activeUids.has(s.occupiedBy)) s.occupiedBy = null;
+        });
+
+        vaultCars.forEach(car => {
+            if (!this.vaultMeshes.has(car.uid)) {
+                const slot = this.vaultSlots.find(s => !s.occupiedBy);
+                if (slot) {
+                    slot.occupiedBy = car.uid;
+                    const mesh = this.createVehicleMesh(car);
+                    mesh.position.set(slot.x, slot.y, slot.z);
+                    mesh.rotation.y = slot.rotY;
+                    this.scene.add(mesh);
+                    this.vaultMeshes.set(car.uid, mesh);
+                }
+            }
+        });
+    }
+
+    /**
+     * BIGGER FORECOURT PARKING BAYS WITH WIDE DRIVING LANES
+     * Spacing: 7.4m between bays, 8.0m between rows so cars have generous
+     * room to pull out and drive along the aisles without crossing bay lines.
+     */
     createForecourtBays() {
         const lineMat = new THREE.MeshBasicMaterial({ color: '#eab308' });
-        const slotPositions = [];
+        const rowZCoords = [18.2, 10.2, 2.2, -5.8];
 
-        for (let i = 0; i < 6; i++) {
-            slotPositions.push({ x: -15.5 + i * 6.2, z: 11.5, rotY: 0.32 });
-        }
-        for (let i = 0; i < 6; i++) {
-            slotPositions.push({ x: -15.5 + i * 6.2, z: 3.2, rotY: 0.32 });
-        }
+        rowZCoords.forEach((zPos, rowIdx) => {
+            // Driving lane sits just in front of each row (+4.0m toward road)
+            const laneZ = zPos + 4.0;
+            for (let i = 0; i < 6; i++) {
+                const idx = rowIdx * 6 + i;
+                const x = -27.5 + i * 7.4;
+                const bayGroup = new THREE.Group();
+                bayGroup.position.set(x, 0.27, zPos);
+                bayGroup.rotation.y = 0.24;
 
-        slotPositions.forEach((pos, idx) => {
-            const bayGroup = new THREE.Group();
-            bayGroup.position.set(pos.x, 0.27, pos.z);
-            bayGroup.rotation.y = pos.rotY;
+                // Wider bay markings (3.8m wide x 5.8m deep)
+                const stripeGeo = new THREE.PlaneGeometry(0.18, 5.8);
+                const leftStripe = new THREE.Mesh(stripeGeo, lineMat);
+                leftStripe.rotation.x = -Math.PI / 2;
+                leftStripe.position.set(-1.9, 0, 0);
+                bayGroup.add(leftStripe);
 
-            const stripeGeo = new THREE.PlaneGeometry(0.16, 5.4);
-            const leftStripe = new THREE.Mesh(stripeGeo, lineMat);
-            leftStripe.rotation.x = -Math.PI / 2;
-            leftStripe.position.set(-1.65, 0, 0);
-            bayGroup.add(leftStripe);
+                const rightStripe = new THREE.Mesh(stripeGeo, lineMat);
+                rightStripe.rotation.x = -Math.PI / 2;
+                rightStripe.position.set(1.9, 0, 0);
+                bayGroup.add(rightStripe);
 
-            const rightStripe = new THREE.Mesh(stripeGeo, lineMat);
-            rightStripe.rotation.x = -Math.PI / 2;
-            rightStripe.position.set(1.65, 0, 0);
-            bayGroup.add(rightStripe);
+                // Rear stop bar inside bay
+                const backBar = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 0.14), lineMat);
+                backBar.rotation.x = -Math.PI / 2;
+                backBar.position.set(0, 0, -2.85);
+                bayGroup.add(backBar);
 
-            this.scene.add(bayGroup);
-            this.forecourtSlots.push({ ...pos, index: idx, occupiedBy: null });
+                this.scene.add(bayGroup);
+                this.forecourtSlots.push({
+                    x,
+                    z: zPos,
+                    laneX: x,
+                    laneZ,
+                    rotY: 0.24,
+                    index: idx,
+                    occupiedBy: null
+                });
+            }
         });
+
+        this.archTurntable = new THREE.Group();
+        this.archTurntable.visible = false;
+        this.archTurntable.position.set(-27.5, 0.28, 18.2);
+        const ring = new THREE.Mesh(
+            new THREE.RingGeometry(2.5, 2.85, 32),
+            new THREE.MeshBasicMaterial({ color: '#38bdf8', side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        this.archTurntable.add(ring);
+        this.scene.add(this.archTurntable);
     }
 
     buildDecorations() {
         const poleMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.7, roughness: 0.3 });
         const flagColors = ['#ef4444', '#3b82f6', '#facc15', '#10b981'];
 
-        for (let i = 0; i < 6; i++) {
-            const x = -18 + i * 7.2;
-            const z = 17.8;
+        for (let i = 0; i < 8; i++) {
+            const x = -28 + i * 8.2;
+            const z = 23.2;
             const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 4.6, 8), poleMat);
             pole.position.set(x, 2.3, z);
             pole.castShadow = true;
@@ -999,7 +1232,7 @@ class Dealership3DWorld {
 
         const trunkMat = new THREE.MeshStandardMaterial({ color: '#5c4033', roughness: 0.9 });
         const foliageMat = new THREE.MeshStandardMaterial({ color: '#15803d', roughness: 0.8 });
-        const treeCoords = [[-25, -14], [-25, 2], [-25, 16], [25, -14], [25, 2], [25, 16], [0, -17]];
+        const treeCoords = [[-38, -20], [-38, 0], [-38, 20], [41, -20], [41, 0], [41, 20], [-8, -25]];
 
         treeCoords.forEach(([tx, tz]) => {
             const tree = new THREE.Group();
@@ -1022,9 +1255,9 @@ class Dealership3DWorld {
         const carGroup = new THREE.Group();
         carGroup.userData = { vehicleUid: vehicle.uid };
 
-        const w = vehicle.scale.w * 1.18;
-        const h = vehicle.scale.h * 1.12;
-        const l = vehicle.scale.l * 1.15;
+        const w = vehicle.scale.w * 1.16;
+        const h = vehicle.scale.h * 1.10;
+        const l = vehicle.scale.l * 1.12;
 
         const bodyMat = new THREE.MeshStandardMaterial({
             color: vehicle.paint.hex,
@@ -1253,6 +1486,299 @@ class Dealership3DWorld {
         });
     }
 
+    createStaffPersonMesh(role) {
+        const group = new THREE.Group();
+        const uniformColor = role === 'mechanic' ? '#f97316' : role === 'sales' ? '#1d4ed8' : '#10b981';
+
+        const legs = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.18, 0.16, 0.65, 8),
+            new THREE.MeshStandardMaterial({ color: '#0f172a' })
+        );
+        legs.position.y = 0.32;
+        group.add(legs);
+
+        const torso = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.23, 0.21, 0.72, 10),
+            new THREE.MeshStandardMaterial({ color: uniformColor, roughness: 0.4 })
+        );
+        torso.position.y = 0.98;
+        torso.castShadow = true;
+        group.add(torso);
+
+        if (role === 'mechanic') {
+            const stripe = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.24, 0.24, 0.14, 10),
+                new THREE.MeshBasicMaterial({ color: '#facc15' })
+            );
+            stripe.position.y = 0.96;
+            group.add(stripe);
+        }
+
+        const head = new THREE.Mesh(
+            new THREE.SphereGeometry(0.19, 12, 12),
+            new THREE.MeshStandardMaterial({ color: '#fed7aa' })
+        );
+        head.position.y = 1.54;
+        group.add(head);
+
+        return group;
+    }
+
+    syncStaffAgents(staffState) {
+        const desired = [];
+        const salesCount = Math.min(3, Math.max(1, staffState.sales?.count || 1));
+        const mechCount = Math.min(3, Math.max(1, staffState.mechanic?.count || 1));
+        for (let i = 0; i < salesCount; i++) desired.push({ id: `sales_${i}`, role: 'sales', homeX: -16 + i * 2.4, homeZ: -9.5 });
+        for (let i = 0; i < mechCount; i++) desired.push({ id: `mech_${i}`, role: 'mechanic', homeX: 1.5 + i * 3.2, homeZ: -9.5 });
+        if ((staffState.inspector?.count || 0) > 0 || (staffState.workshopDirector?.count || 0) > 0) {
+            desired.push({ id: 'insp_0', role: 'inspector', homeX: -6, homeZ: 6.2 });
+        }
+
+        while (this.staffAgents.length > desired.length) {
+            const rem = this.staffAgents.pop();
+            this.scene.remove(rem.mesh);
+        }
+
+        desired.forEach((cfg, idx) => {
+            if (!this.staffAgents[idx]) {
+                const mesh = this.createStaffPersonMesh(cfg.role);
+                mesh.position.set(cfg.homeX, 0.25, cfg.homeZ);
+                this.scene.add(mesh);
+                this.staffAgents.push({
+                    ...cfg,
+                    mesh,
+                    busy: false,
+                    patrolTimer: Math.random() * 5,
+                    targetX: cfg.homeX,
+                    targetZ: cfg.homeZ,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        });
+    }
+
+    /**
+     * Builds collision-free driving waypoints for a vehicle in slot `slot`:
+     * Pulls straight out of the bay into the wide driving lane, travels along
+     * the perimeter / driving lanes around parked cars, and reverses/aligns back.
+     */
+    buildSafeRouteWaypoints(slot, mode) {
+        const bayHome = { x: slot.x, z: slot.z, rotY: slot.rotY };
+        const laneEntry = { x: slot.laneX, z: slot.laneZ, rotY: 0 };
+        const eastAisleEnd = { x: 16.5, z: slot.laneZ, rotY: Math.PI / 2 };
+        const serviceApproach = { x: 16.5, z: -8.5, rotY: 0 };
+        const workshopBay = { x: 3.5, z: -8.5, rotY: -Math.PI / 2 };
+
+        if (mode === 'mechanic') {
+            return {
+                bayHome,
+                outbound: [laneEntry, eastAisleEnd, serviceApproach, workshopBay],
+                inbound: [serviceApproach, eastAisleEnd, laneEntry]
+            };
+        }
+
+        // Test drive route: pull out to lane, go down east aisle to A-road, cruise A-road, return via east aisle
+        const roadExit = { x: 16.5, z: 22.2, rotY: Math.PI / 2 };
+        const roadStart = { x: -24.0, z: 29.4, rotY: Math.PI / 2 };
+        const roadEnd = { x: 22.0, z: 29.4, rotY: Math.PI / 2 };
+        const returnEastAisle = { x: 16.5, z: 22.2, rotY: 0 };
+
+        return {
+            bayHome,
+            outbound: [laneEntry, eastAisleEnd, roadExit, roadStart],
+            cruiseEnd: roadEnd,
+            inbound: [returnEastAisle, eastAisleEnd, laneEntry]
+        };
+    }
+
+    triggerMechanicWorkshopRun(vehicleUid) {
+        const carMesh = this.vehicleMeshes.get(vehicleUid);
+        const mech = this.staffAgents.find(a => a.role === 'mechanic' && !a.busy);
+        if (!carMesh || !mech) return;
+        if (this.activeChoreography.some(c => c.vehicleUid === vehicleUid)) return;
+
+        const carData = window.game?.state?.inventory?.find(c => c.uid === vehicleUid);
+        const slot = this.forecourtSlots.find(s => s.index === carData?.bayIndex) || this.forecourtSlots.find(s => s.occupiedBy === vehicleUid);
+        if (!slot) return;
+
+        mech.busy = true;
+        const route = this.buildSafeRouteWaypoints(slot, 'mechanic');
+        this.activeChoreography.push({
+            type: 'mechanic_service',
+            agent: mech,
+            vehicleUid,
+            carMesh,
+            route,
+            waypoints: [...route.outbound],
+            stage: 'walk_to_car',
+            timer: 0
+        });
+    }
+
+    triggerSalesTestDriveRun(vehicleUid) {
+        const carMesh = this.vehicleMeshes.get(vehicleUid);
+        const sales = this.staffAgents.find(a => a.role === 'sales' && !a.busy);
+        if (!carMesh || !sales) return;
+        if (this.activeChoreography.some(c => c.vehicleUid === vehicleUid)) return;
+
+        const carData = window.game?.state?.inventory?.find(c => c.uid === vehicleUid);
+        const slot = this.forecourtSlots.find(s => s.index === carData?.bayIndex) || this.forecourtSlots.find(s => s.occupiedBy === vehicleUid);
+        if (!slot) return;
+
+        sales.busy = true;
+        const route = this.buildSafeRouteWaypoints(slot, 'testdrive');
+        this.activeChoreography.push({
+            type: 'sales_testdrive',
+            agent: sales,
+            vehicleUid,
+            carMesh,
+            route,
+            waypoints: [...route.outbound],
+            stage: 'walk_to_car',
+            timer: 0
+        });
+    }
+
+    followWaypoints(carMesh, waypoints, speed) {
+        if (!waypoints || waypoints.length === 0) return true;
+        const wp = waypoints[0];
+        const dist = this.moveEntityToward(carMesh, wp.x, wp.z, speed, true);
+        if (dist < 0.25) {
+            waypoints.shift();
+        }
+        return waypoints.length === 0;
+    }
+
+    updateChoreography(dt, elapsed) {
+        for (let i = this.activeChoreography.length - 1; i >= 0; i--) {
+            const job = this.activeChoreography[i];
+            const { agent, carMesh, route } = job;
+
+            if (!this.vehicleMeshes.has(job.vehicleUid)) {
+                agent.mesh.visible = true;
+                agent.busy = false;
+                this.activeChoreography.splice(i, 1);
+                continue;
+            }
+
+            if (job.type === 'mechanic_service') {
+                if (job.stage === 'walk_to_car') {
+                    const dist = this.moveEntityToward(agent.mesh, route.bayHome.x + 2.1, route.bayHome.z, 5.5 * dt);
+                    if (dist < 0.35) {
+                        agent.mesh.visible = false;
+                        job.stage = 'drive_outbound';
+                    }
+                } else if (job.stage === 'drive_outbound') {
+                    if (this.followWaypoints(carMesh, job.waypoints, 8.2 * dt)) {
+                        job.stage = 'working_in_bay';
+                        job.timer = 2.2;
+                    }
+                } else if (job.stage === 'working_in_bay') {
+                    job.timer -= dt;
+                    carMesh.position.y = 0.25 + Math.abs(Math.sin(elapsed * 18)) * 0.035;
+                    if (job.timer <= 0) {
+                        carMesh.position.y = 0.25;
+                        job.waypoints = [...route.inbound];
+                        job.stage = 'drive_inbound';
+                    }
+                } else if (job.stage === 'drive_inbound') {
+                    if (this.followWaypoints(carMesh, job.waypoints, 8.2 * dt)) {
+                        job.stage = 'park_into_bay';
+                    }
+                } else if (job.stage === 'park_into_bay') {
+                    const dist = this.moveEntityToward(carMesh, route.bayHome.x, route.bayHome.z, 6.5 * dt, false);
+                    carMesh.rotation.y += (route.bayHome.rotY - carMesh.rotation.y) * 0.15;
+                    if (dist < 0.15) {
+                        carMesh.position.set(route.bayHome.x, 0.25, route.bayHome.z);
+                        carMesh.rotation.y = route.bayHome.rotY;
+                        agent.mesh.position.set(route.bayHome.x + 2.1, 0.25, route.bayHome.z);
+                        agent.mesh.visible = true;
+                        job.stage = 'walk_home';
+                    }
+                } else if (job.stage === 'walk_home') {
+                    const dist = this.moveEntityToward(agent.mesh, agent.homeX, agent.homeZ, 5.0 * dt);
+                    if (dist < 0.35) {
+                        agent.busy = false;
+                        this.activeChoreography.splice(i, 1);
+                    }
+                }
+            } else if (job.type === 'sales_testdrive') {
+                if (job.stage === 'walk_to_car') {
+                    const dist = this.moveEntityToward(agent.mesh, route.bayHome.x - 2.1, route.bayHome.z, 5.5 * dt);
+                    if (dist < 0.35) {
+                        agent.mesh.visible = false;
+                        job.stage = 'drive_outbound';
+                    }
+                } else if (job.stage === 'drive_outbound') {
+                    if (this.followWaypoints(carMesh, job.waypoints, 9.5 * dt)) {
+                        job.stage = 'cruising_road';
+                    }
+                } else if (job.stage === 'cruising_road') {
+                    const dist = this.moveEntityToward(carMesh, route.cruiseEnd.x, route.cruiseEnd.z, 13.5 * dt, true);
+                    if (dist < 0.6) {
+                        job.waypoints = [...route.inbound];
+                        job.stage = 'drive_inbound';
+                    }
+                } else if (job.stage === 'drive_inbound') {
+                    if (this.followWaypoints(carMesh, job.waypoints, 9.5 * dt)) {
+                        job.stage = 'park_into_bay';
+                    }
+                } else if (job.stage === 'park_into_bay') {
+                    const dist = this.moveEntityToward(carMesh, route.bayHome.x, route.bayHome.z, 6.5 * dt, false);
+                    carMesh.rotation.y += (route.bayHome.rotY - carMesh.rotation.y) * 0.15;
+                    if (dist < 0.15) {
+                        carMesh.position.set(route.bayHome.x, 0.25, route.bayHome.z);
+                        carMesh.rotation.y = route.bayHome.rotY;
+                        agent.mesh.position.set(route.bayHome.x - 2.1, 0.25, route.bayHome.z);
+                        agent.mesh.visible = true;
+                        job.stage = 'walk_home';
+                    }
+                } else if (job.stage === 'walk_home') {
+                    const dist = this.moveEntityToward(agent.mesh, agent.homeX, agent.homeZ, 5.0 * dt);
+                    if (dist < 0.35) {
+                        agent.busy = false;
+                        this.activeChoreography.splice(i, 1);
+                    }
+                }
+            }
+        }
+
+        // Keep idle staff patrol inside safe walkways/lanes (never clipping parked cars)
+        this.staffAgents.forEach(agent => {
+            if (agent.busy) return;
+            agent.patrolTimer -= dt;
+            if (agent.patrolTimer <= 0) {
+                agent.patrolTimer = 4 + Math.random() * 5;
+                const safeLanesZ = [14.2, 6.2, -1.8, -9.5];
+                agent.targetX = -26 + Math.random() * 38;
+                agent.targetZ = safeLanesZ[Math.floor(Math.random() * safeLanesZ.length)];
+            }
+            const dist = this.moveEntityToward(agent.mesh, agent.targetX, agent.targetZ, 2.2 * dt);
+            if (dist > 0.2) {
+                agent.mesh.position.y = 0.25 + Math.abs(Math.sin(elapsed * 7 + agent.phase)) * 0.06;
+            } else {
+                agent.mesh.position.y = 0.25;
+            }
+        });
+    }
+
+    moveEntityToward(obj, tx, tz, stepDist, rotateFacing = true) {
+        const dx = tx - obj.position.x;
+        const dz = tz - obj.position.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist <= stepDist) {
+            obj.position.x = tx;
+            obj.position.z = tz;
+            return 0;
+        }
+        obj.position.x += (dx / dist) * stepDist;
+        obj.position.z += (dz / dist) * stepDist;
+        if (rotateFacing) {
+            obj.rotation.y = Math.atan2(dx, dz);
+        }
+        return dist - stepDist;
+    }
+
     spawnRoadTraffic() {
         const trafficColors = ['#cbd5e1', '#1e293b', '#991b1b', '#1d4ed8', '#f8fafc', '#475569'];
         for (let i = 0; i < 6; i++) {
@@ -1267,7 +1793,7 @@ class Dealership3DWorld {
             };
             const mesh = this.createVehicleMesh(dummyVeh);
             const lane = i % 2 === 0 ? 1 : -1;
-            mesh.position.set(-90 + i * 32, 0.06, lane === 1 ? 28.4 : 23.6);
+            mesh.position.set(-120 + i * 42, 0.06, lane === 1 ? 34.4 : 29.6);
             mesh.rotation.y = lane === 1 ? Math.PI / 2 : -Math.PI / 2;
             this.scene.add(mesh);
             this.roadTraffic.push({ mesh, dir: lane, speed: 12 + Math.random() * 6 });
@@ -1293,7 +1819,7 @@ class Dealership3DWorld {
             head.position.y = 1.52;
             npcGroup.add(head);
 
-            npcGroup.position.set(-6 + Math.random() * 12, 0.25, 16);
+            npcGroup.position.set(-14 + Math.random() * 16, 0.25, 21);
             this.scene.add(npcGroup);
             this.npcHumans.push({ mesh: npcGroup, phase: Math.random() * Math.PI * 2 });
         }
@@ -1308,7 +1834,7 @@ class Dealership3DWorld {
             if (!npc) return;
             const targetMesh = this.vehicleMeshes.get(vis.targetVehUid);
             if (targetMesh) {
-                const destX = targetMesh.position.x + 1.9;
+                const destX = targetMesh.position.x + 2.2;
                 const destZ = targetMesh.position.z + 0.5;
                 npc.mesh.position.x += (destX - npc.mesh.position.x) * 0.03;
                 npc.mesh.position.z += (destZ - npc.mesh.position.z) * 0.03;
@@ -1328,9 +1854,9 @@ class Dealership3DWorld {
         } else {
             this.scene.background.set('#0f172a');
             this.scene.fog.color.set('#0f172a');
-            this.sunLight.intensity = 1.2;
-            this.ambientLight.intensity = 0.78;
-            this.showroomLights.forEach(l => l.intensity = 0.85);
+            this.sunLight.intensity = 1.25;
+            this.ambientLight.intensity = 0.82;
+            this.showroomLights.forEach(l => l.intensity = 0.95);
         }
     }
 
@@ -1344,10 +1870,22 @@ class Dealership3DWorld {
 
     resetCamera() {
         this.camTarget.set(0, 0, 2);
-        this.camDistance = window.innerWidth < 640 ? 58 : 42;
+        this.camDistance = window.innerWidth < 640 ? 66 : 48;
         this.camTheta = Math.PI * 0.25;
         this.camPhi = 0.82;
         this.updateCameraTransform();
+    }
+
+    focusHeritagePavilion() {
+        if (window.ui && ui.currentTab !== 'world') {
+            ui.openTab('world');
+        }
+        this.camTarget.set(27, 2.2, -2);
+        this.camDistance = window.innerWidth < 640 ? 36 : 28;
+        this.camTheta = Math.PI * 0.28;
+        this.camPhi = 0.72;
+        this.updateCameraTransform();
+        if (window.ui) ui.showToast('Viewing Multistory Glass Heritage Pavilion!', 'amber');
     }
 
     toggleCameraAngle() {
@@ -1393,8 +1931,8 @@ class Dealership3DWorld {
                 const right = new THREE.Vector3(Math.cos(this.camTheta), 0, -Math.sin(this.camTheta));
                 this.camTarget.addScaledVector(right, -dx * panScale);
                 this.camTarget.addScaledVector(forward, dy * panScale);
-                this.camTarget.x = Math.max(-28, Math.min(28, this.camTarget.x));
-                this.camTarget.z = Math.max(-22, Math.min(26, this.camTarget.z));
+                this.camTarget.x = Math.max(-36, Math.min(36, this.camTarget.x));
+                this.camTarget.z = Math.max(-24, Math.min(28, this.camTarget.z));
             }
             this.updateCameraTransform();
         });
@@ -1412,7 +1950,7 @@ class Dealership3DWorld {
 
         dom.addEventListener('wheel', (e) => {
             e.preventDefault();
-            this.camDistance = Math.max(18, Math.min(72, this.camDistance + e.deltaY * 0.025));
+            this.camDistance = Math.max(18, Math.min(86, this.camDistance + e.deltaY * 0.025));
             this.updateCameraTransform();
         }, { passive: false });
 
@@ -1448,7 +1986,7 @@ class Dealership3DWorld {
                 );
                 const delta = this.pinchDist - newDist;
                 this.pinchDist = newDist;
-                this.camDistance = Math.max(18, Math.min(72, this.camDistance + delta * 0.08));
+                this.camDistance = Math.max(18, Math.min(86, this.camDistance + delta * 0.08));
                 this.updateCameraTransform();
             }
         }, { passive: true });
@@ -1474,8 +2012,8 @@ class Dealership3DWorld {
         this.pointer.y = -(clientY / window.innerHeight) * 2 + 1;
         this.raycaster.setFromCamera(this.pointer, this.camera);
 
-        const meshes = Array.from(this.vehicleMeshes.values());
-        const intersects = this.raycaster.intersectObjects(meshes, true);
+        const allMeshes = [...Array.from(this.vehicleMeshes.values()), ...Array.from(this.vaultMeshes.values())];
+        const intersects = this.raycaster.intersectObjects(allMeshes, true);
         if (intersects.length > 0) {
             let obj = intersects[0].object;
             while (obj && !obj.userData.vehicleUid) obj = obj.parent;
@@ -1487,18 +2025,25 @@ class Dealership3DWorld {
 
     animate() {
         requestAnimationFrame(() => this.animate());
-        const dt = this.clock.getDelta();
+        const dt = Math.min(0.05, this.clock.getDelta());
         const elapsed = this.clock.getElapsedTime();
 
         this.roadTraffic.forEach(car => {
             car.mesh.position.x += car.dir * car.speed * dt;
-            if (car.dir === 1 && car.mesh.position.x > 110) car.mesh.position.x = -110;
-            if (car.dir === -1 && car.mesh.position.x < -110) car.mesh.position.x = 110;
+            if (car.dir === 1 && car.mesh.position.x > 130) car.mesh.position.x = -130;
+            if (car.dir === -1 && car.mesh.position.x < -130) car.mesh.position.x = 130;
         });
 
         this.npcHumans.forEach(npc => {
             npc.mesh.position.y = 0.25 + Math.abs(Math.sin(elapsed * 3.5 + npc.phase)) * 0.08;
         });
+
+        if (this.archTurntable && this.archTurntable.visible) {
+            this.archTurntable.rotation.z += dt * 0.6;
+        }
+
+        const simMult = window.game ? Math.max(1, game.state.speed * 0.7) : 1;
+        this.updateChoreography(dt * simMult, elapsed);
 
         this.renderer.render(this.scene, this.camera);
     }
@@ -1548,10 +2093,20 @@ class CarEmpireGame {
             speed: 1,
             activeBranchId: 'croydon',
             branches: JSON.parse(JSON.stringify(UK_BRANCH_LOCATIONS)),
+            facilities: {
+                execBoardroom: false,
+                vipLounge: false,
+                photoTurntable: false,
+                evSuperchargers: false,
+                heritageSkybridge: false
+            },
             maxForecourtBays: 6,
             inventory: [],
             vault: [],
             vaultOffers: [],
+            walkInSellers: [],
+            fleetContracts: [],
+            contractsCompleted: 0,
             unlockedBadges: [],
             marketListings: [],
             activeAuction: null,
@@ -1580,6 +2135,7 @@ class CarEmpireGame {
                 concoursStudio: false
             },
             franchises: [],
+            activeEvent: SEASONAL_EVENTS[0],
             marketTrend: {
                 title: 'ULEZ Expansion Boosts Petrol & Hybrid Hatchbacks',
                 hotCategory: 'Hatchback',
@@ -1598,7 +2154,9 @@ class CarEmpireGame {
             this.loadSaveSlot(existingSave.saveId, true);
         } else {
             this.refreshMarketListings();
+            this.generateFleetContracts();
             this.generateNewAuction();
+            world3d.syncStaffAgents(this.state.staff);
             ui.openCareerManager(true);
         }
         ui.updateAccountUI();
@@ -1645,12 +2203,16 @@ class CarEmpireGame {
         this.state.inventory.push(starterCar);
 
         this.refreshMarketListings();
+        this.generateFleetContracts();
         this.generateNewAuction();
         this.saveGame(false);
         ui.toggleModal('career-modal', false);
         ui.openTab('world');
         ui.updateAllHUD();
         world3d.syncForecourtVehicles(this.state.inventory);
+        world3d.syncVaultVehicles(this.state.vault);
+        world3d.syncStaffAgents(this.state.staff);
+        world3d.syncFacilityVisuals(this.state.facilities);
         ui.showToast(`Welcome to ${name}! Your first Fiesta ST-Line is parked on Bay 1.`, 'sky');
     }
 
@@ -1699,10 +2261,19 @@ class CarEmpireGame {
         if (!found) return;
 
         const defaults = this.getDefaultState(found.companyName, found.difficulty);
+        const mergedBranches = UK_BRANCH_LOCATIONS.map(b => {
+            const old = (found.branches || []).find(ob => ob.id === b.id);
+            return old ? { ...b, unlocked: old.unlocked } : b;
+        });
+
         this.state = {
             ...defaults,
             ...found,
+            branches: mergedBranches,
+            facilities: { ...defaults.facilities, ...(found.facilities || {}) },
             vaultOffers: found.vaultOffers || [],
+            walkInSellers: found.walkInSellers || [],
+            fleetContracts: found.fleetContracts || [],
             unlockedBadges: found.unlockedBadges || [],
             staff: {
                 ...defaults.staff,
@@ -1722,6 +2293,9 @@ class CarEmpireGame {
         if (!this.state.marketListings || this.state.marketListings.length === 0) {
             this.refreshMarketListings();
         }
+        if (!this.state.fleetContracts || this.state.fleetContracts.length === 0) {
+            this.generateFleetContracts();
+        }
         if (!this.state.activeAuction) {
             this.generateNewAuction();
         }
@@ -1734,6 +2308,9 @@ class CarEmpireGame {
         ui.openTab(this.state.activeTab || 'world');
         ui.updateAllHUD();
         world3d.syncForecourtVehicles(this.state.inventory);
+        world3d.syncVaultVehicles(this.state.vault);
+        world3d.syncStaffAgents(this.state.staff);
+        world3d.syncFacilityVisuals(this.state.facilities);
         world3d.syncNPCVisitors(this.state.visitors);
 
         if (!silent) {
@@ -1820,7 +2397,6 @@ class CarEmpireGame {
             this.endOfDaySummary();
         }
 
-        // Live Auction Countdown & Head Buyer Auto-Bid
         if (this.state.activeAuction) {
             this.state.activeAuction.timeLeft -= 0.25;
             const currentSec = Math.ceil(this.state.activeAuction.timeLeft);
@@ -1875,13 +2451,15 @@ class CarEmpireGame {
             }
         }
 
-        // Automated Workshop & MOT Director
         const wd = this.state.staff.workshopDirector;
         if (wd && wd.count > 0 && wd.autoPrepEnabled && this.state.inventory.length > 0 && Math.random() < 0.14 * step) {
             this.autoPrepareAllStock(true);
         }
 
-        // Dynamic Customer Arrival & Offer Generation
+        if ((this.state.walkInSellers?.length || 0) < 3 && Math.random() < 0.03 * step) {
+            this.spawnWalkInSeller();
+        }
+
         this.pruneStaleVisitors();
         const forecourtCars = this.state.inventory.filter(c => c.status === 'forecourt');
         const maxVisitors = 2 + Math.floor(this.state.reputation) + (this.state.research.digitalMarketing ? 2 : 0);
@@ -1889,7 +2467,6 @@ class CarEmpireGame {
             this.spawnCustomer(forecourtCars);
         }
 
-        // Smart Auto-Sales Showroom Closer
         const closer = this.state.staff.autoSalesCloser;
         if (closer && closer.count > 0 && closer.autoSellEnabled && this.state.visitors.length > 0 && Math.random() < 0.18 * step) {
             const eligibleVis = this.state.visitors.find(v => {
@@ -1914,7 +2491,6 @@ class CarEmpireGame {
             }
         }
 
-        // Automated Head Buyer
         const buyer = this.state.staff.headBuyer;
         if (
             buyer && buyer.count > 0 && buyer.autoBidEnabled &&
@@ -1932,7 +2508,6 @@ class CarEmpireGame {
             }
         }
 
-        // Exclusive Collector Offers on Heritage Vault Vehicles
         if (this.state.vault.length > 0 && this.state.vaultOffers.length < Math.min(3, this.state.vault.length) && Math.random() < 0.025 * step) {
             this.generateVaultCollectorOffer();
         }
@@ -1988,6 +2563,22 @@ class CarEmpireGame {
             car.daysInStock += 1;
         });
 
+        this.state.fleetContracts = (this.state.fleetContracts || []).filter(c => {
+            c.daysLeft -= 1;
+            return c.daysLeft > 0;
+        });
+        if (this.state.fleetContracts.length < 3) {
+            this.generateFleetContracts();
+        }
+
+        const pastSalesCount = this.state.salesHistory.length;
+        if (pastSalesCount > 0) {
+            const serviceJobs = Math.min(8, Math.max(1, Math.floor(pastSalesCount * 0.35)));
+            const serviceProfit = serviceJobs * (145 + (this.state.staff.mechanic.level * 25));
+            this.state.cash += serviceProfit;
+            this.recordLedger(`Aftersales Workshop & MOT Bay Revenue (${serviceJobs} Bookings)`, serviceProfit, 'credit');
+        }
+
         const branch = this.getActiveBranch();
         const dailyWages = (this.state.staff.sales.count * this.state.staff.sales.wage) +
                            (this.state.staff.mechanic.count * this.state.staff.mechanic.wage) +
@@ -1997,7 +2588,8 @@ class CarEmpireGame {
                            ((this.state.staff.pricingManager?.count || 0) * (this.state.staff.pricingManager?.wage || 135)) +
                            ((this.state.staff.headBuyer?.count || 0) * (this.state.staff.headBuyer?.wage || 145)) +
                            ((this.state.staff.autoSalesCloser?.count || 0) * (this.state.staff.autoSalesCloser?.wage || 155));
-        const siteRent = Math.round(180 * branch.trafficMult);
+        const solarDiscount = this.state.facilities?.evSuperchargers ? 0.65 : 1.0;
+        const siteRent = Math.round(180 * branch.trafficMult * solarDiscount);
         const totalOverhead = dailyWages + siteRent;
 
         this.state.cash -= totalOverhead;
@@ -2006,6 +2598,10 @@ class CarEmpireGame {
         this.refreshMarketListings();
         if (this.state.staff.pricingManager?.count > 0 && this.state.staff.pricingManager?.autoEnabled) {
             this.autoOptimizeAllPrices(true);
+        }
+
+        if (this.state.day % 5 === 1) {
+            this.state.activeEvent = SEASONAL_EVENTS[Math.floor(Math.random() * SEASONAL_EVENTS.length)];
         }
 
         if (this.state.day % 3 === 1) {
@@ -2021,7 +2617,7 @@ class CarEmpireGame {
 
         this.saveGame(false);
         ui.updateAllHUD();
-        ui.showToast(`Day ${this.state.day} Opened! Daily overheads: -£${totalOverhead.toLocaleString()}`, 'sky');
+        ui.showToast(`Day ${this.state.day} Opened! Overheads: -£${totalOverhead.toLocaleString()}`, 'sky');
     }
 
     getActiveBranch() {
@@ -2048,6 +2644,122 @@ class CarEmpireGame {
         }
         this.state.marketListings = listings;
         if (this.state.activeTab === 'sourcing') ui.renderCurrentTab();
+    }
+
+    spawnWalkInSeller() {
+        const names = ['David Jenkins', 'Sarah Jenkinson', 'Callum Reid', 'Priya Sharma', 'Trevor Higgins', 'Hannah Booth'];
+        const affordablePool = VEHICLE_CATALOGUE.filter(v => v.basePrice <= 45000);
+        const tpl = affordablePool[Math.floor(Math.random() * affordablePool.length)];
+        const car = createVehicleInstance(tpl.id);
+        const sellerAsk = Math.round((car.trueMarketValue * (0.78 + Math.random() * 0.12)) / 50) * 50;
+
+        this.state.walkInSellers.push({
+            id: 'WALK-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
+            sellerName: names[Math.floor(Math.random() * names.length)],
+            reason: ['Upgrading to family SUV', 'Emigrating next week — quick cash needed', 'Company car arriving Monday', 'Downsizing for city commute'][Math.floor(Math.random() * 4)],
+            vehicle: car,
+            sellerAsk,
+            inspected: false
+        });
+        ui.updateAllHUD();
+        ui.setLiveTicker(`Walk-In Appraisal: ${car.year} ${car.make} ${car.model} (${car.plate}) driven onto forecourt for cash valuation!`);
+        if (this.state.activeTab === 'sourcing') ui.renderCurrentTab();
+    }
+
+    inspectWalkInCar(walkId) {
+        const w = this.state.walkInSellers.find(x => x.id === walkId);
+        if (!w || w.inspected) return;
+        w.inspected = true;
+        w.vehicle.inspected = true;
+        w.vehicle.faults.forEach(f => f.discovered = true);
+        ui.showToast(w.vehicle.faults.length > 0 ? `Appraisal spotted ${w.vehicle.faults.length} hidden fault(s)!` : 'Walk-in vehicle passed appraisal with zero faults!', 'sky');
+        ui.renderCurrentTab();
+    }
+
+    buyWalkInCar(walkId, offerMultiplier = 1.0) {
+        const idx = this.state.walkInSellers.findIndex(x => x.id === walkId);
+        if (idx === -1) return;
+        const w = this.state.walkInSellers[idx];
+        const price = Math.round((w.sellerAsk * offerMultiplier) / 50) * 50;
+
+        if (offerMultiplier < 1.0 && Math.random() < 0.35) {
+            this.state.walkInSellers.splice(idx, 1);
+            ui.updateAllHUD();
+            ui.showToast(`${w.sellerName} rejected the lowball offer and drove off!`, 'rose');
+            ui.renderCurrentTab();
+            return;
+        }
+        if (this.state.cash < price) {
+            ui.showToast('Insufficient cash for walk-in purchase!', 'rose');
+            return;
+        }
+        if (this.state.inventory.length >= this.state.maxForecourtBays + 2) {
+            ui.showToast('Forecourt & workshop bays are full!', 'amber');
+            return;
+        }
+
+        this.state.cash -= price;
+        const car = w.vehicle;
+        car.purchasePrice = price;
+        car.status = this.state.inventory.filter(c => c.status === 'forecourt').length < this.state.maxForecourtBays ? 'forecourt' : 'workshop';
+        this.state.inventory.push(car);
+        this.state.walkInSellers.splice(idx, 1);
+        this.recordLedger(`Walk-In Appraisal Purchase: ${car.year} ${car.make} ${car.model} (${car.plate})`, -price, 'debit');
+        world3d.syncForecourtVehicles(this.state.inventory);
+        ui.updateAllHUD();
+        ui.showToast(`Bought walk-in ${car.make} ${car.model} for £${price.toLocaleString()}!`, 'emerald');
+        ui.renderCurrentTab();
+    }
+
+    generateFleetContracts() {
+        const templates = [
+            { client: 'Surrey Logistics & Parcel Ltd', reqCategory: 'Commercial', count: 2, bonus: 9500, rep: 0.2, days: 5, desc: 'Supply 2x Commercial Vans with valid MOT for regional courier expansion.' },
+            { client: 'Mayfair Executive Chauffeurs', reqCategory: 'Saloon', count: 2, bonus: 14000, rep: 0.25, days: 6, desc: 'Supply 2x Executive Saloons in high condition (80%+) for airport transfers.' },
+            { client: 'South London NHS Community Fleet', reqCategory: 'Hatchback', count: 2, bonus: 7500, rep: 0.25, days: 5, desc: 'Supply 2x economical Hatchbacks with 12-month MOT.' },
+            { client: 'Cotswolds Country Estate Group', reqCategory: 'SUV', count: 2, bonus: 12500, rep: 0.2, days: 6, desc: 'Supply 2x all-weather SUVs for rural estate management.' }
+        ];
+        while ((this.state.fleetContracts?.length || 0) < 3) {
+            const tpl = templates[Math.floor(Math.random() * templates.length)];
+            if (this.state.fleetContracts.some(c => c.client === tpl.client)) break;
+            this.state.fleetContracts.push({
+                id: 'FLT-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
+                ...tpl,
+                daysLeft: tpl.days
+            });
+        }
+    }
+
+    fulfilFleetContract(contractId) {
+        const idx = this.state.fleetContracts.findIndex(c => c.id === contractId);
+        if (idx === -1) return;
+        const contract = this.state.fleetContracts[idx];
+        const matchingCars = this.state.inventory.filter(c => c.category === contract.reqCategory && c.motMonths >= 6);
+
+        if (matchingCars.length < contract.count) {
+            ui.showToast(`Need ${contract.count}x ${contract.reqCategory} vehicles with 6m+ MOT in stock!`, 'amber');
+            return;
+        }
+
+        const selected = matchingCars.slice(0, contract.count);
+        let totalPayout = contract.bonus;
+        selected.forEach(car => {
+            totalPayout += Math.round(car.trueMarketValue * 1.08);
+            const invIdx = this.state.inventory.findIndex(x => x.uid === car.uid);
+            if (invIdx >= 0) this.state.inventory.splice(invIdx, 1);
+        });
+
+        this.state.cash += totalPayout;
+        this.state.reputation = Math.min(5.0, +(this.state.reputation + contract.rep).toFixed(2));
+        this.state.contractsCompleted = (this.state.contractsCompleted || 0) + 1;
+        this.state.fleetContracts.splice(idx, 1);
+        this.generateFleetContracts();
+
+        this.recordLedger(`Fleet Contract Completed: ${contract.client} (inc. £${contract.bonus.toLocaleString()} bonus)`, totalPayout, 'credit');
+        this.pruneStaleVisitors();
+        world3d.syncForecourtVehicles(this.state.inventory);
+        ui.updateAllHUD();
+        ui.showToast(`CONTRACT DELIVERED to ${contract.client}! Received £${totalPayout.toLocaleString()} +${contract.rep}★ Rep!`, 'emerald');
+        ui.renderCurrentTab();
     }
 
     buyMarketVehicle(uid, negotiatedPrice = null) {
@@ -2078,6 +2790,11 @@ class CarEmpireGame {
         this.state.marketListings.splice(idx, 1);
         this.recordLedger(`Purchased ${car.year} ${car.make} ${car.model} (${car.plate})`, -finalPrice, 'debit');
 
+        world3d.syncForecourtVehicles(this.state.inventory);
+        if (car.status === 'forecourt') {
+            world3d.triggerMechanicWorkshopRun(car.uid);
+        }
+
         if (this.state.staff.workshopDirector?.count > 0 && this.state.staff.workshopDirector?.autoPrepEnabled) {
             this.autoPrepareAllStock(true);
         }
@@ -2085,9 +2802,8 @@ class CarEmpireGame {
             this.autoOptimizeAllPrices(true);
         }
 
-        world3d.syncForecourtVehicles(this.state.inventory);
         ui.updateAllHUD();
-        ui.setLiveTicker(`Arrived on transporter: ${car.year} ${car.make} ${car.model} (${car.plate}) for £${finalPrice.toLocaleString()}.`);
+        ui.setLiveTicker(`Mechanic pulling out cleanly along lane to service ${car.year} ${car.make} ${car.model} (${car.plate})!`);
         ui.showToast(`Acquired ${car.make} ${car.model} for £${finalPrice.toLocaleString()}!`, 'emerald');
         if (this.state.activeTab === 'sourcing') ui.renderCurrentTab();
     }
@@ -2162,6 +2878,9 @@ class CarEmpireGame {
                 this.autoPrepareAllStock(true);
             }
             world3d.syncForecourtVehicles(this.state.inventory);
+            if (car.status === 'forecourt') {
+                world3d.triggerMechanicWorkshopRun(car.uid);
+            }
             ui.updateAllHUD();
             ui.showToast(`HAMMER FALLS! Won ${car.make} ${car.model} for £${totalCost.toLocaleString()}!`, 'emerald');
         } else {
@@ -2178,9 +2897,9 @@ class CarEmpireGame {
             || (this.state.activeAuction?.vehicle?.uid === uid ? this.state.activeAuction.vehicle : null);
     }
 
-    // AUTOMATED EMPLOYEE ACTIONS
     autoPrepareAllStock(silent = false) {
         let jobsDone = 0;
+        let animatedUid = null;
         const discount = 1 - ((this.state.staff.mechanic.level - 1) * 0.08);
 
         this.state.inventory.forEach(car => {
@@ -2191,6 +2910,7 @@ class CarEmpireGame {
                 car.faults.forEach(f => f.discovered = true);
                 this.recordLedger(`Auto-Prep Inspection: ${car.plate}`, -95, 'debit');
                 jobsDone++;
+                if (!animatedUid && car.status === 'forecourt') animatedUid = car.uid;
             }
             while (car.faults.length > 0) {
                 const f = car.faults[0];
@@ -2204,6 +2924,7 @@ class CarEmpireGame {
                 car.faults.shift();
                 this.recordLedger(`Auto-Prep Repair (${f.name}): ${car.plate}`, -cost, 'debit');
                 jobsDone++;
+                if (!animatedUid && car.status === 'forecourt') animatedUid = car.uid;
             }
             if (car.motMonths < 12 && !car.faults.some(f => f.severity === 'Critical' || f.severity === 'Major') && this.state.cash >= 1500) {
                 this.state.cash -= 54;
@@ -2213,6 +2934,7 @@ class CarEmpireGame {
                 car.retailPrice += 400;
                 this.recordLedger(`Auto-Prep DVSA MOT: ${car.plate}`, -54, 'debit');
                 jobsDone++;
+                if (!animatedUid && car.status === 'forecourt') animatedUid = car.uid;
             }
             if (!car.detailed && this.state.cash >= 2000) {
                 this.state.cash -= 180;
@@ -2223,8 +2945,13 @@ class CarEmpireGame {
                 car.retailPrice = Math.round((car.trueMarketValue * 1.14) / 50) * 50;
                 this.recordLedger(`Auto-Prep Ceramic Detail: ${car.plate}`, -180, 'debit');
                 jobsDone++;
+                if (!animatedUid && car.status === 'forecourt') animatedUid = car.uid;
             }
         });
+
+        if (animatedUid) {
+            world3d.triggerMechanicWorkshopRun(animatedUid);
+        }
 
         if (jobsDone > 0) {
             if (this.state.staff.pricingManager?.count > 0 && this.state.staff.pricingManager?.autoEnabled) {
@@ -2248,11 +2975,13 @@ class CarEmpireGame {
         }
         const levelBonus = 1.13 + (pm.level * 0.02);
         const trendCat = this.state.marketTrend?.hotCategory;
+        const eventCat = this.state.activeEvent?.hotCategory;
+        const turntableBonus = this.state.facilities?.photoTurntable ? 1.03 : 1.0;
         let count = 0;
         this.state.inventory.forEach(car => {
-            const trendMult = car.category === trendCat ? 1.05 : 1.0;
+            const trendMult = (car.category === trendCat || car.category === eventCat || car.fuel === eventCat) ? 1.06 : 1.0;
             const ageDisc = car.daysInStock > 4 ? 0.96 : 1.0;
-            const optimal = Math.round((car.trueMarketValue * levelBonus * trendMult * ageDisc) / 50) * 50;
+            const optimal = Math.round((car.trueMarketValue * levelBonus * trendMult * turntableBonus * ageDisc) / 50) * 50;
             const floor = car.purchasePrice + car.prepSpent + 350;
             car.retailPrice = Math.max(floor, optimal);
             count++;
@@ -2311,7 +3040,6 @@ class CarEmpireGame {
         ui.showToast('Updated automation policy settings.', 'sky');
     }
 
-    // WORKSHOP, CUSTOMISATION & MOT ACTIONS
     inspectVehicle(uid) {
         const car = this.state.inventory.find(v => v.uid === uid);
         if (!car || car.inspected) return;
@@ -2325,6 +3053,7 @@ class CarEmpireGame {
         car.prepSpent += cost;
         car.faults.forEach(f => f.discovered = true);
         this.recordLedger(`120-Pt Inspection: ${car.plate}`, -cost, 'debit');
+        world3d.triggerMechanicWorkshopRun(uid);
         ui.updateAllHUD();
         ui.showToast(car.faults.length > 0 ? `Inspection found ${car.faults.length} issue(s) on ${car.plate}.` : `Clean bill of health on ${car.plate}!`, 'sky');
         ui.renderCurrentTab();
@@ -2356,8 +3085,9 @@ class CarEmpireGame {
         car.faults.splice(fIdx, 1);
 
         this.recordLedger(`Workshop Repair (${fault.name}): ${car.plate}`, -cost, 'debit');
+        world3d.triggerMechanicWorkshopRun(uid);
         ui.updateAllHUD();
-        ui.showToast(`Repaired ${fault.name}! Condition now ${car.condition}%.`, 'emerald');
+        ui.showToast(`Mechanic repairing ${fault.name}! Condition now ${car.condition}%.`, 'emerald');
         ui.renderCurrentTab();
         if (!document.getElementById('vehicle-modal').classList.contains('hidden')) {
             ui.openVehicleModal(uid);
@@ -2379,6 +3109,7 @@ class CarEmpireGame {
         car.trueMarketValue += 350;
         car.retailPrice += 400;
         this.recordLedger(`DVSA MOT Test Certificate: ${car.plate}`, -fee, 'debit');
+        world3d.triggerMechanicWorkshopRun(uid);
         ui.updateAllHUD();
         ui.showToast(`Fresh 12-Month MOT issued for ${car.plate}!`, 'emerald');
         ui.renderCurrentTab();
@@ -2419,6 +3150,7 @@ class CarEmpireGame {
         car.retailPrice += 1350;
         this.recordLedger(`Booth Respray (${paint.name}): ${car.plate}`, -cost, 'debit');
         this.rebuild3DCarMesh(car);
+        world3d.triggerMechanicWorkshopRun(uid);
         ui.updateAllHUD();
         ui.showToast(`Resprayed ${car.plate} in ${paint.name}!`, 'sky');
         ui.renderCurrentTab();
@@ -2508,6 +3240,7 @@ class CarEmpireGame {
         car.retailPrice += spec.retailAdd;
         this.recordLedger(`${spec.label}: ${car.plate}`, -spec.cost, 'debit');
         this.rebuild3DCarMesh(car);
+        world3d.triggerMechanicWorkshopRun(uid);
         ui.updateAllHUD();
         ui.showToast(`Stage ${nextStage} Tune complete! Now producing ${car.bhp} BHP.`, 'purple');
         ui.renderCurrentTab();
@@ -2559,6 +3292,7 @@ class CarEmpireGame {
         car.retailPrice = Math.round((car.trueMarketValue * 1.15) / 50) * 50;
         this.recordLedger(`Nut & Bolt Concours Restoration: ${car.plate}`, -cost, 'debit');
         this.rebuild3DCarMesh(car);
+        world3d.triggerMechanicWorkshopRun(uid);
         ui.updateAllHUD();
         ui.showToast(`${car.year} ${car.make} ${car.model} restored to 100% Concours perfection!`, 'amber');
         ui.renderCurrentTab();
@@ -2581,18 +3315,23 @@ class CarEmpireGame {
         ui.renderCurrentTab();
     }
 
-    // HERITAGE VAULT & EXCLUSIVE COLLECTOR OFFERS
     moveToHeritageVault(uid) {
         const idx = this.state.inventory.findIndex(v => v.uid === uid);
         if (idx === -1) return;
+        const maxVaultSlots = this.state.facilities?.heritageSkybridge ? 8 : 4;
+        if (this.state.vault.length >= maxVaultSlots) {
+            ui.showToast(`Glass Heritage Pavilion is full (${maxVaultSlots}/${maxVaultSlots} pedestals)! Upgrade the Upper Mezzanine in Offices & Sites.`, 'amber');
+            return;
+        }
         const car = this.state.inventory[idx];
         car.status = 'vault';
         this.state.vault.push(car);
         this.state.inventory.splice(idx, 1);
         this.pruneStaleVisitors();
         world3d.syncForecourtVehicles(this.state.inventory);
+        world3d.syncVaultVehicles(this.state.vault);
         ui.updateAllHUD();
-        ui.showToast(`${car.year} ${car.make} ${car.model} added to your private Heritage Vault!`, 'amber');
+        ui.showToast(`${car.year} ${car.make} ${car.model} parked inside your Glass Heritage Pavilion!`, 'amber');
         ui.renderCurrentTab();
     }
 
@@ -2609,8 +3348,9 @@ class CarEmpireGame {
         this.state.vault.splice(idx, 1);
         this.state.vaultOffers = this.state.vaultOffers.filter(o => o.carUid !== uid);
         world3d.syncForecourtVehicles(this.state.inventory);
+        world3d.syncVaultVehicles(this.state.vault);
         ui.updateAllHUD();
-        ui.showToast(`Moved ${car.year} ${car.make} ${car.model} out of Vault onto your dealership lot!`, 'sky');
+        ui.showToast(`Moved ${car.year} ${car.make} ${car.model} out of Pavilion onto your dealership lot!`, 'sky');
         ui.renderCurrentTab();
     }
 
@@ -2687,9 +3427,10 @@ class CarEmpireGame {
             profit
         });
         this.recordLedger(`Private Collector Vault Sale: ${car.plate} to ${off.collector}`, off.offerPrice, 'credit');
+        world3d.syncVaultVehicles(this.state.vault);
         ui.updateVaultOfferBar();
         ui.updateAllHUD();
-        ui.showToast(`SOLD FROM VAULT for £${off.offerPrice.toLocaleString()} (+£${profit.toLocaleString()} profit)!`, 'emerald');
+        ui.showToast(`SOLD FROM PAVILION for £${off.offerPrice.toLocaleString()} (+£${profit.toLocaleString()} profit)!`, 'emerald');
         ui.renderCurrentTab();
     }
 
@@ -2697,7 +3438,7 @@ class CarEmpireGame {
         this.state.vaultOffers = this.state.vaultOffers.filter(o => o.id !== offerId);
         ui.updateVaultOfferBar();
         ui.renderCurrentTab();
-        ui.showToast('Declined collector offer. Vehicle remains in your Heritage Vault.', 'sky');
+        ui.showToast('Declined collector offer. Vehicle remains in your Heritage Pavilion.', 'sky');
     }
 
     updateRetailPrice(uid, newPrice) {
@@ -2708,7 +3449,6 @@ class CarEmpireGame {
         ui.showToast(`Sticker price updated to £${car.retailPrice.toLocaleString()}`, 'sky');
     }
 
-    // CUSTOMER SPAWNING & SMART SALES NEGOTIATION
     spawnCustomer(forecourtCars) {
         const names = ['Oliver Bennett', 'Amelia Wright', 'Harry Thompson', 'Charlotte Davies', 'Jack Wilson', 'Sophia Patel', 'Liam Evans', 'Grace Walker', 'Noah Clarke', 'Isla Hughes'];
         const personas = ['First-Time Buyer', 'Family Upgrader', 'Commuter', 'Performance Enthusiast', 'Executive Lease Buyer', 'Collector'];
@@ -2730,7 +3470,7 @@ class CarEmpireGame {
         }
 
         const initialOffer = Math.round((targetCar.retailPrice * (0.91 + Math.random() * 0.06)) / 50) * 50;
-        const salesSkillBonus = (this.state.staff.sales.level * 0.015) + ((this.state.staff.autoSalesCloser?.level || 1) * 0.015);
+        const salesSkillBonus = (this.state.staff.sales.level * 0.015) + ((this.state.staff.autoSalesCloser?.level || 1) * 0.015) + (this.state.facilities?.execBoardroom ? 0.04 : 0);
 
         const visitor = {
             id: 'CUST-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
@@ -2742,7 +3482,8 @@ class CarEmpireGame {
             wantsFinance,
             tradeInCar,
             tradeInAllowance,
-            patience: 2,
+            patience: this.state.facilities?.vipLounge ? 3 : 2,
+            testDriven: false,
             hitFinalOffer: false
         };
 
@@ -2751,6 +3492,28 @@ class CarEmpireGame {
         ui.updateCustomerAlertBar();
         ui.setLiveTicker(`${visitor.name} (${visitor.persona}) is inspecting the ${targetCar.make} ${targetCar.model} (${targetCar.plate})!`);
         if (this.state.activeTab === 'sales') ui.renderCurrentTab();
+    }
+
+    takeCustomerTestDrive(visitorId) {
+        const vis = this.state.visitors.find(v => v.id === visitorId);
+        if (!vis || vis.testDriven) return;
+        const car = this.state.inventory.find(c => c.uid === vis.targetVehUid);
+        if (!car) return;
+        vis.testDriven = true;
+
+        world3d.triggerSalesTestDriveRun(car.uid);
+        ui.setLiveTicker(`Salesperson driving ${car.make} ${car.model} along the forecourt lanes to the road for a test drive!`);
+
+        if (car.faults.some(f => f.severity === 'Critical' || f.severity === 'Major')) {
+            vis.maxWilling = Math.round(vis.maxWilling * 0.92);
+            ui.showToast(`${vis.name} noticed a mechanical knock on the test drive! Repair faults first.`, 'rose');
+        } else {
+            const boost = 1.04 + ((car.tuneStage || 0) * 0.02) + (car.detailed ? 0.02 : 0);
+            vis.offerPrice = Math.round((vis.offerPrice * boost) / 50) * 50;
+            vis.maxWilling = Math.round((vis.maxWilling * boost) / 50) * 50;
+            ui.showToast(`Salesperson took ${vis.name} on a test drive! Offer raised to £${vis.offerPrice.toLocaleString()}!`, 'emerald');
+        }
+        ui.renderCurrentTab();
     }
 
     counterCustomerOffer(visitorId, isAutomated = false) {
@@ -2843,11 +3606,29 @@ class CarEmpireGame {
         world3d.syncNPCVisitors(this.state.visitors);
         ui.updateCustomerAlertBar();
         ui.updateAllHUD();
-        ui.setLiveTicker(`DEAL CLOSED: ${vis.name} drove away in the ${car.make} ${car.model} (+£${netProfit.toLocaleString()} profit)!`);
+        ui.setLiveTicker(`HANDOVER COMPLETE: Salesperson handed keys to ${vis.name} (+£${netProfit.toLocaleString()} profit)!`);
         ui.renderCurrentTab();
     }
 
-    // EXPANSION, BRANDING, STAFF, FRANCHISES & FINANCE
+    buyFacilityUpgrade(facilityId) {
+        const fac = SITE_FACILITY_UPGRADES.find(f => f.id === facilityId);
+        if (!fac || this.state.facilities[facilityId]) return;
+        if (this.state.cash < fac.cost) {
+            ui.showToast(`Need £${fac.cost.toLocaleString()} for ${fac.title}.`, 'rose');
+            return;
+        }
+        this.state.cash -= fac.cost;
+        this.state.facilities[facilityId] = true;
+        if (facilityId === 'vipLounge') {
+            this.state.reputation = Math.min(5.0, +(this.state.reputation + 0.25).toFixed(2));
+        }
+        this.recordLedger(`Site Facility Upgrade: ${fac.title}`, -fac.cost, 'debit');
+        world3d.syncFacilityVisuals(this.state.facilities);
+        ui.updateAllHUD();
+        ui.showToast(`Constructed ${fac.title}!`, 'emerald');
+        ui.renderCurrentTab();
+    }
+
     setBrandTheme(themeId) {
         const theme = DEALERSHIP_BRAND_THEMES.find(t => t.id === themeId);
         if (!theme) return;
@@ -2874,10 +3655,10 @@ class CarEmpireGame {
     expandForecourtBays() {
         const branch = this.getActiveBranch();
         if (this.state.maxForecourtBays >= branch.maxSlots) {
-            ui.showToast('Maximum bay capacity reached for this site! Unlock a larger UK branch.', 'amber');
+            ui.showToast('Maximum bay capacity reached for this site! Acquire a larger regional office.', 'amber');
             return;
         }
-        const cost = 18000 + (this.state.maxForecourtBays - 6) * 8000;
+        const cost = 15000 + (this.state.maxForecourtBays - 6) * 5000;
         if (this.state.cash < cost) {
             ui.showToast(`Need £${cost.toLocaleString()} to tarmac & stripe 2 new forecourt bays.`, 'rose');
             return;
@@ -2886,7 +3667,7 @@ class CarEmpireGame {
         this.state.maxForecourtBays = Math.min(branch.maxSlots, this.state.maxForecourtBays + 2);
         this.recordLedger(`Forecourt Extension (+2 Display Bays)`, -cost, 'debit');
         ui.updateAllHUD();
-        ui.showToast(`Forecourt expanded to ${this.state.maxForecourtBays} bays!`, 'emerald');
+        ui.showToast(`Forecourt expanded to ${this.state.maxForecourtBays} display bays!`, 'emerald');
         ui.renderCurrentTab();
     }
 
@@ -2900,10 +3681,10 @@ class CarEmpireGame {
         this.state.cash -= branch.unlockCost;
         branch.unlocked = true;
         this.state.activeBranchId = branch.id;
-        this.state.maxForecourtBays = Math.min(12, branch.maxSlots);
-        this.recordLedger(`Acquired New Dealership Branch: ${branch.name}`, -branch.unlockCost, 'debit');
+        this.state.maxForecourtBays = Math.min(24, branch.maxSlots);
+        this.recordLedger(`Acquired New Regional Office: ${branch.name}`, -branch.unlockCost, 'debit');
         ui.updateAllHUD();
-        ui.showToast(`Grand Opening! ${branch.name} is now your flagship hub!`, 'emerald');
+        ui.showToast(`Grand Opening! ${branch.name} is now your flagship hub (${this.state.maxForecourtBays} Bays)!`, 'emerald');
         ui.renderCurrentTab();
     }
 
@@ -2911,7 +3692,7 @@ class CarEmpireGame {
         const branch = this.state.branches.find(b => b.id === branchId && b.unlocked);
         if (!branch) return;
         this.state.activeBranchId = branch.id;
-        this.state.maxForecourtBays = Math.min(12, branch.maxSlots);
+        this.state.maxForecourtBays = Math.min(24, branch.maxSlots);
         ui.updateAllHUD();
         ui.showToast(`Relocated HQ operations to ${branch.name}.`, 'sky');
         ui.renderCurrentTab();
@@ -2930,8 +3711,10 @@ class CarEmpireGame {
         } else {
             member.level += 1;
             member.wage = Math.round(member.wage * 1.15);
+            if (member.level % 2 === 1 && member.count < 3) member.count += 1;
         }
         this.recordLedger(`Staff Recruitment / Training (${role.toUpperCase()})`, -cost, 'debit');
+        world3d.syncStaffAgents(this.state.staff);
         ui.updateAllHUD();
         ui.showToast(`${role.toUpperCase()} department upgraded to Level ${member.level}!`, 'emerald');
         ui.renderCurrentTab();
@@ -3018,15 +3801,34 @@ class CarEmpireGame {
 
 /**
  * ============================================================================
- * 5. UI CONTROLLER & MANAGEMENT DASHBOARD RENDERER
+ * 5. UI CONTROLLER & MANAGEMENT DASHBOARD RENDERER (CARDS + COMPACT LIST MODE)
  * ============================================================================
  */
 class DealershipUI {
     constructor() {
         this.currentTab = 'world';
+        this.viewMode = localStorage.getItem('car_empire_view_mode') || 'cards';
         this.deferredInstallPrompt = null;
         this.initResponsiveLayoutSync();
         this.initPWAInstallSupport();
+    }
+
+    setViewMode(mode) {
+        this.viewMode = mode === 'list' ? 'list' : 'cards';
+        localStorage.setItem('car_empire_view_mode', this.viewMode);
+        this.renderCurrentTab();
+    }
+
+    renderViewToggle() {
+        return `
+        <div class="inline-flex items-center bg-slate-900/90 border border-slate-700/80 rounded-xl p-0.5 text-[11px] font-bold">
+            <button onclick="ui.setViewMode('cards')" class="px-2.5 py-1 rounded-lg flex items-center gap-1.5 transition ${this.viewMode === 'cards' ? 'bg-sky-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+                <i class="fa-solid fa-grid-2"></i><span>Cards</span>
+            </button>
+            <button onclick="ui.setViewMode('list')" class="px-2.5 py-1 rounded-lg flex items-center gap-1.5 transition ${this.viewMode === 'list' ? 'bg-sky-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+                <i class="fa-solid fa-list"></i><span>List</span>
+            </button>
+        </div>`;
     }
 
     renderRarityBadge(car) {
@@ -3050,12 +3852,6 @@ class DealershipUI {
         </span>`;
     }
 
-    /**
-     * HIGH-DETAIL STYLIZED REAL-PROPORTION VEHICLE ILLUSTRATION ENGINE
-     * Renders bespoke body silhouettes, windows, door lines, grilles, headlights,
-     * taillights, metallic clearcoat highlights, brake calipers, multi-spoke rims,
-     * and custom aero/wheel upgrades for every single car in the game.
-     */
     renderVehicleVisual(car, heightClass = 'h-32') {
         const body = car.bodyStyle || 'saloon';
         const color = car.paint?.hex || '#38bdf8';
@@ -3131,7 +3927,6 @@ class DealershipUI {
             wheelRear = { x: 62, y: 67, r: 14 };
             wheelFront = { x: 184, y: 67, r: 14 };
         } else {
-            // Saloon
             bodyPath = 'M22,65 L26,47 L48,43 L76,29 L148,29 L184,44 L218,49 L221,67 L20,67 Z';
             glassPath = 'M54,43 L79,31 L144,31 L176,44 Z';
             pillarLines = '<line x1="112" y1="31" x2="112" y2="44" stroke="#1e293b" stroke-width="2.5"/>';
@@ -3147,7 +3942,6 @@ class DealershipUI {
                 <circle r="${w.r}" fill="#111827" stroke="#1e293b" stroke-width="1"/>
                 <circle r="${w.r * 0.68}" fill="${rimColor}" stroke="${rimAccent}" stroke-width="0.9"/>
                 <circle cx="3.2" cy="-2.2" r="${w.r * 0.28}" fill="${caliperColor}"/>
-                <!-- Multi-spoke alloy lines -->
                 <line x1="-${w.r * 0.62}" y1="0" x2="${w.r * 0.62}" y2="0" stroke="${rimAccent}" stroke-width="1.3"/>
                 <line x1="0" y1="-${w.r * 0.62}" x2="0" y2="${w.r * 0.62}" stroke="${rimAccent}" stroke-width="1.3"/>
                 <line x1="-${w.r * 0.44}" y1="-${w.r * 0.44}" x2="${w.r * 0.44}" y2="${w.r * 0.44}" stroke="${rimAccent}" stroke-width="1.1"/>
@@ -3157,7 +3951,6 @@ class DealershipUI {
 
         return `
         <div class="car-studio-frame relative w-full ${heightClass} rounded-xl bg-gradient-to-b from-slate-900 via-[#0d1424] to-slate-950 border border-slate-800/90 overflow-hidden flex items-center justify-center">
-            <!-- Showroom Floor Reflection & Spotlight Glow -->
             <div class="absolute inset-x-10 top-0 h-14 bg-sky-400/5 blur-xl pointer-events-none"></div>
             <div class="absolute inset-x-5 bottom-2 h-2.5 rounded-full bg-black/85 blur-sm"></div>
             <div class="absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-slate-900/90 to-transparent border-t border-slate-800/40"></div>
@@ -3175,48 +3968,28 @@ class DealershipUI {
                         <stop offset="100%" stop-color="#172554"/>
                     </linearGradient>
                 </defs>
-
-                <!-- Carbon / Performance Rear Spoiler -->
                 ${hasWing ? `<path d="M24,44 L37,44 L33,34 L20,34 Z" fill="#1e293b" stroke="#64748b" stroke-width="1"/>` : ''}
-
-                <!-- Main Sculpted Body Shell -->
                 <path d="${bodyPath}" fill="${roofFill}" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-linejoin="round"/>
-
-                <!-- Specular Shoulder Highlight Line -->
                 <path d="M36,48 Q125,44 210,50" stroke="rgba(255,255,255,${isMetallic || car.detailed ? '0.45' : '0.22'})" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-
-                <!-- Lower Side Skirt & Splitter -->
                 <rect x="22" y="64.5" width="200" height="3" rx="1.5" fill="#0f172a"/>
-
-                <!-- Windows & Pillars -->
                 <path d="${glassPath}" fill="url(#glassGrad-${car.uid})" stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1"/>
                 ${pillarLines}
                 ${doorSeam}
                 ${grilleMarkup}
                 ${extraDetails}
-
-                <!-- Wing Mirror -->
                 <rect x="158" y="41" width="7" height="4.5" rx="2" fill="${car.carbonAero ? '#0f172a' : color}" stroke="rgba(255,255,255,0.25)" stroke-width="0.7"/>
-
-                <!-- LED Headlight & DRL Signature -->
                 <path d="M204,50 L218,51 L215,55 L202,54 Z" fill="#e0f2fe"/>
                 <line x1="203" y1="54.5" x2="217" y2="55.5" stroke="#38bdf8" stroke-width="1.2"/>
-
-                <!-- LED Taillight Cluster -->
                 <path d="M23,49 L35,49 L34,54 L22,54 Z" fill="#ef4444"/>
-
-                <!-- Alloy Wheels, Tyres & Brake Calipers -->
                 ${renderWheel(wheelRear)}
                 ${renderWheel(wheelFront)}
             </svg>
 
-            <!-- Paint Swatch Badge -->
             <div class="absolute top-1.5 left-2 flex items-center gap-1 z-10">
                 <span class="w-2.5 h-2.5 rounded-full border border-white/40 shadow" style="background:${color}"></span>
                 <span class="text-[9px] font-semibold text-slate-200 bg-slate-950/80 backdrop-blur-sm px-1.5 py-0.5 rounded">${car.paint.name}</span>
             </div>
 
-            <!-- Rarity Badge Overlay -->
             <div class="absolute top-1.5 right-2 z-10">
                 ${this.renderRarityBadge(car)}
             </div>
@@ -3340,6 +4113,7 @@ class DealershipUI {
             case 'auctions': container.innerHTML = this.renderAuctions(); break;
             case 'workshop': container.innerHTML = this.renderWorkshop(); break;
             case 'sales': container.innerHTML = this.renderSalesDesk(); break;
+            case 'contracts': container.innerHTML = this.renderContracts(); break;
             case 'expansion': container.innerHTML = this.renderExpansion(); break;
             case 'staff': container.innerHTML = this.renderStaffAndResearch(); break;
             case 'franchises': container.innerHTML = this.renderFranchises(); break;
@@ -3362,9 +4136,18 @@ class DealershipUI {
         document.getElementById('hud-stock-count').textContent = `${forecourtCount}/${s.maxForecourtBays}`;
         document.getElementById('hud-rep').innerHTML = `<i class="fa-solid fa-star text-[9px] mr-0.5"></i>${s.reputation.toFixed(1)}`;
 
+        const eventEl = document.getElementById('hud-event-pill');
+        if (eventEl && s.activeEvent) {
+            eventEl.innerHTML = `<i class="fa-solid fa-bolt text-amber-400 mr-1"></i>${s.activeEvent.title}`;
+        }
+
         document.getElementById('badge-stock').textContent = s.inventory.length;
         document.getElementById('badge-workshop').textContent = workshopCount;
         document.getElementById('badge-sales').textContent = s.visitors.length;
+        const walkinBadge = document.getElementById('badge-walkins');
+        if (walkinBadge) walkinBadge.textContent = s.walkInSellers?.length || 0;
+        const contractBadge = document.getElementById('badge-contracts');
+        if (contractBadge) contractBadge.textContent = s.fleetContracts?.length || 0;
         const vaultBadge = document.getElementById('badge-vault');
         if (vaultBadge) vaultBadge.textContent = s.vault.length;
 
@@ -3395,7 +4178,8 @@ class DealershipUI {
     updateCustomerAlertBar() {
         const bar = document.getElementById('customer-alert-bar');
         const count = game.state.visitors.length;
-        document.getElementById('live-visitors-count').textContent = `${count} Customer${count === 1 ? '' : 's'} on Forecourt`;
+        const staffCount = window.world3d ? world3d.staffAgents.length : 2;
+        document.getElementById('live-visitors-count').textContent = `${count} Customer${count === 1 ? '' : 's'} • ${staffCount} Staff Active`;
         document.getElementById('badge-sales').textContent = count;
 
         if (count > 0 && game.state.activeTab !== 'sales') {
@@ -3412,7 +4196,7 @@ class DealershipUI {
         const count = game.state.vaultOffers?.length || 0;
         if (count > 0 && game.state.activeTab !== 'collection') {
             bar.classList.remove('hidden');
-            document.getElementById('vault-offer-text').textContent = `${count} exclusive collector bid${count > 1 ? 's' : ''} on your Heritage Vault!`;
+            document.getElementById('vault-offer-text').textContent = `${count} exclusive collector bid${count > 1 ? 's' : ''} on your Glass Pavilion!`;
         } else {
             bar.classList.add('hidden');
         }
@@ -3523,23 +4307,26 @@ class DealershipUI {
     // TAB 1: DEALERSHIP INVENTORY
     renderInventory() {
         const inv = game.state.inventory;
+        const isList = this.viewMode === 'list';
+
         return `
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div>
                     <h2 class="text-xl sm:text-2xl font-bold text-white">Dealership Stock & Forecourt</h2>
-                    <p class="text-xs text-slate-400">Manage retail sticker prices, inspect provenance, or move vehicles into the preparation bays.</p>
+                    <p class="text-xs text-slate-400">Manage retail sticker prices, inspect provenance, or move vehicles into preparation bays.</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
+                    ${this.renderViewToggle()}
                     <span class="text-xs bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl text-slate-300">
-                        Forecourt: <strong class="text-white">${inv.filter(c => c.status === 'forecourt').length}/${game.state.maxForecourtBays}</strong>
+                        Bays: <strong class="text-white">${inv.filter(c => c.status === 'forecourt').length}/${game.state.maxForecourtBays}</strong>
                     </span>
                     ${game.state.staff.pricingManager?.count > 0 ? `
-                        <button onclick="game.autoOptimizeAllPrices()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white transition">
-                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Auto-Price Stock
+                        <button onclick="game.autoOptimizeAllPrices()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white transition">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Auto-Price
                         </button>
                     ` : ''}
-                    <button onclick="ui.openTab('sourcing')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">
-                        <i class="fa-solid fa-plus mr-1"></i> Source Cars
+                    <button onclick="ui.openTab('sourcing')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition">
+                        <i class="fa-solid fa-plus mr-1"></i> Source
                     </button>
                 </div>
             </div>
@@ -3548,8 +4335,57 @@ class DealershipUI {
                 <div class="glass-panel rounded-3xl p-10 text-center">
                     <i class="fa-solid fa-car-rear text-4xl text-slate-600 mb-3"></i>
                     <h3 class="text-base font-bold text-white">Your Forecourt is Empty</h3>
-                    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1 mb-4">Visit the Private & Trade Sourcing desk or bid in the Live Auction House to acquire your first UK stock.</p>
+                    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1 mb-4">Visit Buy & Walk-Ins or bid in the Live Auction House to acquire your first UK stock.</p>
                     <button onclick="ui.openTab('sourcing')" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white">Browse Available Stock</button>
+                </div>
+            ` : isList ? `
+                <div class="space-y-2">
+                    ${inv.map(car => {
+                        const costBasis = car.purchasePrice + car.prepSpent;
+                        const estProfit = car.retailPrice - costBasis;
+                        return `
+                        <div class="glass-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-3 h-8 rounded-full shrink-0 border border-white/25" style="background:${car.paint.hex}"></span>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        ${this.renderPlateBadge(car.plate)}
+                                        <span class="text-xs sm:text-sm font-bold text-white truncate">${car.year} ${car.make} ${car.model}</span>
+                                        ${this.renderRarityBadge(car)}
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-2">
+                                        <span>${car.mileage.toLocaleString()} mi</span>
+                                        <span>•</span>
+                                        <span class="${car.condition >= 80 ? 'text-emerald-400' : 'text-amber-400'}">Cond ${car.condition}%</span>
+                                        <span>•</span>
+                                        <span>MOT ${car.motMonths}m</span>
+                                        <span>•</span>
+                                        <span>Cost: £${costBasis.toLocaleString()}</span>
+                                        <span class="font-mono-num font-bold ${estProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">(${estProfit >= 0 ? '+' : ''}£${estProfit.toLocaleString()})</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 ml-auto">
+                                <div class="flex items-center gap-1 bg-slate-950 border border-slate-700 rounded-xl px-2 py-1">
+                                    <span class="text-[10px] text-slate-400">£</span>
+                                    <input type="number" step="50" value="${car.retailPrice}" onchange="game.updateRetailPrice('${car.uid}', this.value)" class="w-20 bg-transparent text-right font-mono-num text-xs font-bold text-emerald-400 focus:outline-none">
+                                </div>
+                                <button onclick="ui.openVehicleModal('${car.uid}')" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-400" title="Dossier & Customise">
+                                    <i class="fa-solid fa-sliders"></i>
+                                </button>
+                                ${car.status === 'forecourt' ? `
+                                    <button onclick="game.toggleCarLocation('${car.uid}', 'workshop')" class="px-2.5 py-2 rounded-xl bg-orange-600/20 hover:bg-orange-600/35 border border-orange-500/40 text-xs text-orange-300" title="Send to Workshop">
+                                        <i class="fa-solid fa-wrench"></i>
+                                    </button>
+                                ` : `
+                                    <button onclick="game.toggleCarLocation('${car.uid}', 'forecourt')" class="px-2.5 py-2 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/40 text-xs font-bold text-emerald-300">
+                                        Lot
+                                    </button>
+                                `}
+                            </div>
+                        </div>`;
+                    }).join('')}
                 </div>
             ` : `
                 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -3562,9 +4398,7 @@ class DealershipUI {
                                 ${this.renderVehicleVisual(car, 'h-28 sm:h-32 mb-3')}
                                 <div class="flex items-start justify-between gap-2 mb-2">
                                     <div>
-                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-sky-400">${car.category}</span>
-                                        </div>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-sky-400">${car.category}</span>
                                         <h3 class="text-base font-bold text-white mt-1">${car.year} ${car.make} ${car.model}</h3>
                                         <p class="text-xs text-slate-400">${car.trim}</p>
                                     </div>
@@ -3622,29 +4456,64 @@ class DealershipUI {
         `;
     }
 
-    // TAB 2: VEHICLE SOURCING
+    // TAB 2: VEHICLE SOURCING & WALK-IN PUBLIC APPRAISALS
     renderSourcing() {
         const listings = game.state.marketListings;
+        const walkIns = game.state.walkInSellers || [];
         const trend = game.state.marketTrend;
+        const isList = this.viewMode === 'list';
+
         return `
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-white">UK Vehicle Sourcing & Trade Network</h2>
-                    <p class="text-xs text-slate-400">Inspect vehicle rarity & provenance, negotiate with sellers, and acquire stock for preparation.</p>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">UK Vehicle Sourcing & Forecourt Walk-Ins</h2>
+                    <p class="text-xs text-slate-400">Appraise walk-in sellers on your forecourt, inspect rarity & provenance, and acquire trade stock.</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
+                    ${this.renderViewToggle()}
                     ${game.state.staff.headBuyer?.count > 0 ? `
-                        <button onclick="game.scoutBestMarketDeals()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white transition">
-                            <i class="fa-solid fa-user-secret mr-1.5"></i>Scout Bargains (£250)
+                        <button onclick="game.scoutBestMarketDeals()" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-xs font-bold text-white transition">
+                            <i class="fa-solid fa-user-secret mr-1"></i>Scout (£250)
                         </button>
                     ` : ''}
-                    <button onclick="game.refreshMarketListings()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-sky-300 transition">
-                        <i class="fa-solid fa-rotate mr-1.5"></i>Refresh Trade Leads
+                    <button onclick="game.refreshMarketListings()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-sky-300 transition">
+                        <i class="fa-solid fa-rotate mr-1"></i>Refresh Leads
                     </button>
                 </div>
             </div>
 
-            <div class="glass-panel border border-sky-500/40 rounded-2xl p-3.5 mb-6 flex items-center justify-between gap-3">
+            ${walkIns.length > 0 ? `
+                <div class="mb-6">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2.5"><i class="fa-solid fa-car-on mr-1.5"></i>Walk-In Public Sellers Waiting on Forecourt (${walkIns.length})</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${walkIns.map(w => `
+                            <div class="glass-panel rounded-2xl p-3.5 border border-emerald-500/45 flex flex-col justify-between gap-2.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="text-xs font-bold text-white">${w.vehicle.year} ${w.vehicle.make} ${w.vehicle.model}</span>
+                                            ${this.renderRarityBadge(w.vehicle)}
+                                        </div>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Seller: <strong class="text-slate-200">${w.sellerName}</strong> • "${w.reason}"</p>
+                                    </div>
+                                    ${this.renderPlateBadge(w.vehicle.plate)}
+                                </div>
+                                <div class="flex items-center justify-between text-xs bg-slate-950/70 rounded-xl px-3 py-2">
+                                    <span>Guide: <strong class="text-sky-400 font-mono-num">£${w.vehicle.trueMarketValue.toLocaleString()}</strong> • ${w.inspected ? `<strong class="${w.vehicle.faults.length ? 'text-rose-400' : 'text-emerald-400'}">${w.vehicle.faults.length} Fault(s)</strong>` : '<span class="text-amber-400">Uninspected</span>'}</span>
+                                    <span>Ask: <strong class="text-white font-mono-num">£${w.sellerAsk.toLocaleString()}</strong></span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    ${!w.inspected ? `<button onclick="game.inspectWalkInCar('${w.id}')" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold">Appraise</button>` : ''}
+                                    <button onclick="game.buyWalkInCar('${w.id}', 0.88)" class="px-3 py-1.5 rounded-xl bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/40 text-amber-300 text-[11px] font-bold">Bid £${(Math.round((w.sellerAsk * 0.88)/50)*50).toLocaleString()}</button>
+                                    <button onclick="game.buyWalkInCar('${w.id}', 1.0)" class="flex-1 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">Buy £${w.sellerAsk.toLocaleString()}</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : ''}
+
+            <div class="glass-panel border border-sky-500/40 rounded-2xl p-3.5 mb-5 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-chart-line"></i>
@@ -3657,70 +4526,110 @@ class DealershipUI {
                 <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 shrink-0">Hot: ${trend.hotCategory}</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                ${listings.map(car => {
-                    const spread = car.trueMarketValue - car.askingPrice;
-                    const rareFlag = isCarRareOrLuxury(car);
-                    return `
-                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3 ${rareFlag ? 'border-amber-500/45' : ''}">
-                        <div>
-                            ${this.renderVehicleVisual(car, 'h-28 sm:h-32 mb-2.5')}
-                            <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1.5">
-                                <span class="font-semibold text-amber-400"><i class="fa-solid fa-tag mr-1"></i>${car.sourceChannel}</span>
-                                <span>${car.owners} Prev. Owner${car.owners === 1 ? '' : 's'}</span>
-                            </div>
-
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <h3 class="text-base font-bold text-white">${car.year} ${car.make} ${car.model}</h3>
-                                    <p class="text-xs text-slate-400">${car.trim}</p>
+            ${isList ? `
+                <div class="space-y-2">
+                    ${listings.map(car => {
+                        const spread = car.trueMarketValue - car.askingPrice;
+                        const rareFlag = isCarRareOrLuxury(car);
+                        return `
+                        <div class="glass-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3 ${rareFlag ? 'border-amber-500/45' : ''}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-3 h-8 rounded-full shrink-0 border border-white/25" style="background:${car.paint.hex}"></span>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        ${this.renderPlateBadge(car.plate)}
+                                        <span class="text-xs sm:text-sm font-bold text-white truncate">${car.year} ${car.make} ${car.model}</span>
+                                        ${this.renderRarityBadge(car)}
+                                    </div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-2">
+                                        <span class="text-amber-400">${car.sourceChannel}</span>
+                                        <span>•</span>
+                                        <span>${car.mileage.toLocaleString()} mi</span>
+                                        <span>•</span>
+                                        <span>${car.bhp} BHP</span>
+                                        <span>•</span>
+                                        <span>Guide: £${car.trueMarketValue.toLocaleString()}</span>
+                                        <span class="font-mono-num font-bold ${spread > 0 ? 'text-emerald-400' : 'text-rose-400'}">(${spread >= 0 ? '+' : ''}£${spread.toLocaleString()})</span>
+                                    </div>
                                 </div>
-                                ${this.renderPlateBadge(car.plate)}
                             </div>
-
-                            <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[10px]">
-                                <span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-semibold">${car.category}</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${car.fuel}</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${car.bhp} BHP</span>
-                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${car.mileage.toLocaleString()} mi</span>
+                            <div class="flex items-center gap-2 ml-auto">
+                                <button onclick="game.negotiateMarketListing('${car.uid}')" ${car.negotiated ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl ${car.negotiated ? 'bg-slate-800/50 text-slate-500' : 'bg-amber-600/25 border border-amber-500/40 text-amber-300'} text-xs font-semibold">
+                                    ${car.negotiated ? 'Agreed' : 'Haggle'}
+                                </button>
+                                <button onclick="game.buyMarketVehicle('${car.uid}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                                    Buy £${car.askingPrice.toLocaleString()}
+                                </button>
                             </div>
-
-                            ${rareFlag ? `
-                                <div class="mt-2 text-[10px] font-bold text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-lg px-2.5 py-1">
-                                    <i class="fa-solid fa-crown mr-1"></i>Collector / Prestige Grade • Held for Your Personal Decision
+                        </div>`;
+                    }).join('')}
+                </div>
+            ` : `
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    ${listings.map(car => {
+                        const spread = car.trueMarketValue - car.askingPrice;
+                        const rareFlag = isCarRareOrLuxury(car);
+                        return `
+                        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3 ${rareFlag ? 'border-amber-500/45' : ''}">
+                            <div>
+                                ${this.renderVehicleVisual(car, 'h-28 sm:h-32 mb-2.5')}
+                                <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1.5">
+                                    <span class="font-semibold text-amber-400"><i class="fa-solid fa-tag mr-1"></i>${car.sourceChannel}</span>
+                                    <span>${car.owners} Prev. Owner${car.owners === 1 ? '' : 's'}</span>
                                 </div>
-                            ` : ''}
 
-                            <div class="mt-2.5 bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
-                                <div class="text-[11px] font-bold text-slate-200">${car.story.title}</div>
-                                <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${car.story.desc}</p>
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <h3 class="text-base font-bold text-white">${car.year} ${car.make} ${car.model}</h3>
+                                        <p class="text-xs text-slate-400">${car.trim}</p>
+                                    </div>
+                                    ${this.renderPlateBadge(car.plate)}
+                                </div>
+
+                                <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[10px]">
+                                    <span class="px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-semibold">${car.category}</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${car.fuel}</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${car.bhp} BHP</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">${car.mileage.toLocaleString()} mi</span>
+                                </div>
+
+                                ${rareFlag ? `
+                                    <div class="mt-2 text-[10px] font-bold text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-lg px-2.5 py-1">
+                                        <i class="fa-solid fa-crown mr-1"></i>Collector / Prestige Grade • Held for Your Personal Decision
+                                    </div>
+                                ` : ''}
+
+                                <div class="mt-2.5 bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+                                    <div class="text-[11px] font-bold text-slate-200">${car.story.title}</div>
+                                    <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">${car.story.desc}</p>
+                                </div>
+
+                                <div class="mt-3 flex items-center justify-between text-xs">
+                                    <span class="text-slate-400">Est. Retail Guide:</span>
+                                    <span class="font-mono-num font-semibold text-sky-400">£${car.trueMarketValue.toLocaleString()}</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs mt-1">
+                                    <span class="text-slate-400">Seller Asking Price:</span>
+                                    <span class="font-mono-num text-sm font-bold text-white">£${car.askingPrice.toLocaleString()}</span>
+                                </div>
+                                <div class="flex items-center justify-between text-[11px] mt-1">
+                                    <span class="text-slate-500">Est. Gross Margin:</span>
+                                    <span class="font-mono-num font-semibold ${spread > 0 ? 'text-emerald-400' : 'text-rose-400'}">${spread >= 0 ? '+' : ''}£${spread.toLocaleString()}</span>
+                                </div>
                             </div>
 
-                            <div class="mt-3 flex items-center justify-between text-xs">
-                                <span class="text-slate-400">Est. Retail Guide:</span>
-                                <span class="font-mono-num font-semibold text-sky-400">£${car.trueMarketValue.toLocaleString()}</span>
+                            <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
+                                <button onclick="game.negotiateMarketListing('${car.uid}')" ${car.negotiated ? 'disabled' : ''} class="px-3 py-2 rounded-xl ${car.negotiated ? 'bg-slate-800/50 text-slate-500 cursor-not-allowed' : 'bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/40 text-amber-300'} text-xs font-semibold transition">
+                                    ${car.negotiated ? 'Offer Agreed' : 'Haggle'}
+                                </button>
+                                <button onclick="game.buyMarketVehicle('${car.uid}')" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-950/50 transition">
+                                    Buy £${car.askingPrice.toLocaleString()}
+                                </button>
                             </div>
-                            <div class="flex items-center justify-between text-xs mt-1">
-                                <span class="text-slate-400">Seller Asking Price:</span>
-                                <span class="font-mono-num text-sm font-bold text-white">£${car.askingPrice.toLocaleString()}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-[11px] mt-1">
-                                <span class="text-slate-500">Est. Gross Margin:</span>
-                                <span class="font-mono-num font-semibold ${spread > 0 ? 'text-emerald-400' : 'text-rose-400'}">${spread >= 0 ? '+' : ''}£${spread.toLocaleString()}</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2 pt-2 border-t border-slate-800">
-                            <button onclick="game.negotiateMarketListing('${car.uid}')" ${car.negotiated ? 'disabled' : ''} class="px-3 py-2 rounded-xl ${car.negotiated ? 'bg-slate-800/50 text-slate-500 cursor-not-allowed' : 'bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/40 text-amber-300'} text-xs font-semibold transition">
-                                ${car.negotiated ? 'Offer Agreed' : 'Haggle'}
-                            </button>
-                            <button onclick="game.buyMarketVehicle('${car.uid}')" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-950/50 transition">
-                                Buy £${car.askingPrice.toLocaleString()}
-                            </button>
-                        </div>
-                    </div>`;
-                }).join('')}
-            </div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            `}
         `;
     }
 
@@ -3817,23 +4726,59 @@ class DealershipUI {
     // TAB 4: WORKSHOP, CUSTOMISATION & DVSA MOT CENTRE
     renderWorkshop() {
         const inv = game.state.inventory;
+        const isList = this.viewMode === 'list';
+
         return `
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-white">Service Workshop, Customisation Studio & MOT Bay</h2>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Service Workshop, Customisation & MOT Bay</h2>
                     <p class="text-xs text-slate-400">Run diagnostics, certify MOTs, respray paintwork, fit forged wheels/carbon aero, and build Stage 1–3 tunes.</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
-                    <button onclick="game.autoPrepareAllStock()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg transition">
-                        <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Auto-Prep & MOT All Stock
+                    ${this.renderViewToggle()}
+                    <button onclick="game.autoPrepareAllStock()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg transition">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Auto-Prep All
                     </button>
                     <div class="text-xs bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl text-slate-300">
-                        Mechanic Lv.<strong class="text-orange-400">${game.state.staff.mechanic.level}</strong> (${(game.state.staff.mechanic.level - 1) * 8}% Off)
+                        Mech Lv.<strong class="text-orange-400">${game.state.staff.mechanic.level}</strong>
                     </div>
                 </div>
             </div>
 
-            ${inv.length === 0 ? `<div class="glass-panel rounded-2xl p-8 text-center text-xs text-slate-400">No vehicles in inventory to service or customise.</div>` : `
+            ${inv.length === 0 ? `<div class="glass-panel rounded-2xl p-8 text-center text-xs text-slate-400">No vehicles in inventory to service or customise.</div>` : isList ? `
+                <div class="space-y-2">
+                    ${inv.map(car => {
+                        const stg = car.tuneStage || (car.tuned ? 1 : 0);
+                        const maxStg = game.state.research.stage3Motorsport ? 3 : (game.state.research.tuningBay ? 2 : 1);
+                        const costs = { 1: 650, 2: 1650, 3: 3800 };
+                        return `
+                        <div class="glass-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    ${this.renderPlateBadge(car.plate)}
+                                    <span class="text-xs sm:text-sm font-bold text-white">${car.year} ${car.make} ${car.model}</span>
+                                    <span class="text-[11px] text-slate-400">Cond <strong class="${car.condition >= 80 ? 'text-emerald-400' : 'text-amber-400'}">${car.condition}%</strong> • MOT <strong>${car.motMonths}m</strong> • <strong>${car.bhp} BHP</strong></span>
+                                </div>
+                                ${car.faults.length > 0 && car.inspected ? `
+                                    <div class="mt-1.5 flex flex-wrap gap-1.5">
+                                        ${car.faults.map(f => {
+                                            const discCost = Math.round(f.cost * (1 - ((game.state.staff.mechanic.level - 1) * 0.08)));
+                                            return `<button onclick="game.repairFault('${car.uid}', '${f.id}')" class="px-2 py-0.5 rounded bg-orange-600 hover:bg-orange-500 text-white text-[10px] font-bold">Fix ${f.name} (£${discCost})</button>`;
+                                        }).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+                            <div class="flex items-center gap-1.5 flex-wrap ml-auto">
+                                ${!car.inspected ? `<button onclick="game.inspectVehicle('${car.uid}')" class="px-2.5 py-1.5 rounded-xl bg-sky-600 text-white text-[11px] font-bold">Inspect £95</button>` : ''}
+                                ${car.motMonths < 12 ? `<button onclick="game.performMOT('${car.uid}')" class="px-2.5 py-1.5 rounded-xl bg-blue-600 text-white text-[11px] font-bold">MOT £54</button>` : ''}
+                                ${!car.detailed ? `<button onclick="game.detailVehicle('${car.uid}')" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-bold">Detail £180</button>` : ''}
+                                ${stg < maxStg ? `<button onclick="game.tuneVehicle('${car.uid}')" class="px-2.5 py-1.5 rounded-xl bg-purple-600 text-white text-[11px] font-bold">Stage ${stg + 1} (£${costs[stg + 1]})</button>` : ''}
+                                <button onclick="ui.openVehicleModal('${car.uid}')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-[11px] font-bold">Customise</button>
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            ` : `
                 <div class="space-y-4">
                     ${inv.map(car => `
                         <div class="glass-card rounded-2xl p-4 sm:p-5">
@@ -3908,7 +4853,6 @@ class DealershipUI {
                                         ` : car.restored ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40">Concours 100%</span>` : ''}
                                     </div>
 
-                                    <!-- Custom Paint Booth Swatches -->
                                     <div class="flex flex-wrap items-center gap-2 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2">
                                         <span class="text-[10px] font-bold uppercase text-slate-400 mr-1"><i class="fa-solid fa-spray-can-sparkles text-sky-400 mr-1"></i>Paint Booth (£850):</span>
                                         ${PAINT_FINISHES.map((p, pIdx) => `
@@ -3953,10 +4897,15 @@ class DealershipUI {
     renderSalesDesk() {
         game.pruneStaleVisitors();
         const visitors = game.state.visitors;
+        const isList = this.viewMode === 'list';
+
         return `
-            <div class="mb-6">
-                <h2 class="text-xl sm:text-2xl font-bold text-white">Showroom Sales & Finance Desk</h2>
-                <p class="text-xs text-slate-400">Negotiate deals, evaluate customer part-exchanges, and close profitable sales.</p>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Showroom Sales & Finance Desk</h2>
+                    <p class="text-xs text-slate-400">Offer test drives, counter-negotiate deals, evaluate part-exchanges, and close profitable sales.</p>
+                </div>
+                ${this.renderViewToggle()}
             </div>
 
             ${visitors.length === 0 ? `
@@ -3964,6 +4913,37 @@ class DealershipUI {
                     <i class="fa-solid fa-users text-4xl text-slate-600 mb-3"></i>
                     <h3 class="text-base font-bold text-white">No Active Customer Negotiations</h3>
                     <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">Ensure prepared cars are parked on your forecourt bays with competitive sticker prices to attract UK buyers.</p>
+                </div>
+            ` : isList ? `
+                <div class="space-y-2">
+                    ${visitors.map(vis => {
+                        const car = game.state.inventory.find(c => c.uid === vis.targetVehUid);
+                        if (!car) return '';
+                        const costBasis = car.purchasePrice + car.prepSpent;
+                        const finComm = vis.wantsFinance ? Math.round(vis.offerPrice * (game.state.research.pcpFinance ? 0.065 : 0.04)) : 0;
+                        const netProfit = (vis.offerPrice + finComm) - costBasis;
+                        return `
+                        <div class="glass-card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-xs sm:text-sm font-bold text-white">${vis.name}</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">${vis.persona}</span>
+                                    ${this.renderRarityBadge(car)}
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-2">
+                                    <strong class="text-slate-200">${car.year} ${car.make} ${car.model} (${car.plate})</strong>
+                                    <span>•</span>
+                                    <span>Offer: <strong class="text-white font-mono-num">£${vis.offerPrice.toLocaleString()}</strong></span>
+                                    <span class="font-mono-num font-bold ${netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">(${netProfit >= 0 ? '+' : ''}£${netProfit.toLocaleString()})</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 ml-auto">
+                                ${!vis.testDriven ? `<button onclick="game.takeCustomerTestDrive('${vis.id}')" class="px-2.5 py-1.5 rounded-xl bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 text-xs font-bold">Test Drive</button>` : ''}
+                                <button onclick="game.counterCustomerOffer('${vis.id}')" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">Counter</button>
+                                <button onclick="game.acceptCustomerDeal('${vis.id}', ${vis.wantsFinance})" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Accept</button>
+                            </div>
+                        </div>`;
+                    }).join('')}
                 </div>
             ` : `
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -4029,13 +5009,18 @@ class DealershipUI {
                                 </div>
                             </div>
 
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
                                 <button onclick="game.acceptCustomerDeal('${vis.id}', ${vis.wantsFinance})" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg transition">
-                                    Accept ${vis.wantsFinance ? 'Finance Deal' : 'Cash Deal'}
+                                    Accept ${vis.wantsFinance ? 'Finance' : 'Cash'}
                                 </button>
-                                <button onclick="game.counterCustomerOffer('${vis.id}')" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
-                                    Counter Offer
+                                <button onclick="game.counterCustomerOffer('${vis.id}')" class="px-3.5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+                                    Counter
                                 </button>
+                                ${!vis.testDriven ? `
+                                    <button onclick="game.takeCustomerTestDrive('${vis.id}')" class="px-3 py-2.5 rounded-xl bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-500/40 text-indigo-200 text-xs font-bold transition">
+                                        <i class="fa-solid fa-road mr-1"></i>Test Drive
+                                    </button>
+                                ` : ''}
                             </div>
                         </div>`;
                     }).join('')}
@@ -4044,16 +5029,58 @@ class DealershipUI {
         `;
     }
 
-    // TAB 6: SHOWROOM BRANDING & UK BRANCH EXPANSION
+    renderContracts() {
+        const contracts = game.state.fleetContracts || [];
+        return `
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Corporate & Commercial Fleet Contracts</h2>
+                    <p class="text-xs text-slate-400">Supply matching vehicles with valid 6m+ MOTs to UK corporate clients for lump-sum bonus payouts and reputation.</p>
+                </div>
+                <span class="text-xs bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl text-slate-300">
+                    Contracts Completed: <strong class="text-lime-400">${game.state.contractsCompleted || 0}</strong>
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${contracts.map(c => {
+                    const readyCount = game.state.inventory.filter(car => car.category === c.reqCategory && car.motMonths >= 6).length;
+                    const canFulfil = readyCount >= c.count;
+                    return `
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 ${canFulfil ? 'border-lime-500/60' : ''}">
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] mb-1.5">
+                                <span class="font-bold uppercase px-2 py-0.5 rounded bg-lime-500/20 text-lime-300">Corporate Tender</span>
+                                <span class="font-mono-num text-amber-400 font-bold">${c.daysLeft} Days Left</span>
+                            </div>
+                            <h3 class="text-base font-bold text-white">${c.client}</h3>
+                            <p class="text-xs text-slate-400 mt-1">${c.desc}</p>
+
+                            <div class="mt-3 bg-slate-950/75 rounded-xl p-3 space-y-1.5 text-xs">
+                                <div class="flex justify-between"><span class="text-slate-400">Required Stock:</span><strong class="text-white">${c.count}x ${c.reqCategory} (6m+ MOT)</strong></div>
+                                <div class="flex justify-between"><span class="text-slate-400">Your Qualifying Stock:</span><strong class="${canFulfil ? 'text-emerald-400' : 'text-amber-400'}">${readyCount} / ${c.count} Ready</strong></div>
+                                <div class="flex justify-between"><span class="text-slate-400">Completion Bonus:</span><strong class="text-lime-400 font-mono-num">+£${c.bonus.toLocaleString()} & +${c.rep}★</strong></div>
+                            </div>
+                        </div>
+
+                        <button onclick="game.fulfilFleetContract('${c.id}')" ${!canFulfil ? 'disabled' : ''} class="w-full py-2.5 rounded-xl ${canFulfil ? 'bg-lime-600 hover:bg-lime-500 text-white font-bold shadow-lg' : 'bg-slate-800 text-slate-500 cursor-not-allowed font-semibold'} text-xs transition">
+                            ${canFulfil ? 'Deliver Fleet & Claim Bonus' : `Need ${c.count - readyCount} More ${c.reqCategory}(s)`}
+                        </button>
+                    </div>`;
+                }).join('')}
+            </div>
+        `;
+    }
+
     renderExpansion() {
         const s = game.state;
         const activeBranch = game.getActiveBranch();
-        const nextBayCost = 18000 + (s.maxForecourtBays - 6) * 8000;
+        const nextBayCost = 15000 + (s.maxForecourtBays - 6) * 5000;
 
         return `
             <div class="mb-6">
-                <h2 class="text-xl sm:text-2xl font-bold text-white">Showroom Development, Branding & UK Sites</h2>
-                <p class="text-xs text-slate-400">Customise your dealership corporate identity, expand bays, or acquire flagship UK locations.</p>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">Offices, Forecourt Bays, Facility Upgrades & Branding</h2>
+                <p class="text-xs text-slate-400">Customise your corporate branding, construct executive office wings & glass pavilion upgrades, add up to 24 bays, or acquire regional offices.</p>
             </div>
 
             <div class="glass-panel rounded-2xl p-5 mb-6 border border-sky-500/40">
@@ -4084,16 +5111,37 @@ class DealershipUI {
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Active Dealership Hub</span>
                     <h3 class="text-lg font-bold text-white">${activeBranch.name}</h3>
-                    <p class="text-xs text-slate-400">Current Forecourt Display Capacity: <strong class="text-white">${s.maxForecourtBays} / ${activeBranch.maxSlots} Bays</strong></p>
+                    <p class="text-xs text-slate-400">Current Forecourt Display Capacity: <strong class="text-white">${s.maxForecourtBays} / ${activeBranch.maxSlots} Bays</strong> (Up to 24 Bays across 4 forecourt rows)</p>
                 </div>
                 ${s.maxForecourtBays < activeBranch.maxSlots ? `
                     <button onclick="game.expandForecourtBays()" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-lg transition">
                         Add +2 Display Bays (£${nextBayCost.toLocaleString()})
                     </button>
-                ` : `<span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-check-circle mr-1"></i>Site Fully Developed</span>`}
+                ` : `<span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-check-circle mr-1"></i>Site Bays Maxed (${activeBranch.maxSlots}/${activeBranch.maxSlots})</span>`}
             </div>
 
-            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">United Kingdom Dealership Network</h3>
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3"><i class="fa-solid fa-building text-sky-400 mr-1.5"></i>Showroom Office & Architectural Facility Upgrades</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                ${SITE_FACILITY_UPGRADES.map(fac => {
+                    const built = s.facilities?.[fac.id];
+                    return `
+                    <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3 ${built ? 'border-emerald-500/50' : ''}">
+                        <div>
+                            <div class="flex items-center gap-2 text-sky-400 mb-1">
+                                <i class="fa-solid ${fac.icon}"></i>
+                                <h4 class="text-sm font-bold text-white">${fac.title}</h4>
+                            </div>
+                            <p class="text-xs text-slate-400">${fac.desc}</p>
+                        </div>
+                        ${built
+                            ? `<div class="py-1.5 text-center rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-bold"><i class="fa-solid fa-check-circle mr-1"></i>Constructed & Active</div>`
+                            : `<button onclick="game.buyFacilityUpgrade('${fac.id}')" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">Build (£${fac.cost.toLocaleString()})</button>`
+                        }
+                    </div>`;
+                }).join('')}
+            </div>
+
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3"><i class="fa-solid fa-map-location-dot text-emerald-400 mr-1.5"></i>Regional Offices & International Showrooms (${s.branches.filter(b => b.unlocked).length}/${s.branches.length} Owned)</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${s.branches.map(b => {
                     const isCurrent = b.id === s.activeBranchId;
@@ -4102,7 +5150,7 @@ class DealershipUI {
                         <div>
                             <div class="flex items-center justify-between">
                                 <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${b.unlocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
-                                    ${b.unlocked ? (isCurrent ? 'Active HQ' : 'Owned Branch') : 'Acquisition Target'}
+                                    ${b.unlocked ? (isCurrent ? 'Active HQ' : 'Owned Office') : 'Acquisition Target'}
                                 </span>
                                 <span class="text-xs font-mono-num text-slate-400">Max ${b.maxSlots} Bays</span>
                             </div>
@@ -4121,7 +5169,7 @@ class DealershipUI {
                                     : `<button onclick="game.switchBranch('${b.id}')" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">Relocate HQ Here</button>`
                             ) : `
                                 <button onclick="game.unlockBranch('${b.id}')" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-                                    Acquire Site (£${b.unlockCost.toLocaleString()})
+                                    Acquire Office (£${b.unlockCost.toLocaleString()})
                                 </button>
                             `}
                         </div>
@@ -4131,14 +5179,13 @@ class DealershipUI {
         `;
     }
 
-    // TAB 7: STAFF, AUTOMATION POLICIES & R&D
     renderStaffAndResearch() {
         const st = game.state.staff;
         const r = game.state.research;
         const roles = [
-            { key: 'sales', title: 'Sales Executive Team', desc: 'Improves negotiation discounts & buyer offer ceilings.', icon: 'fa-user-tie', color: 'sky' },
-            { key: 'mechanic', title: 'Master Technicians', desc: 'Reduces workshop parts & repair costs by 8% per level.', icon: 'fa-wrench', color: 'orange' },
-            { key: 'inspector', title: 'Pre-Purchase Inspectors', desc: 'Automatically uncovers hidden faults upon vehicle arrival.', icon: 'fa-magnifying-glass', color: 'emerald' },
+            { key: 'sales', title: 'Sales Executive Team', desc: 'Visible 3D sales staff escorting test drives & boosting buyer offer ceilings.', icon: 'fa-user-tie', color: 'sky' },
+            { key: 'mechanic', title: 'Master Technicians', desc: 'Visible 3D mechanics driving cars into the workshop & cutting parts costs by 8%/lv.', icon: 'fa-wrench', color: 'orange' },
+            { key: 'inspector', title: 'Pre-Purchase Inspectors', desc: 'Patrols forecourt bays and automatically uncovers hidden faults upon arrival.', icon: 'fa-magnifying-glass', color: 'emerald' },
             { key: 'detailer', title: 'Valeting & Detailing Bay', desc: 'Boosts customer satisfaction and showroom appeal.', icon: 'fa-sparkles', color: 'purple' },
             { key: 'workshopDirector', title: 'Workshop & MOT Director', desc: 'Automatically inspects, repairs faults, certifies 12m MOTs & details stock for peak resale value.', icon: 'fa-screwdriver-wrench', color: 'orange', autoProp: 'autoPrepEnabled' },
             { key: 'pricingManager', title: 'Pricing & Valuation Strategist', desc: 'Automatically sets optimal retail sticker prices for max margin & fast turnover.', icon: 'fa-tags', color: 'cyan', autoProp: 'autoEnabled' },
@@ -4172,7 +5219,7 @@ class DealershipUI {
                                 </div>
                                 <p class="text-xs text-slate-400 mt-1">${role.desc}</p>
                                 <div class="text-[11px] text-slate-300 mt-2 flex items-center flex-wrap gap-2">
-                                    <span>Status: <strong>${data.count === 0 ? 'Unstaffed' : `Level ${data.level} (£${data.wage}/day)`}</strong></span>
+                                    <span>Status: <strong>${data.count === 0 ? 'Unstaffed' : `${data.count} Staff • Lv.${data.level} (£${data.wage}/day)`}</strong></span>
                                     ${role.autoProp && data.count > 0 ? `
                                         <button onclick="game.toggleStaffAutomation('${role.key}', '${role.autoProp}')" class="px-2 py-0.5 rounded text-[10px] font-bold ${data[role.autoProp] ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">
                                             Auto: ${data[role.autoProp] ? 'ON' : 'OFF'}
@@ -4225,7 +5272,6 @@ class DealershipUI {
         `;
     }
 
-    // TAB 8: MANUFACTURER FRANCHISES & NEW CAR ORDERS (14 BRANDS)
     renderFranchises() {
         const signed = game.state.franchises;
         return `
@@ -4280,7 +5326,6 @@ class DealershipUI {
         `;
     }
 
-    // TAB 9: FINANCE & LEDGER
     renderFinance() {
         const s = game.state;
         const stockVal = s.inventory.reduce((acc, c) => acc + c.trueMarketValue, 0);
@@ -4340,23 +5385,28 @@ class DealershipUI {
         `;
     }
 
-    // TAB 10: PERSONAL HERITAGE VAULT, COLLECTOR BIDS & UNLOCKABLE BADGES
     renderVault() {
         const vault = game.state.vault;
+        const maxVaultSlots = game.state.facilities?.heritageSkybridge ? 8 : 4;
         const offers = game.state.vaultOffers || [];
         const unlockedIds = game.state.unlockedBadges || [];
 
         return `
             <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div>
-                    <h2 class="text-xl sm:text-2xl font-bold text-white">Private Heritage Vault & Career Milestones</h2>
-                    <p class="text-xs text-slate-400">Preserve rare vehicles, negotiate exclusive collector bids, or move cars back to your showroom anytime.</p>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Glass Heritage Pavilion (${vault.length}/${maxVaultSlots} Pedestals) & Badges</h2>
+                    <p class="text-xs text-slate-400">Vehicles parked here are displayed inside your 2-storey open-air glass atrium in 3D and attract exclusive collector bids.</p>
                 </div>
-                ${vault.length > 0 ? `
-                    <button onclick="game.generateVaultCollectorOffer()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition">
-                        <i class="fa-solid fa-crown mr-1.5"></i>Invite Private Collector Bids
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="world3d.focusHeritagePavilion()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
+                        <i class="fa-solid fa-eye mr-1.5"></i>Inspect 3D Pavilion
                     </button>
-                ` : ''}
+                    ${vault.length > 0 ? `
+                        <button onclick="game.generateVaultCollectorOffer()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-crown mr-1.5"></i>Invite Collector Bids
+                        </button>
+                    ` : ''}
+                </div>
             </div>
 
             ${offers.length > 0 ? `
@@ -4398,17 +5448,17 @@ class DealershipUI {
             ${vault.length === 0 ? `
                 <div class="glass-panel rounded-3xl p-8 text-center mb-8">
                     <i class="fa-solid fa-trophy text-4xl text-amber-500/50 mb-3"></i>
-                    <h3 class="text-base font-bold text-white">Your Heritage Collection is Empty</h3>
-                    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">Open any vehicle's "History & Customise" dossier from your inventory and transfer special cars into your private vault.</p>
+                    <h3 class="text-base font-bold text-white">Your Glass Heritage Pavilion is Empty</h3>
+                    <p class="text-xs text-slate-400 max-w-md mx-auto mt-1">Open any vehicle's "History & Customise" dossier from your inventory and transfer special cars into your 2-storey glass gallery.</p>
                 </div>
             ` : `
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-                    ${vault.map(car => `
+                    ${vault.map((car, idx) => `
                         <div class="glass-card rounded-2xl p-4 border border-amber-500/40 flex flex-col justify-between gap-3">
                             <div>
                                 ${this.renderVehicleVisual(car, 'h-28 sm:h-32 mb-2.5')}
                                 <div class="flex items-center justify-between mb-1.5">
-                                    <span class="text-[10px] font-bold uppercase text-amber-400">${car.category}</span>
+                                    <span class="text-[10px] font-bold uppercase text-amber-400">${idx < 4 ? 'Ground Atrium' : 'Upper Mezzanine'} • ${car.category}</span>
                                     ${this.renderPlateBadge(car.plate)}
                                 </div>
                                 <h3 class="text-base font-bold text-white">${car.year} ${car.make} ${car.model}</h3>
@@ -4453,7 +5503,6 @@ class DealershipUI {
         `;
     }
 
-    // FULL VEHICLE DOSSIER & CUSTOMISATION MODAL
     openVehicleModal(uid) {
         const car = game.findVehicleAnywhere(uid);
         if (!car) return;
@@ -4510,9 +5559,15 @@ class DealershipUI {
                     <span class="text-slate-400">Sticker:</span> <strong class="font-mono-num text-emerald-400">£${car.retailPrice.toLocaleString()}</strong>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="game.moveToHeritageVault('${car.uid}'); ui.toggleModal('vehicle-modal', false);" class="px-3.5 py-2 rounded-xl bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/40 text-amber-300 text-xs font-bold">
-                        <i class="fa-solid fa-trophy mr-1"></i>Keep in Vault
-                    </button>
+                    ${car.status !== 'vault' ? `
+                        <button onclick="game.moveToHeritageVault('${car.uid}'); ui.toggleModal('vehicle-modal', false);" class="px-3.5 py-2 rounded-xl bg-amber-600/25 hover:bg-amber-600/40 border border-amber-500/40 text-amber-300 text-xs font-bold">
+                            <i class="fa-solid fa-trophy mr-1"></i>Park in Glass Pavilion
+                        </button>
+                    ` : `
+                        <button onclick="game.releaseFromHeritageVault('${car.uid}'); ui.toggleModal('vehicle-modal', false);" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">
+                            Move to Forecourt
+                        </button>
+                    `}
                     <button onclick="ui.toggleModal('vehicle-modal', false); ui.openTab('workshop');" class="px-3.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold">
                         <i class="fa-solid fa-wrench mr-1"></i>Workshop & Custom
                     </button>
