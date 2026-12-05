@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-title" content="Car Empire">
     <link id="pwa-manifest" rel="manifest" href="">
     <link id="apple-touch-icon" rel="apple-touch-icon" href="">
-    <title>Car Empire: Ultimate Automotive Tycoon v3.2.0</title>
+    <title>Car Empire: Ultimate Automotive Tycoon v3.3.0</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -32,6 +32,8 @@
         ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
         ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.7); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.9); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { scrollbar-width: none; }
         .uk-plate-rear {
             background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
             color: #0f172a;
@@ -88,7 +90,7 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
                         <h1 id="hud-company-name" class="font-bold text-xs sm:text-sm tracking-tight text-white uppercase truncate">CROYDON MOTORS LTD</h1>
-                        <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700 shrink-0">v3.2.0</span>
+                        <span class="font-mono-num text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-sky-400 border border-slate-700 shrink-0">v3.3.0</span>
                         <span id="hud-tier-badge" class="hidden md:inline text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">INDEPENDENT TRADER</span>
                     </div>
                     <div class="flex items-center gap-1.5 text-[10px] text-slate-400 truncate">
@@ -140,10 +142,19 @@
                 <span id="hud-rep" class="font-mono-num text-[11px] sm:text-xs font-bold text-amber-400"><i class="fa-solid fa-star text-[9px] mr-0.5"></i>2.5</span>
             </div>
         </div>
+
+        <!-- Detailed Telemetry Strip -->
+        <div id="hud-telemetry-strip" class="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1.5 text-[9px] font-semibold text-slate-300 whitespace-nowrap pt-0.5 border-t border-slate-800/70">
+            <span id="ah-tier" class="flex-none px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300">INDEPENDENT TRADER</span>
+            <span id="ah-wx" class="flex-none px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300"><i class="fa-solid fa-cloud mr-1"></i>Overcast 14°C</span>
+            <span id="ah-ev" class="flex-none px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700 text-amber-300"><i class="fa-solid fa-bolt mr-1"></i>Regular Trading</span>
+            <span id="ah-time" class="flex-none px-2 py-0.5 rounded-full bg-slate-900/90 border border-slate-700 text-sky-300 font-mono-num">Mon, Day 1 • 09:00 AM</span>
+            <button id="ah-mode" onclick="ui.toggleHudMode()" class="ml-auto flex-none px-2 py-0.5 rounded-full bg-sky-700 hover:bg-sky-600 text-white font-bold transition">Detailed ▾</button>
+        </div>
     </header>
 
     <!-- Active Customer Negotiation Floating Banner -->
-    <div id="customer-alert-bar" style="top: 88px;" class="hidden fixed left-14 sm:left-52 right-2.5 sm:right-auto sm:max-w-md z-20 glass-panel border border-emerald-500/60 rounded-full px-3 py-1.5 shadow-xl shadow-emerald-950/50 flex items-center justify-between sm:justify-start gap-2 cursor-pointer hover:scale-[1.02] transition" onclick="ui.openTab('sales')">
+    <div id="customer-alert-bar" style="top: 112px;" class="hidden fixed left-14 sm:left-52 right-2.5 sm:right-auto sm:max-w-md z-20 glass-panel border border-emerald-500/60 rounded-full px-3 py-1.5 shadow-xl shadow-emerald-950/50 flex items-center justify-between sm:justify-start gap-2 cursor-pointer hover:scale-[1.02] transition" onclick="ui.openTab('sales')">
         <div class="flex items-center gap-2 min-w-0">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
             <span class="text-[11px] sm:text-xs font-semibold text-emerald-300 truncate" id="customer-alert-text">Customer ready to negotiate!</span>
@@ -152,7 +163,7 @@
     </div>
 
     <!-- Exclusive Heritage Vault Collector Offer Banner -->
-    <div id="vault-offer-bar" style="top: 126px;" class="hidden fixed left-14 sm:left-52 right-2.5 sm:right-auto sm:max-w-md z-20 glass-panel border border-amber-500/70 rounded-full px-3 py-1.5 shadow-xl shadow-amber-950/50 flex items-center justify-between sm:justify-start gap-2 cursor-pointer hover:scale-[1.02] transition" onclick="ui.openTab('collection')">
+    <div id="vault-offer-bar" style="top: 150px;" class="hidden fixed left-14 sm:left-52 right-2.5 sm:right-auto sm:max-w-md z-20 glass-panel border border-amber-500/70 rounded-full px-3 py-1.5 shadow-xl shadow-amber-950/50 flex items-center justify-between sm:justify-start gap-2 cursor-pointer hover:scale-[1.02] transition" onclick="ui.openTab('collection')">
         <div class="flex items-center gap-2 min-w-0">
             <i class="fa-solid fa-crown text-amber-400 text-xs animate-bounce shrink-0"></i>
             <span class="text-[11px] sm:text-xs font-semibold text-amber-200 truncate" id="vault-offer-text">Exclusive collector offer on Heritage Vault car!</span>
@@ -161,7 +172,7 @@
     </div>
 
     <!-- Left Navigation Rail -->
-    <nav id="side-nav" style="top: 82px;" class="fixed bottom-0 left-0 z-20 w-12 sm:w-48 glass-panel border-r border-slate-700/70 flex flex-col justify-between py-1.5 overflow-y-auto">
+    <nav id="side-nav" style="top: 108px;" class="fixed bottom-0 left-0 z-20 w-12 sm:w-48 glass-panel border-r border-slate-700/70 flex flex-col justify-between py-1.5 overflow-y-auto">
         <div class="flex flex-col gap-1 px-1.5">
             <button onclick="ui.openTab('world')" data-tab="world" class="nav-btn active flex items-center gap-3 px-2.5 py-2 rounded-xl text-left text-xs font-semibold bg-sky-600/25 text-sky-300 border border-sky-500/40 transition" title="Live Forecourt">
                 <i class="fa-solid fa-eye w-4 text-center text-sky-400"></i>
@@ -254,8 +265,10 @@
         </div>
     </nav>
 
-    <!-- Bottom Live Activity Ticker & Quick Actions -->
-    <div id="world-bottom-bar" class="fixed bottom-2.5 left-14 sm:left-52 right-2.5 z-20 pointer-events-none flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-2">
+    <!-- Bottom Live Activity Ticker, Quick Chips & Quick Actions -->
+    <div id="world-bottom-bar" class="fixed bottom-2.5 left-14 sm:left-52 right-2.5 z-20 pointer-events-none flex flex-wrap items-end justify-between gap-2">
+        <div id="quick-chips-row" class="basis-full flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 pointer-events-auto"></div>
+
         <div class="glass-panel rounded-2xl px-3 py-1.5 pointer-events-auto max-w-md shadow-xl">
             <div class="flex items-center justify-between gap-3 mb-0.5">
                 <span class="text-[9px] font-bold uppercase tracking-wider text-sky-400"><i class="fa-solid fa-tower-broadcast mr-1"></i>Dealership Live Feed</span>
@@ -274,16 +287,18 @@
         </div>
     </div>
 
+    <!-- Handover Camera Flash & Polaroid Keepsake -->
+    <div id="handover-flash" class="fixed inset-0 bg-white opacity-0 pointer-events-none transition-opacity duration-300 z-40"></div>
+    <div id="handover-polaroid" class="hidden fixed left-1/2 bottom-24 w-52 bg-white p-2 pb-1.5 rounded-lg shadow-2xl z-40 -translate-x-1/2 -rotate-3"></div>
+
     <!-- Main Management Overlay Drawer -->
-    <main id="main-panel" style="top: 82px;" class="hidden fixed bottom-0 left-12 sm:left-48 right-0 z-20 bg-slate-950/92 backdrop-blur-xl overflow-y-auto p-3 sm:p-6">
-        <div id="panel-content" class="max-w-7xl mx-auto pb-28">
-        </div>
+    <main id="main-panel" style="top: 108px;" class="hidden fixed bottom-0 left-12 sm:left-48 right-0 z-20 bg-slate-950/92 backdrop-blur-xl overflow-y-auto p-3 sm:p-6">
+        <div id="panel-content" class="max-w-7xl mx-auto pb-28"></div>
     </main>
 
     <!-- Vehicle Inspection & Customisation Dossier Modal -->
     <div id="vehicle-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-        <div class="glass-panel rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-700" id="vehicle-modal-body">
-        </div>
+        <div class="glass-panel rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-700" id="vehicle-modal-body"></div>
     </div>
 
     <!-- Account Login, Career Manager & Save/Restore Modal -->
@@ -297,7 +312,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">CAR EMPIRE</h2>
-                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">v3.2.0</span>
+                            <span class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40">v3.3.0</span>
                         </div>
                         <p class="text-xs text-sky-400 font-semibold uppercase tracking-widest">Account Portal, Cloud Saves & Restore</p>
                     </div>
@@ -390,7 +405,7 @@
             <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-sliders text-sky-400 mr-2"></i>Settings, Saves & App</h3>
-                    <span class="font-mono-num text-[10px] text-slate-400">Build Version v3.2.0 • Bigger Bays & Lane-Safe Driving</span>
+                    <span class="font-mono-num text-[10px] text-slate-400">Build Version v3.3.0 • Regional Scenery, Weather & Expansions</span>
                 </div>
                 <button onclick="ui.toggleModal('settings-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
@@ -433,18 +448,17 @@
     </div>
 
     <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-24 sm:bottom-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-28 sm:bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
 <script>
-const GAME_VERSION = 'v3.2.0';
+const GAME_VERSION = 'v3.3.0';
 
 /**
  * ============================================================================
- * 1. EXPANDED REAL-WORLD AUTOMOTIVE DATABASE + RARITY CLASSIFICATIONS
+ * 1. AUTOMOTIVE CATALOGUE, EXPANSIONS, REGIONAL SCENERY & WEATHER DATA
  * ============================================================================
  */
 const VEHICLE_CATALOGUE = [
-    // MAINSTREAM HATCHBACKS & COMPACTS
     { id: 'ford_fiesta', make: 'Ford', model: 'Fiesta', rarity: 'Common', trim: '1.0 EcoBoost ST-Line', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2018, 2023], engine: '1.0L 3-Cyl Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 125, torqueNm: 170, basePrice: 11800, reliability: 82, demand: 92, scale: { w: 1.75, h: 1.45, l: 4.04 } },
     { id: 'ford_focus_st', make: 'Ford', model: 'Focus ST', rarity: 'Desirable', trim: '2.3 EcoBoost Track Pack', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2025], engine: '2.3L EcoBoost Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 280, torqueNm: 420, basePrice: 24900, reliability: 85, demand: 91, scale: { w: 1.82, h: 1.45, l: 4.38 } },
     { id: 'vw_golf_gti', make: 'Volkswagen', model: 'Golf', rarity: 'Popular', trim: '2.0 TSI GTI Mk8', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2025], engine: '2.0L EA888 Turbo', fuel: 'Petrol', transmission: '7-Speed DSG', bhp: 245, torqueNm: 370, basePrice: 24500, reliability: 85, demand: 94, scale: { w: 1.79, h: 1.45, l: 4.28 } },
@@ -461,8 +475,6 @@ const VEHICLE_CATALOGUE = [
     { id: 'vauxhall_corsa', make: 'Vauxhall', model: 'Corsa', rarity: 'Common', trim: '1.2 Turbo SRi Nav', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.2L PureTech Turbo', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 100, torqueNm: 205, basePrice: 10900, reliability: 80, demand: 87, scale: { w: 1.76, h: 1.43, l: 4.06 } },
     { id: 'fiat_500', make: 'Fiat', model: '500', rarity: 'Common', trim: '1.0 Mild Hybrid Dolcevita', category: 'Hatchback', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.0L FireFly Hybrid', fuel: 'Hybrid', transmission: '6-Speed Manual', bhp: 70, torqueNm: 92, basePrice: 9800, reliability: 79, demand: 86, scale: { w: 1.63, h: 1.49, l: 3.57 } },
     { id: 'suzuki_swift', make: 'Suzuki', model: 'Swift', rarity: 'Popular', trim: '1.4 Boosterjet Sport Hybrid', category: 'Hot Hatch', tier: 'Mainstream', bodyStyle: 'hatchback', years: [2020, 2024], engine: '1.4L K14D Hybrid Turbo', fuel: 'Hybrid', transmission: '6-Speed Manual', bhp: 129, torqueNm: 235, basePrice: 13200, reliability: 95, demand: 84, scale: { w: 1.73, h: 1.49, l: 3.89 } },
-
-    // SALOONS & ESTATES
     { id: 'bmw_320d', make: 'BMW', model: '3 Series', rarity: 'Popular', trim: '320d M Sport Saloon', category: 'Saloon', tier: 'Premium', bodyStyle: 'saloon', years: [2019, 2025], engine: '2.0L TwinPower Diesel', fuel: 'Diesel', transmission: '8-Speed ZF Auto', bhp: 190, torqueNm: 400, basePrice: 23800, reliability: 86, demand: 89, scale: { w: 1.83, h: 1.44, l: 4.71 } },
     { id: 'bmw_m3_comp', make: 'BMW', model: 'M3 Competition', rarity: 'Rare Collectible', trim: '3.0 BiTurbo xDrive', category: 'Sports', tier: 'Premium', bodyStyle: 'saloon', years: [2021, 2026], engine: '3.0L S58 Twin-Turbo', fuel: 'Petrol', transmission: '8-Speed M Steptronic', bhp: 510, torqueNm: 650, basePrice: 64500, reliability: 87, demand: 95, scale: { w: 1.90, h: 1.43, l: 4.79 } },
     { id: 'audi_a4_avant', make: 'Audi', model: 'A4 Avant', rarity: 'Popular', trim: '35 TFSI Black Edition', category: 'Estate', tier: 'Premium', bodyStyle: 'estate', years: [2020, 2025], engine: '2.0L Mild-Hybrid Turbo', fuel: 'Petrol', transmission: '7-Speed S tronic', bhp: 150, torqueNm: 270, basePrice: 25200, reliability: 85, demand: 86, scale: { w: 1.84, h: 1.46, l: 4.76 } },
@@ -474,8 +486,6 @@ const VEHICLE_CATALOGUE = [
     { id: 'alfa_giulia_qf', make: 'Alfa Romeo', model: 'Giulia', rarity: 'Rare Collectible', trim: '2.9 V6 Bi-Turbo Quadrifoglio', category: 'Sports', tier: 'Premium', bodyStyle: 'saloon', years: [2019, 2024], engine: '2.9L Ferrari-Derived V6', fuel: 'Petrol', transmission: '8-Speed ZF Auto', bhp: 510, torqueNm: 600, basePrice: 48500, reliability: 76, demand: 91, scale: { w: 1.86, h: 1.42, l: 4.64 } },
     { id: 'lexus_es300h', make: 'Lexus', model: 'ES 300h', rarity: 'Desirable', trim: '2.5 Takumi Self-Charging Hybrid', category: 'Saloon', tier: 'Premium', bodyStyle: 'saloon', years: [2020, 2024], engine: '2.5L Atkinson Hybrid', fuel: 'Hybrid', transmission: 'e-CVT Auto', bhp: 218, torqueNm: 221, basePrice: 27900, reliability: 98, demand: 84, scale: { w: 1.86, h: 1.44, l: 4.97 } },
     { id: 'tesla_model3', make: 'Tesla', model: 'Model 3', rarity: 'Popular', trim: 'Dual Motor Long Range AWD', category: 'Electric', tier: 'Premium', bodyStyle: 'saloon', years: [2021, 2026], engine: 'Dual AC Induction Motors', fuel: 'Electric', transmission: 'Single-Speed Direct', bhp: 346, torqueNm: 510, basePrice: 26900, reliability: 88, demand: 85, scale: { w: 1.85, h: 1.44, l: 4.69 } },
-
-    // SUVs & CROSSOVERS
     { id: 'nissan_qashqai', make: 'Nissan', model: 'Qashqai', rarity: 'Common', trim: '1.3 DiG-T N-Connecta', category: 'SUV', tier: 'Mainstream', bodyStyle: 'suv', years: [2021, 2025], engine: '1.3L Mild-Hybrid Turbo', fuel: 'Petrol', transmission: 'Xtronic Auto', bhp: 158, torqueNm: 270, basePrice: 19800, reliability: 86, demand: 93, scale: { w: 1.84, h: 1.62, l: 4.42 } },
     { id: 'dacia_duster', make: 'Dacia', model: 'Duster', rarity: 'Common', trim: '1.3 TCe Prestige 4x4', category: 'SUV', tier: 'Mainstream', bodyStyle: 'suv', years: [2020, 2024], engine: '1.3L Turbo Petrol', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 150, torqueNm: 250, basePrice: 12800, reliability: 88, demand: 89, scale: { w: 1.80, h: 1.69, l: 4.34 } },
     { id: 'mazda_cx5', make: 'Mazda', model: 'CX-5', rarity: 'Common', trim: '2.0 Skyactiv-G Sport Edition', category: 'SUV', tier: 'Mainstream', bodyStyle: 'suv', years: [2020, 2024], engine: '2.0L Naturally Aspirated', fuel: 'Petrol', transmission: '6-Speed Skyactiv-Drive', bhp: 165, torqueNm: 213, basePrice: 19400, reliability: 93, demand: 87, scale: { w: 1.84, h: 1.68, l: 4.55 } },
@@ -483,18 +493,12 @@ const VEHICLE_CATALOGUE = [
     { id: 'range_rover_autobiog', make: 'Land Rover', model: 'Range Rover', rarity: 'Rare Collectible', trim: '4.4 P530 V8 Autobiography', category: 'Luxury', tier: 'Luxury', bodyStyle: 'suv', years: [2022, 2026], engine: '4.4L Twin-Turbo V8', fuel: 'Petrol', transmission: '8-Speed ZF AWD', bhp: 530, torqueNm: 750, basePrice: 108000, reliability: 75, demand: 96, scale: { w: 2.05, h: 1.87, l: 5.05 } },
     { id: 'porsche_macan', make: 'Porsche', model: 'Macan', rarity: 'Desirable', trim: '2.9T V6 GTS PDK', category: 'SUV', tier: 'Premium', bodyStyle: 'suv', years: [2021, 2026], engine: '2.9L Twin-Turbo V6', fuel: 'Petrol', transmission: '7-Speed PDK', bhp: 440, torqueNm: 550, basePrice: 58900, reliability: 89, demand: 92, scale: { w: 1.92, h: 1.60, l: 4.72 } },
     { id: 'lambo_urus', make: 'Lamborghini', model: 'Urus', rarity: 'Ultra-Rare Exotic', trim: '4.0 V8 BiTurbo Performante', category: 'SUV', tier: 'Luxury', bodyStyle: 'suv', years: [2021, 2026], engine: '4.0L Twin-Turbo V8', fuel: 'Petrol', transmission: '8-Speed Auto AWD', bhp: 666, torqueNm: 850, basePrice: 192000, reliability: 82, demand: 95, scale: { w: 2.02, h: 1.62, l: 5.11 } },
-
-    // COMMERCIAL VANS
     { id: 'ford_transit', make: 'Ford Commercial', model: 'Transit Custom', rarity: 'Common', trim: '2.0 EcoBlue 300 Limited L1H1', category: 'Commercial', tier: 'Commercial', bodyStyle: 'van', years: [2020, 2026], engine: '2.0L EcoBlue TDCi', fuel: 'Diesel', transmission: '6-Speed Manual', bhp: 130, torqueNm: 360, basePrice: 18500, reliability: 87, demand: 91, scale: { w: 1.98, h: 1.97, l: 4.97 } },
     { id: 'merc_sprinter', make: 'Mercedes-Benz Vans', model: 'Sprinter', rarity: 'Common', trim: '2.0 CDI 315 Progressive L2H2', category: 'Commercial', tier: 'Commercial', bodyStyle: 'van', years: [2020, 2025], engine: '2.0L OM654 Turbo Diesel', fuel: 'Diesel', transmission: '9G-TRONIC Auto', bhp: 150, torqueNm: 340, basePrice: 23900, reliability: 89, demand: 90, scale: { w: 2.02, h: 2.35, l: 5.93 } },
     { id: 'vw_transporter', make: 'Volkswagen Commercial', model: 'Transporter T6.1', rarity: 'Popular', trim: '2.0 BiTDI Highline Kombi DSG', category: 'Commercial', tier: 'Commercial', bodyStyle: 'van', years: [2020, 2024], engine: '2.0L BiTDI Diesel', fuel: 'Diesel', transmission: '7-Speed DSG', bhp: 204, torqueNm: 450, basePrice: 29500, reliability: 88, demand: 94, scale: { w: 1.90, h: 1.99, l: 4.90 } },
-
-    // CLASSIC COLLECTIBLES
     { id: 'jaguar_etype', make: 'Jaguar', model: 'E-Type Series 1', rarity: 'Ultra-Rare Exotic', trim: '4.2 Fixed Head Coupe', category: 'Classic', tier: 'Classic', bodyStyle: 'classic', years: [1965, 1968], engine: '4.2L XK Straight-6', fuel: 'Petrol', transmission: '4-Speed Synchromesh', bhp: 265, torqueNm: 384, basePrice: 78000, reliability: 65, demand: 89, scale: { w: 1.66, h: 1.22, l: 4.45 } },
     { id: 'mini_cooper_classic', make: 'MINI', model: 'Classic Cooper 1.3i', rarity: 'Rare Collectible', trim: 'John Cooper Works Heritage', category: 'Classic', tier: 'Classic', bodyStyle: 'classic', years: [1996, 2000], engine: '1.3L A-Series Injection', fuel: 'Petrol', transmission: '4-Speed Manual', bhp: 63, torqueNm: 95, basePrice: 18500, reliability: 72, demand: 91, scale: { w: 1.41, h: 1.35, l: 3.05 } },
     { id: 'subaru_impreza_22b', make: 'Subaru', model: 'Impreza P1 / 22B', rarity: 'Ultra-Rare Exotic', trim: '2.0 Turbo Prodrive Edition', category: 'Classic', tier: 'Classic', bodyStyle: 'saloon', years: [1998, 2001], engine: '2.0L EJ20 Boxer Turbo', fuel: 'Petrol', transmission: '5-Speed Close-Ratio', bhp: 280, torqueNm: 353, basePrice: 46500, reliability: 79, demand: 94, scale: { w: 1.77, h: 1.40, l: 4.35 } },
-
-    // LUXURY, PERFORMANCE & SUPERCARS
     { id: 'porsche_911', make: 'Porsche', model: '911 Carrera S', rarity: 'Rare Collectible', trim: '3.0T (992) PDK', category: 'Sports', tier: 'Premium', bodyStyle: 'coupe', years: [2020, 2026], engine: '3.0L Twin-Turbo Flat-6', fuel: 'Petrol', transmission: '8-Speed PDK', bhp: 450, torqueNm: 530, basePrice: 88500, reliability: 92, demand: 96, scale: { w: 1.85, h: 1.30, l: 4.52 } },
     { id: 'porsche_gt3rs', make: 'Porsche', model: '911 GT3 RS', rarity: 'Ultra-Rare Exotic', trim: '4.0 Weissach Package PDK', category: 'Supercar', tier: 'Luxury', bodyStyle: 'supercar', years: [2022, 2026], engine: '4.0L Naturally Aspirated Flat-6', fuel: 'Petrol', transmission: '7-Speed PDK', bhp: 525, torqueNm: 465, basePrice: 228000, reliability: 91, demand: 98, scale: { w: 1.90, h: 1.28, l: 4.57 } },
     { id: 'lotus_emira', make: 'Lotus', model: 'Emira', rarity: 'Rare Collectible', trim: '3.5 V6 First Edition Manual', category: 'Sports', tier: 'Premium', bodyStyle: 'coupe', years: [2022, 2026], engine: '3.5L Supercharged V6', fuel: 'Petrol', transmission: '6-Speed Manual', bhp: 400, torqueNm: 420, basePrice: 67500, reliability: 84, demand: 91, scale: { w: 1.89, h: 1.22, l: 4.41 } },
@@ -560,12 +564,52 @@ const UK_BRANCH_LOCATIONS = [
 ];
 
 const SITE_FACILITY_UPGRADES = [
-    { id: 'execBoardroom', title: 'Executive Glass Boardroom & Sales Suite', desc: 'Adds a second-floor glass office wing to your showroom and boosts buyer offer ceilings by +4%.', cost: 14000, icon: 'fa-building' },
-    { id: 'vipLounge', title: 'VIP Client Espresso & Spec Lounge', desc: 'Increases customer patience during negotiations and adds +0.25★ instant reputation.', cost: 18500, icon: 'fa-mug-hot' },
-    { id: 'photoTurntable', title: '360° Studio Turntable & Lighting Arch', desc: 'Installs an illuminated forecourt display arch that boosts retail values across all stock by +3%.', cost: 24000, icon: 'fa-camera-rotate' },
-    { id: 'evSuperchargers', title: 'Solar Canopy & Rapid EV Chargers', desc: 'Cuts daily site overhead rates by 35% and attracts high-margin Hybrid/EV buyers.', cost: 32000, icon: 'fa-charging-station' },
-    { id: 'heritageSkybridge', title: 'Glass Pavilion Upper Mezzanine & Skybridge', desc: 'Expands your Glass Heritage Pavilion to 8 display pedestals with museum-grade spotlights.', cost: 45000, icon: 'fa-landmark' }
+    { id: 'execBoardroom', title: 'Executive Glass Boardroom & Sales Suite', desc: 'Adds a second-floor glass office wing to your showroom and boosts buyer offer ceilings by +4%.', cost: 14000, icon: 'fa-building', rep: 0 },
+    { id: 'vipLounge', title: 'VIP Client Espresso & Spec Lounge', desc: 'Increases customer patience during negotiations and adds +0.25★ instant reputation.', cost: 18500, icon: 'fa-mug-hot', rep: 0.25 },
+    { id: 'photoTurntable', title: '360° Studio Turntable & Lighting Arch', desc: 'Installs an illuminated forecourt display arch that boosts retail values across all stock by +3%.', cost: 24000, icon: 'fa-camera-rotate', rep: 0 },
+    { id: 'evSuperchargers', title: 'Solar Canopy & Rapid EV Chargers', desc: 'Cuts daily site overhead rates by 35% and attracts high-margin Hybrid/EV buyers.', cost: 32000, icon: 'fa-charging-station', rep: 0 },
+    { id: 'heritageSkybridge', title: 'Glass Pavilion Upper Mezzanine & Skybridge', desc: 'Expands your Glass Heritage Pavilion to 8 display pedestals with museum-grade spotlights.', cost: 45000, icon: 'fa-landmark', rep: 0 },
+    { id: 'motStation', title: 'MOT Test Station & Queue Lane', desc: 'Separate MOT building with a customer car queue lane and test inspector. +0.15★ rep once.', cost: 28000, icon: 'fa-clipboard-check', rep: 0.15, annexe: true },
+    { id: 'valetParking', title: 'Customer Drop-off Park & Mechanic Collection', desc: 'Customers park up and hand over keys; a mechanic collects the car and drives it into the garage. +0.1★ rep once.', cost: 22000, icon: 'fa-square-parking', rep: 0.1, annexe: true },
+    { id: 'carWash', title: 'Automatic Car Wash Tunnel', desc: 'Spinning-brush wash tunnel on the annexe. +0.05★ rep once.', cost: 19000, icon: 'fa-soap', rep: 0.05, annexe: true },
+    { id: 'bodyshop', title: 'Bodyshop & Paint Booth', desc: 'Paint booth with extraction stack. +0.1★ rep once.', cost: 36000, icon: 'fa-spray-can-sparkles', rep: 0.1, annexe: true },
+    { id: 'tyreBay', title: 'Tyre & Alignment Bay', desc: 'Tyre fitting bay with stacked stock. Cosmetic site upgrade.', cost: 16000, icon: 'fa-circle-notch', rep: 0, annexe: true },
+    { id: 'cafe', title: 'Customer Café & Terrace', desc: 'Glass café with parasol terrace. +0.15★ rep once.', cost: 15000, icon: 'fa-mug-saucer', rep: 0.15, annexe: true },
+    { id: 'landscaping', title: 'Landscaped Gardens & Fountain', desc: 'Hedging, flower beds and a fountain around the customer plaza. +0.1★ rep once.', cost: 12000, icon: 'fa-tree', rep: 0.1 },
+    { id: 'floodlights', title: 'Night Floodlighting & Neon Signage', desc: 'Floodlight masts that glow after dark. Cosmetic site upgrade.', cost: 9500, icon: 'fa-lightbulb', rep: 0 }
 ];
+
+const BRANCH_THEME_MAP = {
+    croydon: 'country',
+    guildford: 'country',
+    manchester: 'urban',
+    bristol: 'urban',
+    birmingham: 'urban',
+    leeds: 'urban',
+    mayfair: 'luxury',
+    edinburgh: 'highland',
+    monaco: 'riviera'
+};
+
+const SCENERY_THEMES = {
+    country: { name: 'Surrey Countryside', ground: '#2f7a3a', lot: '#475569', road: '#1e293b', bg: '#1d3b5c', sun: '#fff7e0', sunI: 1.3, fog: 0.0050, tex: null },
+    urban: { name: 'Urban Industrial', ground: '#1c222b', lot: '#2a313c', road: '#11161d', bg: '#1a212c', sun: '#e5e7eb', sunI: 1.05, fog: 0.0062, tex: null },
+    luxury: { name: 'Mayfair Luxury', ground: '#b8b2a7', lot: '#d6d0c4', road: '#2b2926', bg: '#241f1a', sun: '#ffe2b8', sunI: 1.2, fog: 0.0048, tex: ['#d9d3c7', '#b9b2a4', 18] },
+    highland: { name: 'Highland Slate', ground: '#56616e', lot: '#4a5563', road: '#1b232d', bg: '#1b3347', sun: '#e8f4ff', sunI: 1.45, fog: 0.0042, tex: ['#4a5563', '#38414d', 14] },
+    riviera: { name: 'Riviera Harbour', ground: '#d9c9a0', lot: '#e3d6b4', road: '#334155', bg: '#0b5f8f', sun: '#fff0c4', sunI: 1.5, fog: 0.0036, tex: ['#e3d6b4', '#cdbf98', 16] }
+};
+
+const WEATHER_TABLE = {
+    country: [['Overcast', 14, 'fa-cloud'], ['Sunny spells', 18, 'fa-cloud-sun'], ['Light rain', 11, 'fa-cloud-rain'], ['Clear', 20, 'fa-sun'], ['Showers', 12, 'fa-cloud-showers-heavy']],
+    urban: [['Overcast', 12, 'fa-cloud'], ['Drizzle', 10, 'fa-cloud-rain'], ['Cloudy', 13, 'fa-cloud'], ['Dry & bright', 15, 'fa-cloud-sun'], ['Heavy rain', 9, 'fa-cloud-showers-heavy']],
+    luxury: [['Bright', 16, 'fa-cloud-sun'], ['Overcast', 13, 'fa-cloud'], ['Light rain', 11, 'fa-cloud-rain'], ['Sunny', 18, 'fa-sun']],
+    highland: [['Cold & clear', 5, 'fa-sun'], ['Breezy', 7, 'fa-wind'], ['Rain', 6, 'fa-cloud-rain'], ['Overcast', 6, 'fa-cloud']],
+    riviera: [['Sunny', 27, 'fa-sun'], ['Sunny', 25, 'fa-sun'], ['Clear', 24, 'fa-sun'], ['Hazy sun', 26, 'fa-cloud-sun']]
+};
+
+const STAFF_LOUNGE_BOUNDS = { x0: 22.5, x1: 33.5, z0: -19.0, z1: -12.2 };
+const PLAZA_QUEUE_SPOTS = [[23.5, 17.6], [26, 18.4], [28.5, 17.6], [31, 18.4], [33.5, 17.6], [24.8, 15.6], [29.8, 15.6], [32.6, 15.6]];
+const HANDOVER_PODIUM_SPOTS = [{ x: 25.5, z: 11.6 }, { x: 31.5, z: 11.6 }];
 
 const MANUFACTURER_FRANCHISES = [
     { id: 'ford', make: 'Ford', tier: 'Mainstream', fee: 45000, minRep: 3.0, bonus: '+15% Mainstream Demand & Factory New Orders' },
@@ -751,10 +795,11 @@ function createVehicleInstance(templateId = null, options = {}) {
 
 /**
  * ============================================================================
- * 3. SEMI-REALISTIC 3D AUTOMOTIVE WORLD ENGINE (THREE.JS)
+ * 3. UNIFIED 3D AUTOMOTIVE WORLD ENGINE (THREE.JS)
  *    - Wider forecourt parking bays with clear driving aisles
- *    - Waypoint lane-following navigation so animated cars never cross bay
- *      lines or collide with parked vehicles
+ *    - Staff lounge, customer plaza & handover podium, expansion annexe
+ *    - Regional scenery themes, weather particles, MOT queue & valet drop-off
+ *    - Interactive sale handover ceremony with Polaroid snapshot
  * ============================================================================
  */
 class Dealership3DWorld {
@@ -794,7 +839,153 @@ class Dealership3DWorld {
         this.archTurntable = null;
         this.clock = new THREE.Clock();
 
+        // Unified expansion, theme, weather & animation state
+        this.ext = {
+            jobs: [],
+            spin: [],
+            pulse: [],
+            particles: [],
+            groups: {},
+            built: {},
+            sig: '',
+            themeKind: null,
+            themeGroup: null,
+            themeLights: [],
+            extraTraffic: [],
+            floodMats: [],
+            floodLights: [],
+            origTrees: [],
+            handovers: 0,
+            handoverIdx: 0,
+            motRunning: false,
+            valetRunning: false,
+            rain: null,
+            wxName: '',
+            fogBoost: 1,
+            seed: 7
+        };
+
         this.init();
+    }
+
+    rnd(a, b) {
+        this.ext.seed = (this.ext.seed * 16807) % 2147483647;
+        return a + (this.ext.seed / 2147483647) * (b - a);
+    }
+
+    mat(color, opts = {}) {
+        return new THREE.MeshStandardMaterial({ roughness: 0.7, color, ...opts });
+    }
+
+    addBox(parent, w, h, d, color, x, y, z, opts = {}) {
+        const material = opts.basic
+            ? new THREE.MeshBasicMaterial({ color })
+            : this.mat(color, opts);
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        parent.add(mesh);
+        return mesh;
+    }
+
+    addCyl(parent, rTop, rBot, h, color, x, y, z, opts = null, seg = 12) {
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, seg), this.mat(color, opts || {}));
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        parent.add(mesh);
+        return mesh;
+    }
+
+    addCone(parent, r, h, color, x, y, z, seg = 8) {
+        const mesh = new THREE.Mesh(new THREE.ConeGeometry(r, h, seg), this.mat(color));
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        parent.add(mesh);
+        return mesh;
+    }
+
+    makeSignLabel(text, w, h, bg, fg = '#ffffff') {
+        const cv = document.createElement('canvas');
+        cv.width = 512;
+        cv.height = Math.max(64, Math.round(512 * h / w));
+        const cx = cv.getContext('2d');
+        cx.fillStyle = bg;
+        cx.fillRect(0, 0, cv.width, cv.height);
+        cx.fillStyle = fg;
+        cx.font = `bold ${Math.round(cv.height * 0.5)}px Inter, sans-serif`;
+        cx.textAlign = 'center';
+        cx.textBaseline = 'middle';
+        cx.fillText(text, cv.width / 2, cv.height / 2 + 2);
+        const tex = new THREE.CanvasTexture(cv);
+        tex.encoding = THREE.sRGBEncoding;
+        return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
+    }
+
+    makeBuilding(w, d, h, bodyCol, roofCol, signText, signBg) {
+        const g = new THREE.Group();
+        this.addBox(g, w, h, d, bodyCol, 0, h / 2, 0);
+        this.addBox(g, w + 0.6, 0.4, d + 0.6, roofCol, 0, h + 0.2, 0);
+        const sign = this.makeSignLabel(signText, Math.min(w - 1, 6.5), 0.9, signBg);
+        sign.position.set(0, h - 0.7, d / 2 + 0.04);
+        g.add(sign);
+        return g;
+    }
+
+    makePersonMesh(shirtCol) {
+        const g = new THREE.Group();
+        this.addCyl(g, 0.18, 0.16, 0.65, '#0f172a', 0, 0.32, 0, null, 8);
+        this.addCyl(g, 0.23, 0.21, 0.95, shirtCol, 0, 0.85, 0, { roughness: 0.4 }, 10);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 12), this.mat('#fed7aa'));
+        head.position.y = 1.52;
+        head.castShadow = true;
+        g.add(head);
+        return g;
+    }
+
+    makeSimpleTrafficCar(color, len = 4.2) {
+        const g = new THREE.Group();
+        this.addBox(g, 1.9, 0.6, len, color, 0, 0.6, 0, { metalness: 0.5, roughness: 0.35 });
+        this.addBox(g, 1.6, 0.55, len * 0.5, '#1e293b', 0, 1.15, -0.1, { roughness: 0.2 });
+        [[-0.95, len * 0.32], [0.95, len * 0.32], [-0.95, -len * 0.32], [0.95, -len * 0.32]].forEach(([wx, wz]) => {
+            const w = this.addCyl(g, 0.36, 0.36, 0.26, '#0b0f19', wx, 0.36, wz, null, 14);
+            w.rotation.z = Math.PI / 2;
+        });
+        return g;
+    }
+
+    makePatternTex(c1, c2, rep) {
+        const cv = document.createElement('canvas');
+        cv.width = cv.height = 64;
+        const cx = cv.getContext('2d');
+        cx.fillStyle = c1;
+        cx.fillRect(0, 0, 64, 64);
+        cx.strokeStyle = c2;
+        cx.lineWidth = 3;
+        cx.strokeRect(0, 0, 64, 64);
+        const tex = new THREE.CanvasTexture(cv);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(rep * 2, rep * 1.3);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+    }
+
+    makeWindowTex() {
+        const cv = document.createElement('canvas');
+        cv.width = 64;
+        cv.height = 128;
+        const cx = cv.getContext('2d');
+        cx.fillStyle = '#000';
+        cx.fillRect(0, 0, 64, 128);
+        for (let y = 6; y < 124; y += 12) {
+            for (let x = 6; x < 60; x += 12) {
+                cx.fillStyle = Math.random() < 0.45 ? '#ffd58a' : '#1f2937';
+                cx.fillRect(x, y, 6, 7);
+            }
+        }
+        const tex = new THREE.CanvasTexture(cv);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        return tex;
     }
 
     init() {
@@ -842,22 +1033,24 @@ class Dealership3DWorld {
     }
 
     buildEnvironment() {
-        const groundGeo = new THREE.PlaneGeometry(300, 300);
-        const groundMat = new THREE.MeshStandardMaterial({ color: '#1e3a2f', roughness: 0.9 });
-        const ground = new THREE.Mesh(groundGeo, groundMat);
+        const ground = new THREE.Mesh(
+            new THREE.PlaneGeometry(300, 300),
+            new THREE.MeshStandardMaterial({ color: '#1e3a2f', roughness: 0.9 })
+        );
         ground.rotation.x = -Math.PI / 2;
         ground.receiveShadow = true;
         this.scene.add(ground);
 
-        // Generously sized tarmac car park with wide driving lanes between rows
-        const lotGeo = new THREE.BoxGeometry(74, 0.25, 48);
-        const lotMat = new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.78, metalness: 0.08 });
-        const lot = new THREE.Mesh(lotGeo, lotMat);
+        const lot = new THREE.Mesh(
+            new THREE.BoxGeometry(74, 0.25, 48),
+            new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.78, metalness: 0.08 })
+        );
         lot.position.set(2, 0.12, 1.5);
         lot.receiveShadow = true;
         this.scene.add(lot);
 
-        // Subtle lane-divider guide dashes in the main driving aisles
+        this.ext.baseRefs = { ground, lot };
+
         const aisleMat = new THREE.MeshBasicMaterial({ color: '#64748b', transparent: true, opacity: 0.35 });
         [14.2, 6.2, -1.8].forEach(laneZ => {
             for (let x = -28; x <= 14; x += 5) {
@@ -873,14 +1066,15 @@ class Dealership3DWorld {
         kerbBack.position.set(2, 0.19, -22.5);
         this.scene.add(kerbBack);
 
-        // A-Road Passing in Front of Dealership
-        const roadGeo = new THREE.PlaneGeometry(300, 11);
-        const roadMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.85 });
-        const road = new THREE.Mesh(roadGeo, roadMat);
+        const road = new THREE.Mesh(
+            new THREE.PlaneGeometry(300, 11),
+            new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.85 })
+        );
         road.rotation.x = -Math.PI / 2;
         road.position.set(0, 0.05, 32);
         road.receiveShadow = true;
         this.scene.add(road);
+        this.ext.baseRefs.road = road;
 
         const dashMat = new THREE.MeshBasicMaterial({ color: '#f8fafc' });
         for (let x = -140; x <= 140; x += 6) {
@@ -902,6 +1096,7 @@ class Dealership3DWorld {
         this.buildHeritageGlassPavilion();
         this.createForecourtBays();
         this.buildDecorations();
+        this.buildExpansionZones();
     }
 
     buildShowroomBuilding() {
@@ -1148,17 +1343,11 @@ class Dealership3DWorld {
         });
     }
 
-    /**
-     * BIGGER FORECOURT PARKING BAYS WITH WIDE DRIVING LANES
-     * Spacing: 7.4m between bays, 8.0m between rows so cars have generous
-     * room to pull out and drive along the aisles without crossing bay lines.
-     */
     createForecourtBays() {
         const lineMat = new THREE.MeshBasicMaterial({ color: '#eab308' });
         const rowZCoords = [18.2, 10.2, 2.2, -5.8];
 
         rowZCoords.forEach((zPos, rowIdx) => {
-            // Driving lane sits just in front of each row (+4.0m toward road)
             const laneZ = zPos + 4.0;
             for (let i = 0; i < 6; i++) {
                 const idx = rowIdx * 6 + i;
@@ -1167,7 +1356,6 @@ class Dealership3DWorld {
                 bayGroup.position.set(x, 0.27, zPos);
                 bayGroup.rotation.y = 0.24;
 
-                // Wider bay markings (3.8m wide x 5.8m deep)
                 const stripeGeo = new THREE.PlaneGeometry(0.18, 5.8);
                 const leftStripe = new THREE.Mesh(stripeGeo, lineMat);
                 leftStripe.rotation.x = -Math.PI / 2;
@@ -1179,7 +1367,6 @@ class Dealership3DWorld {
                 rightStripe.position.set(1.9, 0, 0);
                 bayGroup.add(rightStripe);
 
-                // Rear stop bar inside bay
                 const backBar = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 0.14), lineMat);
                 backBar.rotation.x = -Math.PI / 2;
                 backBar.position.set(0, 0, -2.85);
@@ -1248,7 +1435,679 @@ class Dealership3DWorld {
 
             tree.position.set(tx, 0, tz);
             this.scene.add(tree);
+            this.ext.origTrees.push({ o: tree, x: tx });
         });
+    }
+
+    buildExpansionZones() {
+        const ext = this.ext;
+
+        /* Staff Lounge Area */
+        const sa = new THREE.Group();
+        sa.position.set(28, 0.27, -16);
+        this.addBox(sa, 14, 0.06, 11, '#94a3b8', 0, 0, 0);
+        const cabin = this.makeBuilding(8, 3.4, 3.2, '#475569', '#1e293b', 'STAFF ROOM', '#0f766e');
+        cabin.position.set(0, 0, -3.4);
+        sa.add(cabin);
+        for (let i = -1; i <= 1; i += 2) this.addBox(sa, 2.2, 0.5, 0.6, '#92400e', i * 3, 0.3, 1.2);
+        this.addBox(sa, 2.4, 0.15, 1.2, '#b45309', 0, 0.85, 3.2);
+        this.addBox(sa, 0.2, 0.8, 0.2, '#78350f', -0.9, 0.4, 3.2);
+        this.addBox(sa, 0.2, 0.8, 0.2, '#78350f', 0.9, 0.4, 3.2);
+        for (let i = 0; i < 4; i++) this.addBox(sa, 0.5, 1.5, 0.5, i % 2 ? '#2563eb' : '#f97316', 5 + (i % 2) * 0.3, 0.8, -4.8 + i * 0.7);
+        const fl = this.makeSignLabel('STAFF AREA', 3.4, 0.7, '#0f766e');
+        fl.position.set(-6.3, 1.7, 5.4);
+        sa.add(fl);
+        for (let x = -6.5; x <= 6.5; x += 1.3) this.addBox(sa, 0.1, 0.9, 0.1, '#e2e8f0', x, 0.45, 5.5);
+        this.scene.add(sa);
+
+        /* Customer Plaza + Handover Podium */
+        const pl = new THREE.Group();
+        pl.position.set(28, 0.27, 15);
+        this.addBox(pl, 14, 0.06, 11, '#cbd5e1', 0, 0, 0);
+        [[-5, 3.4], [5, 3.4]].forEach(([px, pz]) => {
+            this.addCyl(pl, 0.12, 0.12, 3.2, '#e2e8f0', px, 1.6, pz);
+            this.addCyl(pl, 0.12, 0.12, 3.2, '#e2e8f0', px, 1.6, pz - 5);
+        });
+        this.addBox(pl, 11.2, 0.25, 6, '#0ea5e9', 0, 3.3, 0.9, { transparent: true, opacity: 0.55 });
+        [[-4, 3.1], [-1.5, 3.9], [1, 3.1], [3.5, 3.9]].forEach(([bx, bz]) => this.addBox(pl, 2.0, 0.45, 0.6, '#7c2d12', bx, 0.3, bz));
+        this.addBox(pl, 1.4, 0.1, 1.4, '#78350f', 0, 0.55, 2.2);
+        this.addCyl(pl, 3.3, 3.5, 0.2, '#fde68a', 0, 0.1, -3, { metalness: 0.6, roughness: 0.3 }, 36);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.08, 8, 40), new THREE.MeshBasicMaterial({ color: '#f59e0b' }));
+        ring.rotation.x = Math.PI / 2;
+        ring.position.set(0, 0.22, -3);
+        pl.add(ring);
+        const pLabel = this.makeSignLabel('CUSTOMER PLAZA  •  KEY HANDOVER', 5.6, 0.7, '#92400e');
+        pLabel.position.set(0, 3.9, 3.62);
+        pl.add(pLabel);
+        this.scene.add(pl);
+
+        /* Annexe Ground & Buildings */
+        const ax = new THREE.Group();
+        ax.visible = false;
+        ext.annexe = ax;
+        this.addBox(ax, 45, 0.25, 48, '#334155', 61.7, 0.12, 1.5);
+        for (let z = 24; z >= -6; z -= 3) {
+            this.addBox(ax, 0.2, 0.02, 1.5, '#f8fafc', 78, 0.27, z, { basic: true });
+        }
+
+        const registerGroup = (id, g) => {
+            g.visible = false;
+            ext.groups[id] = g;
+            this.scene.add(g);
+        };
+        const registerAnnexe = (id, g, x, z) => {
+            g.position.set(x, 0.25, z);
+            registerGroup(id, g);
+        };
+
+        const bodyshop = this.makeBuilding(11, 9, 5, '#7c2d12', '#431407', 'BODYSHOP & PAINT', '#c2410c');
+        this.addCyl(bodyshop, 0.6, 0.6, 3, '#64748b', 4, 6.5, -2.5);
+        this.addBox(bodyshop, 5, 3.6, 0.2, '#0f172a', -1.5, 1.8, 4.55);
+        registerAnnexe('bodyshop', bodyshop, 47, -13);
+
+        const tyreBay = this.makeBuilding(9, 9, 4.2, '#1e3a8a', '#172554', 'TYRE & ALIGNMENT', '#b91c1c');
+        this.addBox(tyreBay, 4, 3, 0.2, '#0f172a', 0, 1.5, 4.55);
+        for (let i = 0; i < 4; i++) {
+            for (let j = 0; j < 3; j++) {
+                const t = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.18, 8, 16), this.mat('#111827'));
+                t.rotation.x = Math.PI / 2;
+                t.position.set(-6.1 + i * 0.1, 0.2 + j * 0.38, 1.0 + i * 0.9);
+                tyreBay.add(t);
+            }
+        }
+        registerAnnexe('tyreBay', tyreBay, 58.5, -13);
+
+        const carWash = this.makeBuilding(9, 10, 4.2, '#0e7490', '#164e63', 'HAND CAR WASH', '#0891b2');
+        this.addBox(carWash, 5, 3.2, 0.2, '#082f49', 0, 1.6, 5.05);
+        [-1.6, 1.6].forEach(bx => {
+            const br = this.addCyl(carWash, 0.35, 0.35, 3, '#38bdf8', bx, 1.6, 6.2);
+            ext.spin.push(br);
+        });
+        registerAnnexe('carWash', carWash, 68.5, -13);
+
+        const motStation = this.makeBuilding(9.5, 9, 4.4, '#166534', '#14532d', 'MOT TEST STATION', '#15803d');
+        this.addBox(motStation, 3.8, 3.3, 0.2, '#052e16', -2, 1.65, 4.55);
+        this.addBox(motStation, 3.8, 3.3, 0.2, '#052e16', 2.4, 1.65, 4.55);
+        const beacon = new THREE.Mesh(
+            new THREE.SphereGeometry(0.3, 12, 12),
+            new THREE.MeshStandardMaterial({ color: '#f59e0b', emissive: '#f59e0b', emissiveIntensity: 1 })
+        );
+        beacon.position.set(0, 5.4, 4.2);
+        motStation.add(beacon);
+        ext.pulse.push(beacon);
+        const ins = this.makePersonMesh('#16a34a');
+        ins.position.set(0.3, 0, 5.4);
+        motStation.add(ins);
+        const qs = this.makeSignLabel('MOT QUEUE ↑', 3, 0.7, '#15803d');
+        qs.position.set(-3.6, 2.2, 16);
+        qs.rotation.y = Math.PI / 2;
+        motStation.add(qs);
+        for (let z = 6; z <= 24; z += 3) {
+            this.addCone(motStation, 0.2, 0.55, '#f97316', -2.4, 0.3, z, 8);
+            this.addCone(motStation, 0.2, 0.55, '#f97316', 2.4, 0.3, z, 8);
+        }
+        registerAnnexe('motStation', motStation, 78, -13);
+
+        const valet = new THREE.Group();
+        for (let i = 0; i < 6; i++) {
+            const x = 44.5 + i * 3.6;
+            this.addBox(valet, 0.12, 0.02, 5, '#f8fafc', x - 1.8, 0.01, 5.0, { basic: true });
+        }
+        this.addBox(valet, 0.12, 0.02, 5, '#f8fafc', 44.5 + 5 * 3.6 + 1.8, 0.01, 5.0, { basic: true });
+        const kiosk = this.makeBuilding(3.4, 2.6, 2.6, '#1d4ed8', '#1e3a8a', 'KEYS', '#1e40af');
+        kiosk.position.set(53.5, 0, -1.4);
+        valet.add(kiosk);
+        const dl = this.makeSignLabel('CUSTOMER DROP-OFF PARK', 5.4, 0.8, '#1d4ed8');
+        dl.position.set(53.5, 2.8, 8.8);
+        valet.add(dl);
+        this.addCyl(valet, 0.08, 0.08, 2.8, '#cbd5e1', 53.5, 1.4, 8.8);
+        valet.position.y = 0.25;
+        registerGroup('valetParking', valet);
+
+        const cafe = this.makeBuilding(7, 5, 3.6, '#92400e', '#451a03', 'CAFE', '#b45309');
+        this.addBox(cafe, 5.4, 2.2, 0.15, '#7dd3fc', 0, 1.4, 2.55, { transparent: true, opacity: 0.5 });
+        [[-4.5, 5], [0, 6], [4.5, 5]].forEach(([px, pz], idx) => {
+            this.addCyl(cafe, 0.05, 0.05, 2, '#e2e8f0', px, 1, pz);
+            this.addCone(cafe, 1.3, 0.5, ['#ef4444', '#facc15', '#3b82f6'][idx % 3], px, 2.2, pz, 10);
+            this.addCyl(cafe, 0.6, 0.6, 0.08, '#f8fafc', px, 0.75, pz);
+        });
+        registerAnnexe('cafe', cafe, 47, 19.5);
+
+        const gardens = new THREE.Group();
+        gardens.position.y = 0.27;
+        this.addCyl(gardens, 1.9, 2.0, 0.5, '#94a3b8', 23.5, 0.25, 20, null, 24);
+        this.addCyl(gardens, 1.6, 1.6, 0.42, '#38bdf8', 23.5, 0.4, 20, { emissive: '#0ea5e9', emissiveIntensity: 0.25 }, 24);
+        this.addCyl(gardens, 0.25, 0.3, 1.8, '#cbd5e1', 23.5, 1.2, 20);
+        const spray = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 12), this.mat('#bae6fd', { transparent: true, opacity: 0.7 }));
+        spray.position.set(23.5, 2.2, 20);
+        gardens.add(spray);
+        [[33.5, 20], [27, 20.4], [-34.5, 22]].forEach(([fx, fz]) => {
+            this.addBox(gardens, 3.4, 0.6, 1, '#166534', fx, 0.3, fz);
+            [0, 1, 2].forEach(i => this.addBox(gardens, 0.5, 0.2, 0.5, ['#f43f5e', '#facc15', '#a855f7'][i], fx - 1 + i, 0.7, fz));
+        });
+        for (let z = -20; z <= 24; z += 3) {
+            const bush = new THREE.Mesh(new THREE.SphereGeometry(0.75, 10, 10), this.mat('#15803d'));
+            bush.position.set(37.5, 0.8, z);
+            gardens.add(bush);
+        }
+        registerGroup('landscaping', gardens);
+
+        const lightsGroup = new THREE.Group();
+        [[-33, -20], [-33, 22], [16.5, -21], [37, -21], [37, 24.5], [60, 24.5], [60, -21], [84, -21], [84, 24.5]].forEach(([lx, lz]) => {
+            this.addCyl(lightsGroup, 0.1, 0.14, 8, '#cbd5e1', lx, 4, lz);
+            const headMat = new THREE.MeshStandardMaterial({ color: '#fef3c7', emissive: '#fde68a', emissiveIntensity: 0.2 });
+            const hd = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.3, 0.7), headMat);
+            hd.position.set(lx, 8.1, lz);
+            lightsGroup.add(hd);
+            ext.floodMats.push(headMat);
+        });
+        [[28, 7, 12], [60, 7, 6]].forEach(([px, py, pz]) => {
+            const plLight = new THREE.PointLight('#fde68a', 0, 45);
+            plLight.position.set(px, py, pz);
+            lightsGroup.add(plLight);
+            ext.floodLights.push(plLight);
+        });
+        registerGroup('floodlights', lightsGroup);
+
+        this.scene.add(ax);
+    }
+
+    syncExpansionsAndTheme(state) {
+        const ext = this.ext;
+        if (!ext || !state) return;
+        const f = state.facilities || {};
+        const sig = SITE_FACILITY_UPGRADES.map(e => f[e.id] ? 1 : 0).join('') + '|' + state.activeBranchId;
+        if (sig === ext.sig) return;
+        ext.sig = sig;
+
+        SITE_FACILITY_UPGRADES.forEach(e => {
+            ext.built[e.id] = Boolean(f[e.id]);
+            if (ext.groups[e.id]) ext.groups[e.id].visible = Boolean(f[e.id]);
+        });
+
+        const anyAnnexe = SITE_FACILITY_UPGRADES.some(e => e.annexe && f[e.id]);
+        if (ext.annexe) ext.annexe.visible = anyAnnexe;
+        ext.origTrees.forEach(t => {
+            if (t.x === 41) t.o.position.x = anyAnnexe ? 90 : 41;
+        });
+
+        if (ext.built.motStation && !ext.motRunning) {
+            ext.motRunning = true;
+            this.runJob(job => this.motQueueRoutine(job));
+        }
+        if (ext.built.valetParking && !ext.valetRunning) {
+            ext.valetRunning = true;
+            this.runJob(job => this.valetCollectionRoutine(job));
+        }
+
+        const kind = BRANCH_THEME_MAP[state.activeBranchId] || 'country';
+        if (ext.themeKind !== kind) {
+            this.applyRegionalTheme(kind);
+        }
+        this.updateDayNightLighting(state.hour || 9);
+    }
+
+    applyRegionalTheme(kind) {
+        const ext = this.ext;
+        const th = SCENERY_THEMES[kind];
+        if (!th) return;
+
+        ext.themeKind = kind;
+        if (ext.themeGroup) this.scene.remove(ext.themeGroup);
+        ext.extraTraffic.forEach(t => {
+            this.scene.remove(t.mesh);
+            const idx = this.roadTraffic.indexOf(t);
+            if (idx >= 0) this.roadTraffic.splice(idx, 1);
+        });
+        ext.extraTraffic = [];
+        ext.themeLights = [];
+
+        const b = ext.baseRefs;
+        if (b.ground) b.ground.material.color.set(th.ground);
+        if (b.road) b.road.material.color.set(th.road);
+        if (b.lot) {
+            b.lot.material.color.set(th.tex ? '#ffffff' : th.lot);
+            b.lot.material.map = th.tex ? this.makePatternTex(th.tex[0], th.tex[1], th.tex[2]) : null;
+            b.lot.material.needsUpdate = true;
+        }
+        this.scene.fog.density = th.fog * (ext.fogBoost || 1);
+        ext.origTrees.forEach(t => { t.o.visible = kind === 'country'; });
+
+        const g = new THREE.Group();
+        ext.themeGroup = g;
+        ext.seed = 11 + kind.length;
+
+        const oak = (x, z, s) => {
+            const t = new THREE.Group();
+            this.addCyl(t, 0.35 * s, 0.5 * s, 2.6 * s, '#5c4033', 0, 1.3 * s, 0, null, 8);
+            [['#2f7d32', 0, 3.6, 0, 2.4], ['#3f8f3a', 1.1, 4.3, 0.6, 1.7], ['#246b2c', -1.0, 4.1, -0.5, 1.6]].forEach(([c, cx, cy, cz, cr]) => {
+                const m = new THREE.Mesh(new THREE.DodecahedronGeometry(cr * s, 1), this.mat(c, { roughness: 0.85 }));
+                m.position.set(cx * s, cy * s, cz * s);
+                m.castShadow = true;
+                t.add(m);
+            });
+            t.position.set(x, 0, z);
+            g.add(t);
+        };
+        const pine = (x, z, s) => {
+            const t = new THREE.Group();
+            this.addCyl(t, 0.25 * s, 0.3 * s, 1.2 * s, '#4b3621', 0, 0.6 * s, 0, null, 6);
+            [0, 1, 2].forEach(i => this.addCone(t, (2.2 - i * 0.55) * s, 2.6 * s, '#14532d', 0, (2.0 + i * 1.4) * s, 0, 8));
+            t.position.set(x, 0, z);
+            g.add(t);
+        };
+        const palm = (x, z, s) => {
+            const t = new THREE.Group();
+            for (let i = 0; i < 4; i++) {
+                const seg = this.addCyl(t, 0.2 * s, 0.28 * s, 1.8 * s, '#a16207', i * 0.12 * s, (0.9 + i * 1.7) * s, 0, null, 6);
+                seg.rotation.z = -0.06 * i;
+            }
+            for (let i = 0; i < 7; i++) {
+                const leaf = this.addCone(t, 0.35 * s, 3.2 * s, '#15803d', 0, 7.1 * s, 0, 4);
+                leaf.scale.set(1, 1, 0.25);
+                leaf.rotation.set(0, i * 0.9, 1.25);
+                leaf.position.set(Math.cos(i * 0.9) * 1.3 * s + 0.4 * s, 6.9 * s, -Math.sin(i * 0.9) * 1.3 * s);
+            }
+            t.position.set(x, 0, z);
+            g.add(t);
+        };
+        const cypress = (x, z, s) => this.addCone(g, 0.9 * s, 7 * s, '#14532d', x, 3.5 * s, z, 8);
+        const blocks = (n, zMin, zMax, hMin, hMax, colors, tint) => {
+            const wt = this.makeWindowTex();
+            for (let i = 0; i < n; i++) {
+                const w = this.rnd(8, 14), h = this.rnd(hMin, hMax), d = this.rnd(8, 12);
+                const m = new THREE.Mesh(
+                    new THREE.BoxGeometry(w, h, d),
+                    new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.8, emissive: '#ffd58a', emissiveMap: wt, emissiveIntensity: tint || 0.5 })
+                );
+                m.position.set(-120 + i * (240 / n) + this.rnd(-4, 4), h / 2, this.rnd(zMin, zMax));
+                m.castShadow = true;
+                g.add(m);
+            }
+        };
+
+        if (kind === 'country') {
+            for (let i = 0; i < 18; i++) oak(this.rnd(-110, 110), this.rnd(-70, -32), this.rnd(1, 1.5));
+            for (let i = 0; i < 6; i++) oak(this.rnd(-85, -48), this.rnd(-25, 35), this.rnd(1, 1.4));
+            this.addBox(g, 78, 0.9, 1, '#14532d', 2, 0.45, -27);
+            [['#4d7c0f', -90], ['#65a30d', 20], ['#3f6212', 120]].forEach(([hc, hx]) => {
+                const hill = new THREE.Mesh(new THREE.SphereGeometry(45, 16, 8), this.mat(hc, { roughness: 1 }));
+                hill.scale.y = 0.28;
+                hill.position.set(hx, -2, -125);
+                g.add(hill);
+            });
+            const sg = this.makeSignLabel('A24', 1.4, 0.8, '#15803d');
+            sg.position.set(-33, 2.4, 26.8);
+            g.add(sg);
+            this.addCyl(g, 0.06, 0.06, 2.4, '#94a3b8', -33, 1.2, 26.7);
+        } else if (kind === 'urban') {
+            blocks(16, -85, -48, 10, 32, ['#7f4a3a', '#475569', '#64748b', '#9a5b45'], 0.55);
+            for (let i = 0; i < 5; i++) {
+                const w = this.rnd(8, 12), h = this.rnd(10, 20);
+                const m = new THREE.Mesh(
+                    new THREE.BoxGeometry(w, h, 10),
+                    new THREE.MeshStandardMaterial({ color: '#6b7280', emissive: '#ffd58a', emissiveMap: this.makeWindowTex(), emissiveIntensity: 0.5 })
+                );
+                m.position.set(-72 - i * 2, h / 2, -20 + i * 14);
+                g.add(m);
+            }
+            for (let x = -34; x <= 38; x += 12) {
+                this.addCyl(g, 0.08, 0.1, 6, '#9ca3af', x, 3, 26);
+                this.addBox(g, 0.8, 0.15, 0.3, '#fde68a', x, 6.1, 25.7, { emissive: '#fde68a', emissiveIntensity: 0.9 });
+            }
+            for (let i = 0; i < 8; i++) {
+                const lane = i % 2 === 0 ? 1 : -1;
+                const bus = i % 4 === 0;
+                const m = bus ? this.makeSimpleTrafficCar('#dc2626', 9) : this.makeSimpleTrafficCar(['#e5e7eb', '#111827', '#1d4ed8', '#f59e0b'][i % 4]);
+                m.position.set(-130 + i * 34, 0.06, lane === 1 ? 34.4 : 29.6);
+                m.rotation.y = lane === 1 ? Math.PI / 2 : -Math.PI / 2;
+                this.scene.add(m);
+                const t = { mesh: m, dir: lane, speed: 10 + Math.random() * 8 };
+                this.roadTraffic.push(t);
+                ext.extraTraffic.push(t);
+            }
+        } else if (kind === 'luxury') {
+            const gold = this.mat('#d4a017', { metalness: 0.9, roughness: 0.25 });
+            for (let x = -34; x <= 38; x += 4) {
+                const post = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.9, 10), gold);
+                post.position.set(x, 0.45, 25.7);
+                g.add(post);
+            }
+            for (let x = -30; x <= 36; x += 11) {
+                this.addBox(g, 1.2, 0.8, 1.2, '#e7e5e4', x, 0.4, 24.4);
+                const shrub = new THREE.Mesh(new THREE.SphereGeometry(0.7, 12, 12), this.mat('#166534'));
+                shrub.position.set(x, 1.5, 24.4);
+                g.add(shrub);
+            }
+            for (let x = -34; x <= 38; x += 18) {
+                this.addCyl(g, 0.08, 0.1, 5, '#0f172a', x, 2.5, 26.4);
+                this.addBox(g, 0.5, 0.5, 0.5, '#fde68a', x, 5.2, 26.4, { emissive: '#fbbf24', emissiveIntensity: 1 });
+            }
+            this.addBox(g, 19.8, 0.14, 0.12, '#d4a017', -19.5, 4.55, -9.9, { metalness: 0.9, roughness: 0.25 });
+            [-28.4, -10.6].forEach(bx => this.addBox(g, 0.2, 4.4, 0.2, '#d4a017', bx, 2.5, -9.9, { metalness: 0.9, roughness: 0.25 }));
+            blocks(14, -80, -52, 12, 22, ['#e7d9c0', '#d6c7a8', '#cdbb9a'], 0.35);
+            [[-19.5, 6, -8], [0, 6, 20]].forEach(([lx, ly, lz]) => {
+                const plLight = new THREE.PointLight('#ffb86b', 0.5, 42);
+                plLight.position.set(lx, ly, lz);
+                g.add(plLight);
+                ext.themeLights.push(plLight);
+            });
+        } else if (kind === 'highland') {
+            for (let i = 0; i < 8; i++) {
+                const r = this.rnd(28, 46), h = this.rnd(38, 62), x = -130 + i * 36 + this.rnd(-6, 6);
+                this.addCone(g, r, h, i % 2 ? '#64748b' : '#475569', x, h / 2 - 2, -135, 7);
+                this.addCone(g, r * 0.3, h * 0.3, '#f1f5f9', x, h * 0.86 - 2, -135, 7);
+            }
+            for (let i = 0; i < 26; i++) pine(this.rnd(-110, 110), this.rnd(-75, -30), this.rnd(0.9, 1.4));
+            for (let i = 0; i < 6; i++) pine(this.rnd(-80, -48), this.rnd(-25, 35), this.rnd(1, 1.3));
+            this.addBox(g, 78, 1, 0.6, '#7c8695', 2, 0.5, -27);
+            this.addCone(g, 20, 20, '#3f3f46', -78, 9, -95, 7);
+            this.addBox(g, 12, 6, 8, '#6b7280', -78, 22, -95);
+            this.addBox(g, 3, 10, 3, '#6b7280', -72, 24, -95);
+            this.addCone(g, 2.2, 3, '#374151', -72, 31, -95, 8);
+        } else if (kind === 'riviera') {
+            const sea = new THREE.Mesh(new THREE.PlaneGeometry(320, 110), new THREE.MeshStandardMaterial({ color: '#0891b2', roughness: 0.2, metalness: 0.15 }));
+            sea.rotation.x = -Math.PI / 2;
+            sea.position.set(0, 0.04, -118);
+            g.add(sea);
+            this.addBox(g, 320, 0.6, 3, '#e7e5e4', 0, 0.3, -62);
+            for (let i = 0; i < 7; i++) {
+                const yacht = new THREE.Group();
+                this.addBox(yacht, 3.2, 1, '#f8fafc', 0, 0.7, 0);
+                this.addBox(yacht, 2.4, 0.8, '#e2e8f0', 0, 1.5, -1);
+                this.addCyl(yacht, 0.06, 0.06, 6, '#cbd5e1', 0, 4, 1);
+                yacht.position.set(-100 + i * 32 + this.rnd(-6, 6), 0, this.rnd(-95, -72));
+                yacht.rotation.y = Math.PI / 2;
+                g.add(yacht);
+            }
+            [['#a8a29e', -70], ['#84a35c', 30], ['#9ca38f', 120]].forEach(([hc, hx]) => {
+                const hill = new THREE.Mesh(new THREE.SphereGeometry(55, 16, 8), this.mat(hc, { roughness: 1 }));
+                hill.scale.y = 0.45;
+                hill.position.set(hx, -4, -165);
+                g.add(hill);
+            });
+            for (let i = 0; i < 14; i++) {
+                const villa = new THREE.Group();
+                this.addBox(villa, 6, 4, 5, '#fef3c7', 0, 2, 0);
+                this.addCone(villa, 4.6, 2, '#c2410c', 0, 5, 0, 4).rotation.y = Math.PI / 4;
+                villa.position.set(-100 + i * 16 + this.rnd(-3, 3), this.rnd(6, 14), this.rnd(-140, -118));
+                g.add(villa);
+            }
+            [[-40, -18], [-40, 6], [-40, 24], [42, -26], [-12, -28], [88, -25], [88, 26]].forEach(([px, pz]) => palm(px, pz, 1));
+            for (let i = 0; i < 10; i++) cypress(this.rnd(-80, 100), this.rnd(-60, -32), this.rnd(1, 1.4));
+        }
+
+        this.scene.add(g);
+    }
+
+    setWeather(w) {
+        const ext = this.ext;
+        if (!ext || ext.wxName === w.name) return;
+        ext.wxName = w.name;
+
+        if (!ext.rain) {
+            const n = 500;
+            const pos = new Float32Array(n * 6);
+            for (let i = 0; i < n; i++) {
+                const x = -45 + Math.random() * 110;
+                const y = Math.random() * 30;
+                const z = -35 + Math.random() * 75;
+                pos.set([x, y, z, x - 0.15, y - 1.1, z], i * 6);
+            }
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            ext.rain = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: '#9ec5ff', transparent: true, opacity: 0.5 }));
+            ext.rain.frustumCulled = false;
+            this.scene.add(ext.rain);
+        }
+
+        ext.rain.visible = Boolean(w.rain);
+        ext.fogBoost = w.rain ? 1.35 : w.grey ? 1.12 : 1.0;
+        if (this.scene.fog && ext.themeKind) {
+            const baseFog = SCENERY_THEMES[ext.themeKind]?.fog || 0.005;
+            this.scene.fog.density = baseFog * ext.fogBoost;
+        }
+    }
+
+    runJob(genFn, done = null) {
+        const job = { dt: 0, done };
+        job.gen = genFn(job);
+        this.ext.jobs.push(job);
+    }
+
+    *walkToGen(job, obj, x, z, speed) {
+        while (this.moveEntityToward(obj, x, z, speed * job.dt, true) > 0.05) yield;
+    }
+
+    *walkPtsGen(job, obj, pts, speed) {
+        for (const [px, pz] of pts) yield* this.walkToGen(job, obj, px, pz, speed);
+    }
+
+    *driveToGen(job, car, x, z, speed) {
+        while (this.moveEntityToward(car, x, z, speed * job.dt, true) > 0.05) yield;
+    }
+
+    *drivePtsGen(job, car, pts, speed) {
+        for (const [px, pz] of pts) yield* this.driveToGen(job, car, px, pz, speed);
+    }
+
+    *waitGen(job, sec) {
+        let t = sec;
+        while (t > 0) { t -= job.dt; yield; }
+    }
+
+    *moveGroupGen(job, moves, speed) {
+        let busy = true;
+        while (busy) {
+            busy = false;
+            for (const m of moves) {
+                if (this.moveEntityToward(m.o, m.x, m.z, speed * job.dt, true) > 0.05) busy = true;
+            }
+            yield;
+        }
+    }
+
+    *motQueueRoutine(job) {
+        const ext = this.ext;
+        const Q = [16, 11.5, 7];
+        const cols = ['#e5e7eb', '#1d4ed8', '#b91c1c', '#111827', '#f59e0b'];
+        let cars = Q.map((z, i) => {
+            const c = this.makeSimpleTrafficCar(cols[i]);
+            c.position.set(78, 0.25, z);
+            c.rotation.y = Math.PI;
+            this.scene.add(c);
+            return c;
+        });
+
+        while (true) {
+            yield* this.waitGen(job, 8);
+            cars.forEach(c => { c.visible = Boolean(ext.built.motStation); });
+            const front = cars.shift();
+            const nc = this.makeSimpleTrafficCar(cols[Math.floor(this.rnd(0, 5))]);
+            nc.position.set(78, 0.25, 33);
+            nc.visible = Boolean(ext.built.motStation);
+            this.scene.add(nc);
+            yield* this.drivePtsGen(job, nc, [[78, 29.6]], 8);
+            const moves = [
+                { o: front, x: 78, z: -6.4 },
+                { o: cars[0], x: 78, z: Q[0] },
+                { o: cars[1], x: 78, z: Q[1] },
+                { o: nc, x: 78, z: Q[2] }
+            ];
+            yield* this.moveGroupGen(job, moves, 4);
+            cars.forEach(c => { c.rotation.y = Math.PI; });
+            nc.rotation.y = Math.PI;
+            this.scene.remove(front);
+            cars.push(nc);
+        }
+    }
+
+    *valetCollectionRoutine(job) {
+        while (true) {
+            yield* this.waitGen(job, this.rnd(10, 18));
+            if (!this.ext.built.valetParking) continue;
+            yield* this.valetSingleCycle(job);
+        }
+    }
+
+    *valetSingleCycle(job) {
+        const ext = this.ext;
+        const bi = Math.floor(this.rnd(0, 6));
+        const bx = 44.5 + bi * 3.6;
+        const bz = 5;
+        const car = this.makeSimpleTrafficCar(['#0ea5e9', '#e11d48', '#84cc16', '#a78bfa', '#f97316'][bi % 5]);
+        car.position.set(140, 0.25, 29.6);
+        this.scene.add(car);
+
+        yield* this.drivePtsGen(job, car, [[42, 29.6], [42, 24], [42, 9], [bx, 9], [bx, bz]], 8);
+        car.rotation.y = Math.PI;
+
+        const drv = this.makePersonMesh('#fb7185');
+        drv.position.set(bx + 1.8, 0.25, bz);
+        this.scene.add(drv);
+        yield* this.walkPtsGen(job, drv, [[bx + 1.8, 9], [53.5, 9], [53.5, 0.2]], 2.4);
+        drv.visible = false;
+
+        let mech = null;
+        for (let t = 0; t < 40 && !mech; t += 1) {
+            mech = this.staffAgents.find(a => a.role === 'mechanic' && !a.busy);
+            if (!mech) yield* this.waitGen(job, 1);
+        }
+
+        if (mech) {
+            mech.busy = true;
+            yield* this.walkPtsGen(job, mech.mesh, [[35.5, -10.8], [39.5, -6.5], [bx - 2.2, 2], [bx - 2.2, bz]], 5);
+            mech.mesh.visible = false;
+            const toGarage = [[bx, 9], [41.5, 9], [41.5, 24.9], [16.5, 24.9], [16.5, -8.5], [3.5, -8.5]];
+            yield* this.drivePtsGen(job, car, toGarage, 8);
+            yield* this.waitGen(job, 2.5);
+            yield* this.drivePtsGen(job, car, toGarage.slice(0, -1).reverse().concat([[bx, 9], [bx, bz]]), 8);
+            car.rotation.y = Math.PI;
+            mech.mesh.position.set(bx - 2.2, 0.25, bz);
+            mech.mesh.visible = true;
+            yield* this.walkPtsGen(job, mech.mesh, [[bx - 2.2, 2], [39.5, -6.5], [35.5, -10.8], [mech.homeX, mech.homeZ]], 5);
+            mech.busy = false;
+        } else {
+            yield* this.waitGen(job, 3);
+        }
+
+        drv.position.set(53.5, 0.25, 0.2);
+        drv.visible = true;
+        yield* this.walkPtsGen(job, drv, [[53.5, 9], [bx + 1.8, 9], [bx + 1.8, bz]], 2.6);
+        drv.visible = false;
+        yield* this.drivePtsGen(job, car, [[bx, 9], [42, 9], [42, 29.6], [42, 34.4], [150, 34.4]], 8);
+        this.scene.remove(car);
+        this.scene.remove(drv);
+    }
+
+    *handoverCeremonyRoutine(job, ctx, spot) {
+        const { mesh: car, slot, npc, sales, info } = ctx;
+        const ext = this.ext;
+        const stand = [[22, -10], [19, -9.5], [19, slot.laneZ], [slot.laneX, slot.laneZ], [slot.x - 2.1, slot.z]];
+        yield* this.walkPtsGen(job, sales.mesh, stand, 5.5);
+        sales.mesh.visible = false;
+
+        yield* this.drivePtsGen(job, car, [[slot.laneX, slot.laneZ], [16.5, slot.laneZ], [19.5, spot.z + 1], [spot.x, spot.z]], 8);
+        car.rotation.y = 0.5;
+
+        const rib = new THREE.Group();
+        this.addBox(rib, 0.35, 0.08, 2.4, '#dc2626', 0, 1.55, 0);
+        this.addBox(rib, 1.5, 0.08, 0.35, '#dc2626', 0, 1.55, 0.2);
+        [-0.4, 0.4].forEach(bx => {
+            const bow = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 10), this.mat('#dc2626'));
+            bow.position.set(bx, 1.7, 0.2);
+            rib.add(bow);
+        });
+        car.add(rib);
+
+        sales.mesh.position.set(spot.x - 2.4, 0.25, spot.z + 0.4);
+        sales.mesh.visible = true;
+        let a = 1, b = 1;
+        while (a > 0.05 || b > 0.05) {
+            a = this.moveEntityToward(sales.mesh, spot.x - 0.9, spot.z + 3.2, 3 * job.dt, true);
+            b = this.moveEntityToward(npc.mesh, spot.x + 0.9, spot.z + 3.2, 3 * job.dt, true);
+            yield;
+        }
+        sales.mesh.rotation.y = Math.PI * 0.5;
+        npc.mesh.rotation.y = -Math.PI * 0.5;
+        yield* this.waitGen(job, 0.6);
+
+        const key = new THREE.Group();
+        const kr = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 8, 14), this.mat('#fbbf24', { metalness: 0.9, roughness: 0.2 }));
+        key.add(kr);
+        this.addBox(key, 0.07, 0.07, 0.4, '#fbbf24', 0, 0, 0.26, { metalness: 0.9 });
+        this.scene.add(key);
+
+        const p0 = { x: sales.mesh.position.x + 0.2, z: sales.mesh.position.z };
+        const p1 = { x: npc.mesh.position.x - 0.2, z: npc.mesh.position.z };
+        for (let t = 0; t < 1.2; t += job.dt) {
+            const k = t / 1.2;
+            key.position.set(p0.x + (p1.x - p0.x) * k, 1.1 + Math.sin(k * Math.PI) * 0.6, p0.z + (p1.z - p0.z) * k);
+            key.rotation.y += job.dt * 8;
+            yield;
+        }
+        this.scene.remove(key);
+
+        for (let i = 0; i < 46; i++) {
+            const m = new THREE.Mesh(
+                new THREE.BoxGeometry(0.14, 0.14, 0.03),
+                new THREE.MeshBasicMaterial({ color: ['#f43f5e', '#facc15', '#38bdf8', '#22c55e', '#a855f7'][i % 5] })
+            );
+            m.position.set(spot.x, 2.6, spot.z + 3.2);
+            this.scene.add(m);
+            ext.particles.push({ m, vx: this.rnd(-3, 3), vy: this.rnd(3, 7), vz: this.rnd(-3, 3), life: this.rnd(1.6, 2.8) });
+        }
+
+        const lt = new THREE.PointLight('#ffffff', 7, 30);
+        lt.position.set(spot.x, 6, spot.z + 8);
+        this.scene.add(lt);
+        const url = this.captureSnapshot(spot.x, spot.z + 2.5);
+        if (window.ui) ui.showHandoverPolaroid(url, info);
+        yield* this.waitGen(job, 0.25);
+        this.scene.remove(lt);
+        yield* this.waitGen(job, 3.2);
+
+        car.remove(rib);
+        yield* this.walkToGen(job, npc.mesh, spot.x + 1.5, spot.z, 3);
+        npc.mesh.visible = false;
+
+        const ex = [[spot.x, spot.z], [36, 12], [37, 24.5], [37, 29.6], [37, 34.4], [150, 34.4]];
+        const wk = this.drivePtsGen(job, car, ex, 8);
+        const back = [[spot.x - 2.4, spot.z + 3], [22, 3], [19, -9.5], [22, -10]];
+        yield* this.walkPtsGen(job, sales.mesh, [[spot.x - 2.4, spot.z + 3]], 3);
+
+        let driving = true, s = 0;
+        while (driving) {
+            driving = !wk.next().done;
+            if (s < back.length && this.moveEntityToward(sales.mesh, back[s][0], back[s][1], 5 * job.dt, true) <= 0.05) s++;
+            yield;
+        }
+        while (s < back.length) {
+            yield* this.walkToGen(job, sales.mesh, back[s][0], back[s][1], 5);
+            s++;
+        }
+        yield* this.walkToGen(job, sales.mesh, sales.homeX, sales.homeZ, 4.5);
+        this.scene.remove(car);
+        this.scene.remove(npc.mesh);
+    }
+
+    captureSnapshot(cx, cz) {
+        try {
+            const cam = this.camera;
+            const prevPos = cam.position.clone();
+            const prevQuat = cam.quaternion.clone();
+            cam.position.set(cx + 6, 3.6, cz + 12);
+            cam.lookAt(cx, 1.4, cz - 2);
+            cam.updateMatrixWorld();
+            this.renderer.render(this.scene, cam);
+            const url = this.renderer.domElement.toDataURL('image/jpeg', 0.82);
+            cam.position.copy(prevPos);
+            cam.quaternion.copy(prevQuat);
+            cam.updateMatrixWorld();
+            return url;
+        } catch (e) {
+            return null;
+        }
     }
 
     createVehicleMesh(vehicle) {
@@ -1542,26 +2401,26 @@ class Dealership3DWorld {
         desired.forEach((cfg, idx) => {
             if (!this.staffAgents[idx]) {
                 const mesh = this.createStaffPersonMesh(cfg.role);
-                mesh.position.set(cfg.homeX, 0.25, cfg.homeZ);
+                const sx = STAFF_LOUNGE_BOUNDS.x0 + ((idx * 2.7) % (STAFF_LOUNGE_BOUNDS.x1 - STAFF_LOUNGE_BOUNDS.x0));
+                const sz = STAFF_LOUNGE_BOUNDS.z0 + ((idx * 1.9) % (STAFF_LOUNGE_BOUNDS.z1 - STAFF_LOUNGE_BOUNDS.z0));
+                mesh.position.set(sx, 0.25, sz);
                 this.scene.add(mesh);
                 this.staffAgents.push({
                     ...cfg,
+                    homeX: sx,
+                    homeZ: sz,
                     mesh,
                     busy: false,
                     patrolTimer: Math.random() * 5,
-                    targetX: cfg.homeX,
-                    targetZ: cfg.homeZ,
+                    wanderTimer: 1 + Math.random() * 3,
+                    targetX: sx,
+                    targetZ: sz,
                     phase: Math.random() * Math.PI * 2
                 });
             }
         });
     }
 
-    /**
-     * Builds collision-free driving waypoints for a vehicle in slot `slot`:
-     * Pulls straight out of the bay into the wide driving lane, travels along
-     * the perimeter / driving lanes around parked cars, and reverses/aligns back.
-     */
     buildSafeRouteWaypoints(slot, mode) {
         const bayHome = { x: slot.x, z: slot.z, rotY: slot.rotY };
         const laneEntry = { x: slot.laneX, z: slot.laneZ, rotY: 0 };
@@ -1577,7 +2436,6 @@ class Dealership3DWorld {
             };
         }
 
-        // Test drive route: pull out to lane, go down east aisle to A-road, cruise A-road, return via east aisle
         const roadExit = { x: 16.5, z: 22.2, rotY: Math.PI / 2 };
         const roadStart = { x: -24.0, z: 29.4, rotY: Math.PI / 2 };
         const roadEnd = { x: 22.0, z: 29.4, rotY: Math.PI / 2 };
@@ -1743,15 +2601,14 @@ class Dealership3DWorld {
             }
         }
 
-        // Keep idle staff patrol inside safe walkways/lanes (never clipping parked cars)
+        // Idle staff patrol inside the dedicated Staff Lounge area
         this.staffAgents.forEach(agent => {
             if (agent.busy) return;
-            agent.patrolTimer -= dt;
-            if (agent.patrolTimer <= 0) {
-                agent.patrolTimer = 4 + Math.random() * 5;
-                const safeLanesZ = [14.2, 6.2, -1.8, -9.5];
-                agent.targetX = -26 + Math.random() * 38;
-                agent.targetZ = safeLanesZ[Math.floor(Math.random() * safeLanesZ.length)];
+            agent.wanderTimer = (agent.wanderTimer ?? 0) - dt;
+            if (agent.wanderTimer <= 0) {
+                agent.wanderTimer = 3 + Math.random() * 5;
+                agent.targetX = STAFF_LOUNGE_BOUNDS.x0 + Math.random() * (STAFF_LOUNGE_BOUNDS.x1 - STAFF_LOUNGE_BOUNDS.x0);
+                agent.targetZ = STAFF_LOUNGE_BOUNDS.z0 + Math.random() * (STAFF_LOUNGE_BOUNDS.z1 - STAFF_LOUNGE_BOUNDS.z0);
             }
             const dist = this.moveEntityToward(agent.mesh, agent.targetX, agent.targetZ, 2.2 * dt);
             if (dist > 0.2) {
@@ -1760,6 +2617,68 @@ class Dealership3DWorld {
                 agent.mesh.position.y = 0.25;
             }
         });
+
+        // Customers walk to their assigned spot in the Customer Plaza
+        this.npcHumans.forEach(npc => {
+            if (!npc.plazaSlot) return;
+            const d = this.moveEntityToward(npc.mesh, npc.plazaSlot[0], npc.plazaSlot[1], 2.0 * dt);
+            if (d <= 0.1) {
+                npc.mesh.rotation.y += (Math.PI - npc.mesh.rotation.y) * Math.min(1, dt * 4);
+            }
+        });
+
+        // Step active script jobs, spinners, beacons, confetti & rain
+        const ext = this.ext;
+        for (let i = ext.jobs.length - 1; i >= 0; i--) {
+            const j = ext.jobs[i];
+            j.dt = dt;
+            let finished = false;
+            try {
+                finished = j.gen.next().done;
+            } catch (err) {
+                console.warn('3D job error:', err);
+                finished = true;
+            }
+            if (finished) {
+                if (j.done) {
+                    try { j.done(); } catch (err) { }
+                }
+                ext.jobs.splice(i, 1);
+            }
+        }
+
+        ext.spin.forEach(m => { m.rotation.y += dt * 3.2; });
+        ext.pulse.forEach(m => { m.material.emissiveIntensity = 0.4 + Math.abs(Math.sin(elapsed * 4)) * 1.2; });
+
+        for (let i = ext.particles.length - 1; i >= 0; i--) {
+            const p = ext.particles[i];
+            p.life -= dt;
+            p.vy -= 9 * dt;
+            p.m.position.x += p.vx * dt;
+            p.m.position.y = Math.max(0.3, p.m.position.y + p.vy * dt);
+            p.m.position.z += p.vz * dt;
+            p.m.rotation.x += dt * 6;
+            p.m.rotation.z += dt * 4;
+            if (p.life <= 0) {
+                this.scene.remove(p.m);
+                ext.particles.splice(i, 1);
+            }
+        }
+
+        if (ext.rain && ext.rain.visible) {
+            const posAttr = ext.rain.geometry.attributes.position;
+            const arr = posAttr.array;
+            for (let i = 0; i < arr.length; i += 6) {
+                const drop = 34 * dt;
+                arr[i + 1] -= drop;
+                arr[i + 4] -= drop;
+                if (arr[i + 4] < 0) {
+                    arr[i + 1] += 31;
+                    arr[i + 4] += 31;
+                }
+            }
+            posAttr.needsUpdate = true;
+        }
     }
 
     moveEntityToward(obj, tx, tz, stepDist, rotateFacing = true) {
@@ -1801,25 +2720,11 @@ class Dealership3DWorld {
     }
 
     syncNPCVisitors(visitors) {
+        const shirtColors = ['#38bdf8', '#f43f5e', '#a855f7', '#10b981', '#f59e0b'];
         while (this.npcHumans.length < visitors.length) {
-            const npcGroup = new THREE.Group();
-            const shirtColors = ['#38bdf8', '#f43f5e', '#a855f7', '#10b981', '#f59e0b'];
-            const torso = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.24, 0.22, 0.95, 10),
-                new THREE.MeshStandardMaterial({ color: shirtColors[this.npcHumans.length % shirtColors.length] })
-            );
-            torso.position.y = 0.85;
-            torso.castShadow = true;
-            npcGroup.add(torso);
-
-            const head = new THREE.Mesh(
-                new THREE.SphereGeometry(0.2, 12, 12),
-                new THREE.MeshStandardMaterial({ color: '#fed7aa' })
-            );
-            head.position.y = 1.52;
-            npcGroup.add(head);
-
-            npcGroup.position.set(-14 + Math.random() * 16, 0.25, 21);
+            const npcGroup = this.createStaffPersonMesh('visitor');
+            npcGroup.children[1].material.color.set(shirtColors[this.npcHumans.length % shirtColors.length]);
+            npcGroup.position.set(14 + Math.random() * 22, 0.25, 27.6);
             this.scene.add(npcGroup);
             this.npcHumans.push({ mesh: npcGroup, phase: Math.random() * Math.PI * 2 });
         }
@@ -1832,38 +2737,48 @@ class Dealership3DWorld {
         visitors.forEach((vis, idx) => {
             const npc = this.npcHumans[idx];
             if (!npc) return;
-            const targetMesh = this.vehicleMeshes.get(vis.targetVehUid);
-            if (targetMesh) {
-                const destX = targetMesh.position.x + 2.2;
-                const destZ = targetMesh.position.z + 0.5;
-                npc.mesh.position.x += (destX - npc.mesh.position.x) * 0.03;
-                npc.mesh.position.z += (destZ - npc.mesh.position.z) * 0.03;
-                npc.mesh.lookAt(targetMesh.position.x, 0.8, targetMesh.position.z);
-            }
+            npc.visitorId = vis.id;
+            npc.plazaSlot = PLAZA_QUEUE_SPOTS[idx % PLAZA_QUEUE_SPOTS.length];
         });
     }
 
     updateDayNightLighting(hourFloat) {
         const isEvening = hourFloat >= 17.5 || hourFloat < 7.0;
+        const ext = this.ext;
+        const th = ext && ext.themeKind ? SCENERY_THEMES[ext.themeKind] : null;
+
         if (isEvening) {
             this.scene.background.set('#060913');
             this.scene.fog.color.set('#060913');
+            this.sunLight.color.set('#fffbeb');
             this.sunLight.intensity = 0.28;
             this.ambientLight.intensity = 0.42;
-            this.showroomLights.forEach(l => l.intensity = 1.8);
+            this.showroomLights.forEach(l => { l.intensity = 1.8; });
         } else {
-            this.scene.background.set('#0f172a');
-            this.scene.fog.color.set('#0f172a');
-            this.sunLight.intensity = 1.25;
+            this.scene.background.set(th ? th.bg : '#0f172a');
+            this.scene.fog.color.set(th ? th.bg : '#0f172a');
+            this.sunLight.color.set(th ? th.sun : '#fffbeb');
+            this.sunLight.intensity = th ? th.sunI : 1.25;
             this.ambientLight.intensity = 0.82;
-            this.showroomLights.forEach(l => l.intensity = 0.95);
+            this.showroomLights.forEach(l => { l.intensity = 0.95; });
+        }
+
+        if (ext) {
+            ext.floodMats.forEach(m => { m.emissiveIntensity = isEvening ? 2.2 : 0.2; });
+            ext.floodLights.forEach(l => { l.intensity = isEvening ? 1.3 : 0; });
+            ext.themeLights.forEach(l => { l.intensity = isEvening ? 1.1 : 0.45; });
         }
     }
 
     updateCameraTransform() {
-        const x = this.camTarget.x + this.camDistance * Math.sin(this.camPhi) * Math.sin(this.camTheta);
-        const y = this.camTarget.y + this.camDistance * Math.cos(this.camPhi);
-        const z = this.camTarget.z + this.camDistance * Math.sin(this.camPhi) * Math.cos(this.camTheta);
+        const baseDist = this.camDistance;
+        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        const portraitScale = aspect < 0.8 ? Math.min(2.2, 0.79 / aspect) : 1.0;
+        const dist = baseDist * portraitScale;
+
+        const x = this.camTarget.x + dist * Math.sin(this.camPhi) * Math.sin(this.camTheta);
+        const y = this.camTarget.y + dist * Math.cos(this.camPhi);
+        const z = this.camTarget.z + dist * Math.sin(this.camPhi) * Math.cos(this.camTheta);
         this.camera.position.set(x, y, z);
         this.camera.lookAt(this.camTarget);
     }
@@ -2004,6 +2919,7 @@ class Dealership3DWorld {
             this.camera.aspect = window.innerWidth / window.innerHeight;
             this.camera.updateProjectionMatrix();
             this.renderer.setSize(window.innerWidth, window.innerHeight);
+            this.updateCameraTransform();
         });
     }
 
@@ -2098,7 +3014,16 @@ class CarEmpireGame {
                 vipLounge: false,
                 photoTurntable: false,
                 evSuperchargers: false,
-                heritageSkybridge: false
+                heritageSkybridge: false,
+                motStation: false,
+                valetParking: false,
+                carWash: false,
+                bodyshop: false,
+                tyreBay: false,
+                cafe: false,
+                landscaping: false,
+                floodlights: false,
+                _siteBays: {}
             },
             maxForecourtBays: 6,
             inventory: [],
@@ -2319,7 +3244,7 @@ class CarEmpireGame {
     }
 
     deleteSaveSlot(saveId) {
-        let saves = this.getAllSaves().filter(s => s.saveId !== saveId);
+        const saves = this.getAllSaves().filter(s => s.saveId !== saveId);
         localStorage.setItem(this.getStorageKeyForAccount(), JSON.stringify(saves));
         ui.renderSavedCareersList();
         ui.showToast('Saved career deleted.', 'amber');
@@ -2671,7 +3596,7 @@ class CarEmpireGame {
         if (!w || w.inspected) return;
         w.inspected = true;
         w.vehicle.inspected = true;
-        w.vehicle.faults.forEach(f => f.discovered = true);
+        w.vehicle.faults.forEach(f => { f.discovered = true; });
         ui.showToast(w.vehicle.faults.length > 0 ? `Appraisal spotted ${w.vehicle.faults.length} hidden fault(s)!` : 'Walk-in vehicle passed appraisal with zero faults!', 'sky');
         ui.renderCurrentTab();
     }
@@ -2783,7 +3708,7 @@ class CarEmpireGame {
 
         if (this.state.research.autoInspect || this.state.research.autoWorkshopPrep || this.state.staff.inspector.count > 0) {
             car.inspected = true;
-            car.faults.forEach(f => f.discovered = true);
+            car.faults.forEach(f => { f.discovered = true; });
         }
 
         this.state.inventory.push(car);
@@ -2869,7 +3794,7 @@ class CarEmpireGame {
             car.status = this.state.inventory.filter(c => c.status === 'forecourt').length < this.state.maxForecourtBays ? 'forecourt' : 'workshop';
             if (this.state.research.autoInspect || this.state.staff.inspector.count > 0) {
                 car.inspected = true;
-                car.faults.forEach(f => f.discovered = true);
+                car.faults.forEach(f => { f.discovered = true; });
             }
 
             this.state.inventory.push(car);
@@ -2907,7 +3832,7 @@ class CarEmpireGame {
                 this.state.cash -= 95;
                 car.inspected = true;
                 car.prepSpent += 95;
-                car.faults.forEach(f => f.discovered = true);
+                car.faults.forEach(f => { f.discovered = true; });
                 this.recordLedger(`Auto-Prep Inspection: ${car.plate}`, -95, 'debit');
                 jobsDone++;
                 if (!animatedUid && car.status === 'forecourt') animatedUid = car.uid;
@@ -3051,7 +3976,7 @@ class CarEmpireGame {
         this.state.cash -= cost;
         car.inspected = true;
         car.prepSpent += cost;
-        car.faults.forEach(f => f.discovered = true);
+        car.faults.forEach(f => { f.discovered = true; });
         this.recordLedger(`120-Pt Inspection: ${car.plate}`, -cost, 'debit');
         world3d.triggerMechanicWorkshopRun(uid);
         ui.updateAllHUD();
@@ -3490,7 +4415,7 @@ class CarEmpireGame {
         this.state.visitors.push(visitor);
         world3d.syncNPCVisitors(this.state.visitors);
         ui.updateCustomerAlertBar();
-        ui.setLiveTicker(`${visitor.name} (${visitor.persona}) is inspecting the ${targetCar.make} ${targetCar.model} (${targetCar.plate})!`);
+        ui.setLiveTicker(`${visitor.name} (${visitor.persona}) is waiting at the Customer Plaza for the ${targetCar.make} ${targetCar.model} (${targetCar.plate})!`);
         if (this.state.activeTab === 'sales') ui.renderCurrentTab();
     }
 
@@ -3570,6 +4495,31 @@ class CarEmpireGame {
         const totalCostBasis = car.purchasePrice + car.prepSpent;
         const netProfit = (vis.offerPrice + financeCommission) - totalCostBasis;
 
+        // Capture 3D handover context before removing car/visitor from active lists
+        let handoverCtx = null;
+        try {
+            const ext = world3d.ext;
+            const mesh = world3d.vehicleMeshes.get(car.uid);
+            const slot = world3d.forecourtSlots.find(s => s.occupiedBy === car.uid);
+            const sales = world3d.staffAgents.find(a => a.role === 'sales' && !a.busy);
+            const npcObj = world3d.npcHumans.find(n => n.visitorId === visitorId);
+            if (mesh && slot && sales && npcObj && ext.handovers < 2 && !world3d.activeChoreography.some(c => c.vehicleUid === car.uid)) {
+                handoverCtx = {
+                    uid: car.uid,
+                    mesh,
+                    slot,
+                    sales,
+                    npc: npcObj,
+                    info: { owner: vis.name, car: `${car.year} ${car.make} ${car.model}`, plate: car.plate }
+                };
+                world3d.vehicleMeshes.delete(car.uid);
+                const nIdx = world3d.npcHumans.indexOf(npcObj);
+                if (nIdx >= 0) world3d.npcHumans.splice(nIdx, 1);
+            }
+        } catch (err) {
+            handoverCtx = null;
+        }
+
         this.state.cash += netCashReceived;
         this.state.inventory.splice(carIdx, 1);
         this.state.visitors.splice(vIdx, 1);
@@ -3604,6 +4554,25 @@ class CarEmpireGame {
 
         world3d.syncForecourtVehicles(this.state.inventory);
         world3d.syncNPCVisitors(this.state.visitors);
+
+        if (handoverCtx) {
+            const ext = world3d.ext;
+            const spot = HANDOVER_PODIUM_SPOTS[ext.handoverIdx++ % HANDOVER_PODIUM_SPOTS.length];
+            handoverCtx.sales.busy = true;
+            ext.handovers++;
+            handoverCtx.mesh.position.set(handoverCtx.slot.x, 0.25, handoverCtx.slot.z);
+            handoverCtx.mesh.rotation.y = handoverCtx.slot.rotY;
+            world3d.scene.add(handoverCtx.mesh);
+            world3d.runJob(
+                job => world3d.handoverCeremonyRoutine(job, handoverCtx, spot),
+                () => {
+                    ext.handovers--;
+                    handoverCtx.sales.busy = false;
+                    handoverCtx.sales.mesh.visible = true;
+                }
+            );
+        }
+
         ui.updateCustomerAlertBar();
         ui.updateAllHUD();
         ui.setLiveTicker(`HANDOVER COMPLETE: Salesperson handed keys to ${vis.name} (+£${netProfit.toLocaleString()} profit)!`);
@@ -3619,11 +4588,13 @@ class CarEmpireGame {
         }
         this.state.cash -= fac.cost;
         this.state.facilities[facilityId] = true;
-        if (facilityId === 'vipLounge') {
-            this.state.reputation = Math.min(5.0, +(this.state.reputation + 0.25).toFixed(2));
+        const repGain = fac.rep || 0;
+        if (repGain > 0) {
+            this.state.reputation = Math.min(5.0, +(this.state.reputation + repGain).toFixed(2));
         }
         this.recordLedger(`Site Facility Upgrade: ${fac.title}`, -fac.cost, 'debit');
         world3d.syncFacilityVisuals(this.state.facilities);
+        world3d.syncExpansionsAndTheme(this.state);
         ui.updateAllHUD();
         ui.showToast(`Constructed ${fac.title}!`, 'emerald');
         ui.renderCurrentTab();
@@ -3665,13 +4636,29 @@ class CarEmpireGame {
         }
         this.state.cash -= cost;
         this.state.maxForecourtBays = Math.min(branch.maxSlots, this.state.maxForecourtBays + 2);
+        this.state.facilities._siteBays = this.state.facilities._siteBays || {};
+        this.state.facilities._siteBays[branch.id] = this.state.maxForecourtBays;
         this.recordLedger(`Forecourt Extension (+2 Display Bays)`, -cost, 'debit');
         ui.updateAllHUD();
         ui.showToast(`Forecourt expanded to ${this.state.maxForecourtBays} display bays!`, 'emerald');
         ui.renderCurrentTab();
     }
 
+    applyPerSiteBays(branchId) {
+        const branch = this.state.branches.find(b => b.id === branchId);
+        if (!branch) return;
+        this.state.facilities._siteBays = this.state.facilities._siteBays || {};
+        const used = this.state.inventory.filter(c => c.status === 'forecourt').length;
+        const saved = this.state.facilities._siteBays[branchId];
+        this.state.maxForecourtBays = Math.min(branch.maxSlots, saved !== undefined ? saved : Math.max(8, used));
+        this.state.facilities._siteBays[branchId] = this.state.maxForecourtBays;
+    }
+
     unlockBranch(branchId) {
+        const prevId = this.state.activeBranchId;
+        this.state.facilities._siteBays = this.state.facilities._siteBays || {};
+        this.state.facilities._siteBays[prevId] = this.state.maxForecourtBays;
+
         const branch = this.state.branches.find(b => b.id === branchId);
         if (!branch || branch.unlocked) return;
         if (this.state.cash < branch.unlockCost) {
@@ -3681,18 +4668,24 @@ class CarEmpireGame {
         this.state.cash -= branch.unlockCost;
         branch.unlocked = true;
         this.state.activeBranchId = branch.id;
-        this.state.maxForecourtBays = Math.min(24, branch.maxSlots);
+        this.applyPerSiteBays(branch.id);
         this.recordLedger(`Acquired New Regional Office: ${branch.name}`, -branch.unlockCost, 'debit');
+        world3d.syncExpansionsAndTheme(this.state);
         ui.updateAllHUD();
         ui.showToast(`Grand Opening! ${branch.name} is now your flagship hub (${this.state.maxForecourtBays} Bays)!`, 'emerald');
         ui.renderCurrentTab();
     }
 
     switchBranch(branchId) {
+        const prevId = this.state.activeBranchId;
+        this.state.facilities._siteBays = this.state.facilities._siteBays || {};
+        this.state.facilities._siteBays[prevId] = this.state.maxForecourtBays;
+
         const branch = this.state.branches.find(b => b.id === branchId && b.unlocked);
         if (!branch) return;
         this.state.activeBranchId = branch.id;
-        this.state.maxForecourtBays = Math.min(24, branch.maxSlots);
+        this.applyPerSiteBays(branch.id);
+        world3d.syncExpansionsAndTheme(this.state);
         ui.updateAllHUD();
         ui.showToast(`Relocated HQ operations to ${branch.name}.`, 'sky');
         ui.renderCurrentTab();
@@ -3801,16 +4794,197 @@ class CarEmpireGame {
 
 /**
  * ============================================================================
- * 5. UI CONTROLLER & MANAGEMENT DASHBOARD RENDERER (CARDS + COMPACT LIST MODE)
+ * 5. UI CONTROLLER, ICON FALLBACK & MANAGEMENT DASHBOARD RENDERER
  * ============================================================================
  */
 class DealershipUI {
     constructor() {
         this.currentTab = 'world';
         this.viewMode = localStorage.getItem('car_empire_view_mode') || 'cards';
+        this.hudMode = localStorage.getItem('car_empire_hud_mode') || 'detailed';
         this.deferredInstallPrompt = null;
+        this.handoverPhotos = [];
+        this._polaroidTimer = null;
+        this.initIconFallback();
+        this.renderQuickChips();
         this.initResponsiveLayoutSync();
         this.initPWAInstallSupport();
+    }
+
+    initIconFallback() {
+        const iconMap = {
+            'arrow-up-from-bracket': '⬆️', 'award': '🏅', 'bolt': '⚡', 'book-open': '📖',
+            'building': '🏢', 'building-circle-arrow-right': '🏢', 'building-columns': '🏛️',
+            'camera': '📷', 'camera-rotate': '📷', 'car-on': '🚗', 'car-rear': '🚘',
+            'car-side': '🚗', 'certificate': '📜', 'charging-station': '🔌', 'chart-line': '📈',
+            'check': '✔️', 'check-circle': '✅', 'circle-check': '✅', 'circle-dot': '⚪',
+            'circle-notch': '⭕', 'clipboard-check': '📋', 'clipboard-list': '📋',
+            'clock-rotate-left': '🕘', 'cloud': '☁️', 'cloud-arrow-down': '⬇️',
+            'cloud-arrow-up': '⬆️', 'cloud-rain': '🌧️', 'cloud-showers-heavy': '🌧️',
+            'cloud-sun': '⛅', 'compress': '⤢', 'copy': '📄', 'crosshairs': '🎯',
+            'crown': '👑', 'cube': '🧊', 'envelope-open-text': '✉️', 'eye': '👁️',
+            'file-import': '📥', 'file-lines': '📄', 'file-signature': '✍️', 'fire': '🔥',
+            'floppy-disk': '💾', 'gauge-high': '🚀', 'gavel': '🔨', 'gear': '⚙️',
+            'gem': '💎', 'grid-2': '▦', 'hammer': '🔨', 'handshake': '🤝',
+            'handshake-angle': '🤝', 'key': '🔑', 'landmark': '🏛️', 'lightbulb': '💡',
+            'list': '☰', 'location-dot': '📍', 'magnifying-glass': '🔍',
+            'magnifying-glass-dollar': '🔍', 'map-location-dot': '🗺️', 'medal': '🏅',
+            'mobile-screen-button': '📱', 'mug-hot': '☕', 'mug-saucer': '☕',
+            'palette': '🎨', 'pause': '⏸', 'plus': '+', 'plus-circle': '➕',
+            'right-left': '⇄', 'right-to-bracket': '➡️', 'road': '🛣️', 'robot': '🤖',
+            'rotate': '🔄', 'screwdriver-wrench': '🛠️', 'shield-halved': '🛡️',
+            'sliders': '🎚️', 'soap': '🧼', 'sparkles': '✨', 'spray-can-sparkles': '🎨',
+            'square-parking': '🅿️', 'star': '★', 'sterling-sign': '£',
+            'stethoscope': '🩺', 'sun': '☀️', 'tag': '🏷️', 'tags': '🏷️',
+            'tower-broadcast': '📡', 'trash-can': '🗑️', 'tree': '🌳',
+            'triangle-exclamation': '⚠️', 'trophy': '🏆', 'truck-fast': '🚚',
+            'user-check': '👤', 'user-circle': '👤', 'user-secret': '🕵️',
+            'user-shield': '🛡️', 'user-tie': '👔', 'users': '👥', 'users-gear': '👥',
+            'video': '🎥', 'wand-magic-sparkles': '✨', 'warehouse': '🏭',
+            'wind': '💨', 'wrench': '🔧', 'xmark': '✕'
+        };
+
+        const checkFontLoaded = () => {
+            const measure = (fontFamily) => {
+                const el = document.createElement('span');
+                el.textContent = '\uf005\uf0ad\uf1b9';
+                el.style.cssText = `position:absolute;visibility:hidden;font-size:40px;font-weight:900;white-space:nowrap;font-family:${fontFamily}`;
+                document.body.appendChild(el);
+                const w = el.offsetWidth;
+                el.remove();
+                return w;
+            };
+            return measure('"Font Awesome 6 Free",monospace') !== measure('monospace');
+        };
+
+        const applyFallback = () => {
+            if (checkFontLoaded() || document.getElementById('fa-emoji-fallback')) return;
+            const style = document.createElement('style');
+            style.id = 'fa-emoji-fallback';
+            style.textContent =
+                'i.fa-solid::before,i.fa-regular::before{font-family:system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif!important;font-weight:400!important;font-style:normal}' +
+                Object.entries(iconMap).map(([k, v]) => `i.fa-${k}::before{content:"${v}"!important}`).join('');
+            document.head.appendChild(style);
+        };
+
+        (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve())
+            .then(() => setTimeout(applyFallback, 600));
+        setTimeout(applyFallback, 2500);
+    }
+
+    renderQuickChips() {
+        const row = document.getElementById('quick-chips-row');
+        if (!row) return;
+        const chips = [
+            { icon: 'fa-wrench', label: 'Workshop', action: "ui.openTab('workshop')", bg: 'bg-orange-600 hover:bg-orange-500' },
+            { icon: 'fa-handshake', label: 'Sales Desk', action: "ui.openTab('sales')", bg: 'bg-purple-600 hover:bg-purple-500' },
+            { icon: 'fa-hammer', label: 'Upgrades', action: "ui.openTab('expansion')", bg: 'bg-amber-600 hover:bg-amber-500', badge: true },
+            { icon: 'fa-users-gear', label: 'Staff', action: "ui.openTab('staff')", bg: 'bg-blue-600 hover:bg-blue-500' },
+            { icon: 'fa-warehouse', label: 'Stock', action: "ui.openTab('inventory')", bg: 'bg-cyan-600 hover:bg-cyan-500' },
+            { icon: 'fa-chart-line', label: 'Finance', action: "ui.openTab('finance')", bg: 'bg-teal-600 hover:bg-teal-500' },
+            { icon: 'fa-trophy', label: 'Vault', action: "ui.openTab('collection')", bg: 'bg-yellow-600 hover:bg-yellow-500' },
+            { icon: 'fa-video', label: 'Camera', action: 'world3d.toggleCameraAngle()', bg: 'bg-slate-700 hover:bg-slate-600' },
+            { icon: 'fa-crosshairs', label: 'Reset View', action: 'world3d.resetCamera()', bg: 'bg-slate-700 hover:bg-slate-600' },
+            { icon: 'fa-floppy-disk', label: 'Save', action: 'game.saveGame(true)', bg: 'bg-slate-700 hover:bg-slate-600' }
+        ];
+
+        row.innerHTML = chips.map(c => `
+            <button onclick="${c.action}" class="flex-none inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full ${c.bg} text-white text-[11px] font-bold shadow-md transition">
+                <i class="fa-solid ${c.icon} text-[10px]"></i>
+                <span>${c.label}</span>
+                ${c.badge ? '<span id="quick-upg-badge" class="hidden bg-white text-amber-800 rounded-full px-1.5 text-[10px] font-extrabold">0</span>' : ''}
+            </button>
+        `).join('');
+    }
+
+    getCurrentWeather(state) {
+        const kind = BRANCH_THEME_MAP[state.activeBranchId] || 'country';
+        const list = WEATHER_TABLE[kind] || WEATHER_TABLE.country;
+        let hash = 0;
+        for (const ch of state.activeBranchId) hash += ch.charCodeAt(0);
+        const item = list[(state.day * 3 + hash) % list.length];
+        return {
+            name: item[0],
+            temp: item[1],
+            icon: item[2],
+            rain: /rain|shower|drizzle/i.test(item[0]),
+            grey: /overcast|cloud/i.test(item[0])
+        };
+    }
+
+    toggleHudMode() {
+        this.hudMode = this.hudMode === 'detailed' ? 'compact' : 'detailed';
+        localStorage.setItem('car_empire_hud_mode', this.hudMode);
+        this.refreshTelemetryStrip();
+        this.syncLayoutOffsets();
+    }
+
+    refreshTelemetryStrip() {
+        const s = window.game && game.state;
+        const strip = document.getElementById('hud-telemetry-strip');
+        if (!strip || !s) return;
+
+        const isDetailed = this.hudMode === 'detailed';
+        strip.classList.toggle('hidden', !isDetailed);
+        const btn = document.getElementById('ah-mode');
+        if (btn) btn.textContent = isDetailed ? 'Detailed ▾' : 'Compact ▸';
+
+        const wx = this.getCurrentWeather(s);
+        const tierText = document.getElementById('hud-tier-badge')?.textContent || 'INDEPENDENT TRADER';
+        const dateText = document.getElementById('hud-date')?.textContent || `Day ${s.day}`;
+        const clockText = document.getElementById('hud-clock')?.textContent || '09:00 AM';
+
+        const tierEl = document.getElementById('ah-tier');
+        if (tierEl) tierEl.textContent = tierText;
+
+        const wxEl = document.getElementById('ah-wx');
+        if (wxEl) wxEl.innerHTML = `<i class="fa-solid ${wx.icon} mr-1"></i>${wx.name} ${wx.temp}°C`;
+
+        const evEl = document.getElementById('ah-ev');
+        if (evEl) evEl.innerHTML = `<i class="fa-solid fa-bolt mr-1"></i>${s.activeEvent ? s.activeEvent.title : 'Regular Trading'}`;
+
+        const timeEl = document.getElementById('ah-time');
+        if (timeEl) timeEl.textContent = `${dateText} • ${clockText}`;
+
+        if (window.world3d) {
+            world3d.setWeather(wx);
+            world3d.syncExpansionsAndTheme(s);
+        }
+        this.updateUpgradeChipBadge();
+    }
+
+    updateUpgradeChipBadge() {
+        const badge = document.getElementById('quick-upg-badge');
+        if (!badge || !window.game || !game.state) return;
+        const s = game.state;
+        const affordableCount = SITE_FACILITY_UPGRADES.filter(f => !s.facilities[f.id] && s.cash >= f.cost).length;
+        badge.textContent = affordableCount;
+        badge.classList.toggle('hidden', affordableCount === 0);
+    }
+
+    showHandoverPolaroid(url, info) {
+        const flash = document.getElementById('handover-flash');
+        if (flash) {
+            flash.style.opacity = '0.85';
+            setTimeout(() => { flash.style.opacity = '0'; }, 120);
+        }
+        if (!url) return;
+
+        this.handoverPhotos.unshift({ url, info });
+        if (this.handoverPhotos.length > 12) this.handoverPhotos.length = 12;
+
+        const el = document.getElementById('handover-polaroid');
+        if (!el) return;
+        el.innerHTML = `
+            <img src="${url}" class="w-full h-36 object-cover rounded">
+            <div class="text-slate-900 text-xs font-bold mt-1.5">New owner: ${info.owner}</div>
+            <div class="text-slate-600 text-[11px] font-semibold">${info.car} • ${info.plate}</div>
+            <a href="${url}" download="new-owner-${info.plate}.jpg" class="text-[11px] font-semibold text-sky-600 hover:underline">Save photo</a>
+        `;
+        el.classList.remove('hidden');
+        clearTimeout(this._polaroidTimer);
+        this._polaroidTimer = setTimeout(() => { el.classList.add('hidden'); }, 9000);
+        this.showToast(`Keys handed to ${info.owner}!`, 'emerald');
     }
 
     setViewMode(mode) {
@@ -4041,7 +5215,7 @@ class DealershipUI {
         }
     }
 
-    initResponsiveLayoutSync() {
+    syncLayoutOffsets() {
         const header = document.getElementById('top-hud');
         const sideNav = document.getElementById('side-nav');
         const mainPanel = document.getElementById('main-panel');
@@ -4049,22 +5223,27 @@ class DealershipUI {
         const vaultBar = document.getElementById('vault-offer-bar');
         if (!header) return;
 
-        const syncOffsets = () => {
-            const h = Math.ceil(header.getBoundingClientRect().height);
-            if (h > 0) {
-                if (sideNav) sideNav.style.top = `${h}px`;
-                if (mainPanel) mainPanel.style.top = `${h}px`;
-                if (alertBar) alertBar.style.top = `${h + 6}px`;
-                if (vaultBar) vaultBar.style.top = `${h + 44}px`;
-            }
-        };
-
-        syncOffsets();
-        requestAnimationFrame(syncOffsets);
-        if (typeof ResizeObserver !== 'undefined') {
-            new ResizeObserver(syncOffsets).observe(header);
+        const h = Math.ceil(header.getBoundingClientRect().height);
+        if (h > 0) {
+            if (sideNav) sideNav.style.top = `${h}px`;
+            if (mainPanel) mainPanel.style.top = `${h}px`;
+            if (alertBar) alertBar.style.top = `${h + 6}px`;
+            if (vaultBar) vaultBar.style.top = `${h + 44}px`;
         }
-        window.addEventListener('resize', syncOffsets);
+    }
+
+    initResponsiveLayoutSync() {
+        const header = document.getElementById('top-hud');
+        if (!header) return;
+        this.syncLayoutOffsets();
+        requestAnimationFrame(() => this.syncLayoutOffsets());
+        if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(() => this.syncLayoutOffsets()).observe(header);
+        }
+        window.addEventListener('resize', () => {
+            this.syncLayoutOffsets();
+            if (window.world3d) world3d.updateCameraTransform();
+        });
     }
 
     updateAccountUI() {
@@ -4103,6 +5282,7 @@ class DealershipUI {
         }
         this.updateCustomerAlertBar();
         this.updateVaultOfferBar();
+        this.updateUpgradeChipBadge();
     }
 
     renderCurrentTab() {
@@ -4161,6 +5341,7 @@ class DealershipUI {
         this.updateClockHUD();
         this.updateCustomerAlertBar();
         this.updateVaultOfferBar();
+        this.refreshTelemetryStrip();
     }
 
     updateClockHUD() {
@@ -4171,8 +5352,12 @@ class DealershipUI {
         const min = Math.floor((s.hour - hr) * 60);
         const ampm = hr >= 12 ? 'PM' : 'AM';
         const dispHr = hr > 12 ? hr - 12 : hr;
-        document.getElementById('hud-date').textContent = `${dayName}, Day ${s.day}`;
-        document.getElementById('hud-clock').textContent = `${String(dispHr).padStart(2, '0')}:${String(min).padStart(2, '0')} ${ampm}`;
+        const dateStr = `${dayName}, Day ${s.day}`;
+        const clockStr = `${String(dispHr).padStart(2, '0')}:${String(min).padStart(2, '0')} ${ampm}`;
+        document.getElementById('hud-date').textContent = dateStr;
+        document.getElementById('hud-clock').textContent = clockStr;
+        const timePill = document.getElementById('ah-time');
+        if (timePill) timePill.textContent = `${dateStr} • ${clockStr}`;
     }
 
     updateCustomerAlertBar() {
@@ -5075,12 +6260,18 @@ class DealershipUI {
     renderExpansion() {
         const s = game.state;
         const activeBranch = game.getActiveBranch();
+        const themeObj = SCENERY_THEMES[BRANCH_THEME_MAP[activeBranch.id] || 'country'];
         const nextBayCost = 15000 + (s.maxForecourtBays - 6) * 5000;
+        const photoGallery = this.handoverPhotos.map(p => `
+            <a href="${p.url}" download="owner-${p.info.plate}.jpg">
+                <img src="${p.url}" class="w-20 h-14 object-cover rounded-lg border border-slate-700 hover:border-sky-400 transition" title="${p.info.owner} - ${p.info.car}">
+            </a>
+        `).join('');
 
         return `
             <div class="mb-6">
                 <h2 class="text-xl sm:text-2xl font-bold text-white">Offices, Forecourt Bays, Facility Upgrades & Branding</h2>
-                <p class="text-xs text-slate-400">Customise your corporate branding, construct executive office wings & glass pavilion upgrades, add up to 24 bays, or acquire regional offices.</p>
+                <p class="text-xs text-slate-400">Scenery: <strong class="text-sky-300">${themeObj.name}</strong> • Customise branding, construct showroom wings, MOT/bodyshop/café/valet annexes, or acquire regional offices.</p>
             </div>
 
             <div class="glass-panel rounded-2xl p-5 mb-6 border border-sky-500/40">
@@ -5109,9 +6300,9 @@ class DealershipUI {
 
             <div class="glass-panel rounded-2xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4 border border-cyan-500/40">
                 <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Active Dealership Hub</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Active Dealership Hub • ${themeObj.name}</span>
                     <h3 class="text-lg font-bold text-white">${activeBranch.name}</h3>
-                    <p class="text-xs text-slate-400">Current Forecourt Display Capacity: <strong class="text-white">${s.maxForecourtBays} / ${activeBranch.maxSlots} Bays</strong> (Up to 24 Bays across 4 forecourt rows)</p>
+                    <p class="text-xs text-slate-400">Per-Site Forecourt Display Capacity: <strong class="text-white">${s.maxForecourtBays} / ${activeBranch.maxSlots} Bays</strong> (Up to 24 Bays across 4 forecourt rows)</p>
                 </div>
                 ${s.maxForecourtBays < activeBranch.maxSlots ? `
                     <button onclick="game.expandForecourtBays()" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-lg transition">
@@ -5120,10 +6311,10 @@ class DealershipUI {
                 ` : `<span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-check-circle mr-1"></i>Site Bays Maxed (${activeBranch.maxSlots}/${activeBranch.maxSlots})</span>`}
             </div>
 
-            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3"><i class="fa-solid fa-building text-sky-400 mr-1.5"></i>Showroom Office & Architectural Facility Upgrades</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3"><i class="fa-solid fa-building text-sky-400 mr-1.5"></i>Showroom Office, Annexe & Architectural Upgrades</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
                 ${SITE_FACILITY_UPGRADES.map(fac => {
-                    const built = s.facilities?.[fac.id];
+                    const built = Boolean(s.facilities?.[fac.id]);
                     return `
                     <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3 ${built ? 'border-emerald-500/50' : ''}">
                         <div>
@@ -5135,16 +6326,24 @@ class DealershipUI {
                         </div>
                         ${built
                             ? `<div class="py-1.5 text-center rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-bold"><i class="fa-solid fa-check-circle mr-1"></i>Constructed & Active</div>`
-                            : `<button onclick="game.buyFacilityUpgrade('${fac.id}')" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">Build (£${fac.cost.toLocaleString()})</button>`
+                            : `<button onclick="game.buyFacilityUpgrade('${fac.id}')" class="w-full py-2 rounded-xl ${s.cash >= fac.cost ? 'bg-sky-600 hover:bg-sky-500' : 'bg-slate-700'} text-white text-xs font-bold transition">Build (£${fac.cost.toLocaleString()})</button>`
                         }
                     </div>`;
                 }).join('')}
             </div>
 
+            ${photoGallery ? `
+                <div class="glass-panel rounded-2xl p-4 mb-8 border border-slate-700/80">
+                    <div class="text-xs font-bold text-slate-200 mb-2"><i class="fa-solid fa-camera text-amber-400 mr-1.5"></i>New-Owner Handover Keepsakes (${this.handoverPhotos.length})</div>
+                    <div class="flex flex-wrap gap-2">${photoGallery}</div>
+                </div>
+            ` : ''}
+
             <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3"><i class="fa-solid fa-map-location-dot text-emerald-400 mr-1.5"></i>Regional Offices & International Showrooms (${s.branches.filter(b => b.unlocked).length}/${s.branches.length} Owned)</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${s.branches.map(b => {
                     const isCurrent = b.id === s.activeBranchId;
+                    const bTheme = SCENERY_THEMES[BRANCH_THEME_MAP[b.id] || 'country'].name;
                     return `
                     <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3 ${isCurrent ? 'border-sky-500' : ''}">
                         <div>
@@ -5155,7 +6354,7 @@ class DealershipUI {
                                 <span class="text-xs font-mono-num text-slate-400">Max ${b.maxSlots} Bays</span>
                             </div>
                             <h4 class="text-base font-bold text-white mt-2">${b.name}</h4>
-                            <p class="text-xs text-slate-400">${b.subtitle}</p>
+                            <p class="text-xs text-slate-400">${b.subtitle} • <span class="text-sky-300">${bTheme}</span></p>
                             <div class="mt-3 text-xs space-y-1 text-slate-300">
                                 <div>Customer Footfall: <strong class="text-sky-400">${b.trafficMult}x</strong></div>
                                 <div>Prestige Margin Bonus: <strong class="text-emerald-400">${b.prestigeMult}x</strong></div>
@@ -5183,7 +6382,7 @@ class DealershipUI {
         const st = game.state.staff;
         const r = game.state.research;
         const roles = [
-            { key: 'sales', title: 'Sales Executive Team', desc: 'Visible 3D sales staff escorting test drives & boosting buyer offer ceilings.', icon: 'fa-user-tie', color: 'sky' },
+            { key: 'sales', title: 'Sales Executive Team', desc: 'Visible 3D sales staff escorting test drives & handovers, boosting buyer offer ceilings.', icon: 'fa-user-tie', color: 'sky' },
             { key: 'mechanic', title: 'Master Technicians', desc: 'Visible 3D mechanics driving cars into the workshop & cutting parts costs by 8%/lv.', icon: 'fa-wrench', color: 'orange' },
             { key: 'inspector', title: 'Pre-Purchase Inspectors', desc: 'Patrols forecourt bays and automatically uncovers hidden faults upon arrival.', icon: 'fa-magnifying-glass', color: 'emerald' },
             { key: 'detailer', title: 'Valeting & Detailing Bay', desc: 'Boosts customer satisfaction and showroom appeal.', icon: 'fa-sparkles', color: 'purple' },
